@@ -1,0 +1,832 @@
+      X86 ASSEMBLY
+MALWARE ANALYSIS AND INCIDENT FORENSICS
+          M.Sc. in Cyber Security
+
+             MALWARE ANALYSIS
+   M.Sc. in Engineering in Computer Science
+
+               A.Y. 2026/2027
+
+                                    CIS Sapienza
+                                   Cyber Intelligence and information Security
+ANALYZING BINARY CODE
+Daily routine for malware analysts 🧐
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ANALYZING BINARY CODE
+Reverse engineering of binary code is di cult
+Thankfully, only some portions of a malware sample really require it
+FACT:         malicious code ≉ compiler-generated code
+    ▪ obfuscation of control and data ows
+    ▪ subtle semantics (e.g., an instruction jumps into the middle of another)
+    ▪ hand-written sequences (e.g., API hashing algorithms)
+    ▪ self-modifying code
+    ▪ other decoys
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                                    fl
+                                                           ffi
+DECOMPILATION?
+▪Decompilers (e.g., Ghidra, Hex-Rays) try to reconstruct a high-level
+ C-like representation of a binary code fragment
+▪Process far from perfect
+    ▪ information is lost during compilation (e.g., types, identi ers)
+    ▪ decompiling obfuscated code returns an obfuscated source
+    ▪ anti-analysis techniques
+▪But very helpful for reverse-engineering professionals
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                                           fi
+CPU AND MEMORY BASICS
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ISA AND X86
+▪Instruction Set Architecture (ISA) = abstract model describing
+ what a programmer should know to program the machine
+▪ISA acts as an interface between software and hardware
+    ▪ Humans or compilers produce ISA-conformant assembly code, then an
+      assembler encodes it in a binary format understood by hardware
+▪Intel de ned the x86 ISA for its 8086 processor (1976-1978)
+    ▪ Later extensions preserved backward compatibility
+    ▪ Today most malware is still 32-bit
+    ▪ x86 is also known as IA-32
+    ▪ x86-64 (x64 for short) is the 64-bit successor
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+           fi
+WORD SIZE AND ENDIANNESS
+▪A word is the natural data unit for a speci c CPU design. For x86
+ processors, the word size is 32 bits
+    ▪ However, for backward compatibility, x86 instructions assume a word operand
+      to be 16-bit long, while a dword operand is 32-bit long
+    ▪ IA32 common data types: byte, word, dword
+▪Memory always operates at byte level. Endianness speci es how
+ multi-byte sequences are read from/written to memory
+
+                                                               Say we want to store dword 0xABADCAFE
+               AB          AD            CA               FE   at address 0x1000…
+             0x1000 0x1001 0x1002 0x1003                       • Big Endian: most signi cant byte rst
+                                                               • Little Endian: least signi cant byte rst
+                FE         CA            AD               AB   x86 uses Little Endian encoding
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                               fi
+                                    fi
+                                                fi
+                                                     fi
+                                                                  fi
+                                                                                         fi
+REGISTERS
+▪Coders use (many) variables. CPUs work on (few) registers
+▪Registers hold data with fast access time
+    ▪ General-purpose registers (GPRs) can store data or memory addresses
+    ▪ Status register holds truth values on the state of the processor after the last
+      executed instruction (used, for example, in conditional computations)
+    ▪ Program counter holds the address of the instruction being executed
+    ▪ Many other registers
+▪x86 general-purpose registers are 32-bit wide
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ACCESSING REGISTERS
+                                                           8 general-purpose registers
+                                                           • A, B, C, D, SI, DI
+                                                           • ESP points to top of the stack
+                                                           • EBP often set ≔ ESP when a function
+                                                             begins (otherwise is available)
+                                                           Pre x EAX indicates 32-bit size. When
+                                                           E is absent, only the least signi cant 16
+                                                           bits (2 bytes) get manipulated. The two
+                                                           least signi cant bytes of A, B, C, and D
+                                                           can also be accessed individually
+                       Credits: Yale’s CS421
+
+
+Program counter EIP and status register EFLAGS cannot be accessed directly
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ fi
+           fi
+                                              fi
+INSTRUCTION CYCLE
+▪Fetch-decode-execute cycle
+    ▪ Fetch: CPU reads instruction from address stored in EIP
+    ▪ Decode: control unit determines meaning of the instruction
+    ▪ Execute: carry out computation using ALU or move data
+    ▪ Then EIP advances to the next adjacent instruction, unless current instruction
+      explicitly altered the control ow (e.g., with a jump)
+▪Instructions vary in size (1-15 bytes) and are stored consecutively
+ in memory along with any immediate operands (i.e., data or
+ addresses) they might use. Register operands are embedded
+ instead in the opcode binary representation:
+                                b8 01 00 00 00             mov eax, 0x1
+                                bf 01 00 00 00             mov edi, 0x1
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                             fl
+     MEMORY MAP OF A PROCESS
+       0x00000000
+
+
+                                         Stack for main thread         Simpli ed view of a 32-bit
+                                                                       Windows program
+                                                         Heap          • lower 2GB for user space, upper
+       0x00400000
+                                                                         2GB (not shown) for kernel code
+                                               Program image           • program image = PE header
+                                                 (PE header, code,       + .text + .rdata +.data + .rsrc
+                                                imports, resources)    • stack grows to low addresses
+                                              Allocatable as stack     • DLLs have their own areas
+                                           for other threads or heap   • xed addresses for rst Thread
+                                                           DLL          Entry Block, Process Entry Block,
+                                                           DLL          and a special page that the kernel
+                                                                        shares with userland
+       0x7FFDE000
+                                          TEB, PEB, shared user page
+       0x7FFFFFFF
+     MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+fi
+             fi
+                                fi
+MEMORY PROTECTION
+▪Paging mechanisms
+    ▪ determine whether an address is valid
+    ▪ enforce read/write/execute permissions (granularity: regions)
+    ▪ pages in kernel memory are accessible only from kernel code
+▪Operating systems may enforce high-level security mechanisms to
+ hinder memory vulnerability exploitation attacks
+    ▪ DEP (Data Execution Prevention)
+    ▪ ASLR (Address Space Layout Randomization)
+    ▪ Heap allocation randomization & other protections in Windows 10+
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+MEMORY ADDRESSING
+▪Addressing modes provide a way to express the addresses of
+ data to be read from/written to the main memory
+▪Expressions can take immediate operands, registers, or both
+▪Addressing modes enable operand combinations to compute
+ complex expressions that depend on the program state
+▪Usually, an instruction can have at most one memory operand
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+COMMON ADDRESSING MODES
+   Some popular ways to specify data to be read from/written to the
+   main memory. For the last two rows, the offset eld is optional.
+
+                                          Mode                   Intel syntax
+                                     Immediate               mov eax, [0x1000]
+                                        Register                mov eax, [esi]
+                                Register + offset             mov eax, [esp-8]
+                         Register*width + offset            mov eax, [ebx*4+0xff]
+                      Base + Reg*width + offset            mov eax, [edx+ebx*4+8]
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                                                   fi
+BASIC X86 INSTRUCTIONS
+▪Programs are made of three kinds of instructions
+    ▪ Data movement
+    ▪ Arithmetic & logic
+    ▪ Program ow control
+▪Data movement instructions are straightforward
+    ▪ mov dest, src
+      Copy {register, memory content, immediate} to {register, memory location}
+    ▪ push src
+      pop dest
+      Used for stack manipulation (we will talk about them in a while…)
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+              fl
+ARITHMETIC INSTRUCTIONS
+▪These instructions are relevant for code analysis for many reasons
+    ▪ computing o sets and function addresses
+    ▪ stack pointer modi cation
+    ▪ used also for data movement or to update EFLAGS
+
+                                           add dest, src    dest += src
+                                           sub dest, src     dest -= src
+                                               inc dest       ++dest
+                                               dec dest        —dest
+                                               not dest    1’s complement
+                                              neg dest     2’s complement
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                  ff
+                            fi
+LOGIC INSTRUCTIONS
+▪Common instances
+    ▪ zero-ing registers: xor eax, eax
+    ▪ extracting bits and checking conditions
+    ▪ obfuscation
+▪Beware that these operations are bit-wise. High-level logical
+ operations such as && and || have a very di erent semantics
+
+                                           and dest, src    bitwise AND
+                                             or dest, src   bitwise OR
+                                           xor dest, src    bitwise XOR
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                                               ff
+ROTATE/SHIFT INSTRUCTIONS
+   Frequently encountered in bit manipulations:
+
+                                     shr dest, src          Unsigned shift
+                                     shl dest, src           (right/left)
+                                     sar dest, src
+                                                              Signed shift
+                                     sal dest, src
+                                     ror dest, src
+                                                                Rotate
+                                     rol dest, src
+                                     rcr dest, src
+                                                           Rotate with carry
+                                     rcl dest, src
+
+
+                              (when src is absent, a default of 1 is assumed)
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+PROGRAM FLOW CONTROL
+▪Control ow can be implemented in three ways
+    ▪ Unconditional branch: EIP is replaced with some desired address
+    ▪ Conditional branch: EIP is replaced with some desired address depending
+      on the value of one or more bits from EFLAGS
+    ▪ Function calls and returns: special type of unconditional branches
+▪Two primitives needed:
+    ▪a way to specify the target of a branch (static or dynamic)
+    ▪a way to evaluate a condition on the program state
+▪Code locations in assembly can be annotated with labels
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+            fl
+UNCONDITIONAL BRANCHING
+   An unconditional branch can take as destination:
+        ▪ an o set, speci ed as a relative o set from the current EIP value or as an
+          absolute o set (from the base of the current code segment…)
+        ▪ or an absolute address, provided as a register or memory operand
+
+
+         jmp 0x4
+         jmp L
+         sub eax, 0
+         jmp eax
+         L:
+         add eax, 0
+         jmp [eax]
+
+
+   Absolute addresses are straightforward, o sets may be not 🙂         [7+5=c above]
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+   ff
+              ff
+                        fi
+                                                           ff
+                                                                ff
+CONDITIONAL BRANCHING
+▪Conditional branches evaluate conditions over selected bits of the
+ EFLAGS register. Common cases:
+    ▪ CF (carry ag), meant for errors in unsigned arithmetics
+    ▪ OF (over ow ag), meant for errors in signed arithmetics
+    ▪ SF (sign ag), set when the result of an operation is negative
+    ▪ ZF (zero ag), set when the result of an operation is zero
+▪We can use the cmp instruction to compare two values
+    ▪cmp dest, src computes the di erence dest-src without modifying dest,
+     and sets the ags above in a way that enables many useful comparisons…
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+           fl
+                fl
+                 fl
+                      fl
+                           fl
+                                fl
+                                                           ff
+CONDITIONAL BRANCHING
+▪A jcc instruction checks the condition speci ed by cc su x and
+ jumps to the given o set accordingly (no absolute addresses)
+▪Say we just executed cmp D, S:
+
+                                                             Jump to L if     Negated version
+                         je L ; jz L                           D==S         [D!=S] jne L ; jnz L
+                        jg L ; jnle L                           D>S         [D<=S] jng L; jle L
+                        jge L ; jnl L                          D>=S          [D<S] jnge L; jl L
+                                                           > with unsigned
+                        ja L ; jnbe L                                           jna L ; jbe L
+                                                              operands
+                                                           >= with unsigned
+                        jae L ; jnb L                                           jnae L ; jb L
+                                                              operands
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                       ff
+                                                                           fi
+                                                                                          ffi
+OTHER COMPARISONS
+▪Another common comparison instruction is test
+    ▪ it computes the bitwise AND of its operands without altering them
+    ▪ say we want to check whether register D holds zero as value:
+      test D, D will set the zero ag i . D==0, then jz can be used
+▪But malware won’t use only cmp and test
+    ▪ Say, you can decrement a value with dec or sub and then check if the
+      instruction set the zero ag with jz 🤧 (also optimizing compilers do that!)
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                    fl
+                                                fl
+                                                           ff
+INTEL VS. AT&T SYNTAX
+      x86 assembly has two main syntax types: AT&T and Intel. Intel
+      syntax is dominant in the Windows world. Relevant di erences:
+
+                                                                    Intel                  AT&T
+                                                            Destination, then           Source, then
+                Parameter order
+                                                                  source                 destination
+                                                           Derived from register
+                  Parameter size                                                       Suf x (b, w, l)
+                                                                that is used
+                                                                                    $ for immediates, %
+                            Sigils                             Autodetect
+                                                                                     for register names
+                                                            [expression] ; add
+                      Addresses                             byte/word/dword        offset(base, idx, width)
+                                                            when ambiguous
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ fi
+                                                                                           ff
+FUNCTIONS AND STACK FRAMES
+▪Function ≈ unit of code that controls register values and its
+ portion of stack independently of other units
+    ▪ if a code unit calls another, the latter should not clobber registers in use
+    ▪ CPUs come with few general-purpose registers: one can spill (i.e., save) some
+      values on the stack and fetch them later in the execution as needed
+▪The stack is (conceptually) divided into frames, one per currently
+ active function. A frame usually includes:
+    ▪ the arguments for the function invocation
+    ▪ local function variables and other storage
+    ▪ return address for the call (i.e., where to resume execution upon function exit)
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ LOCAL STORAGE
+ ▪Suppose we don’t have free registers left and we would like to add
+  to EDX the di erence between EBX and ECX:
+
+       mov       TMP,         eax                          push eax         TMP ≈ temporary
+       mov       eax,         ebx                          mov eax, ebx     location for saving and
+       sub       eax,         ecx                          sub eax, ecx     restoring data currently
+       add       edx,         eax                          add edx, eax     in EAX, so that we can
+       mov       eax,         TMP                          pop eax          “borrow” EAX for a while
+
+
+                    -                                             -                    -
+                    -                               esp           -                    -
+esp                 -                                        <eax value>   esp    <eax value>
+                 0x1032                                        0x1032               0x1032
+                                                              push eax               pop eax
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                       ff
+PUSH AND POP INSTRUCTIONS
+▪push src moves the top of the stack up by 4 bytes, then copies
+ the content of the operand (immediate or register) to the address
+ pointed by the updated ESP
+▪pop dest copies the 4 bytes currently pointed by ESP to the dest
+ register, then moves the top of the stack down by 4 bytes
+▪push/pop operations can also be realized via sub/add + mov:
+         push ebp                                          sub   esp, 4
+         xor ecx, ecx                                      mov   [esp], ebp
+         pop edx                                           xor   ecx, ecx
+                                                           mov   edx, [esp]
+                                                           add   esp, 4
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ USING THE BASE POINTER
+ ▪When entering a function that makes use of local variables, register
+  EBP can be used to reference their locations via xed o sets
+
+         mov       ebp, esp
+         sub       esp, 8                                        Accessing local variables with ESP is like
+         mov       [ebp-8], 0x1111                               chasing a moving target. However, if code
+         mov       [ebp-4], 0xabadcafe                           logic uses EBP differently, dereferencing
+         ...                                                     ESP+offset is the only option left…
+         mov       eax, [ebp-8]
+
+                    -                                esp        -
+                    -                                        0x1111
+esp                 -                                ebp    0xabadcafe
+                 0x3424                                      0x3424
+
+ MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                                                             fi
+                                                                                      ff
+CALL AND RET INSTRUCTIONS
+▪A code piece may invoke a function using the call instruction
+▪Unlike jumps, before the control transfer takes place, it stores on
+ the stack the address of the instruction that follows it
+    ▪ This address is called the return address for the call
+    ▪ The callee can fetch it using ret and resume execution in the caller: this
+      instruction will populate EIP with the address read from the top of the stack
+▪Beware: functions exists only at a logical level
+    ▪ Code is laid out in memory without any separators
+    ▪ Adversaries may scramble their layout, making it hard for analysts to identify
+      function boundaries!
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ FUNCTION CALL: AN EXAMPLE
+
+         push eax                                          myfun:                     push eax
+         add eax, 1                                        mov ebp, esp               add eax, 1
+         call myfun                                        add esp, 8                 call myfun
+         sub eax, 1                                        …                  eip
+                                                                                      sub eax, 1
+                                                           sub esp, 8
+                                                           ret
+
+
+                    -                                              -                          -
+                    -                               esp            -                          -
+esp                 -                                      <return address>     esp   <return address>
+                 0x2300                                        0x2300                     0x2300
+                                                             call myfun                     ret
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+CALLING CONVENTIONS
+▪(At least) two questions left to answer:
+    ▪ How are register values preserved across function invocations?
+    ▪ How are parameters being passed to functions?
+▪Calling conventions regulate:
+    ▪ how parameters are passed (via registers/stack) and in which order
+    ▪ which registers the callee must preserve for the caller
+    ▪ who performs ESP realignment upon return
+▪Malware may use custom calling conventions for its functions, but
+ has to follow standard ones to interact with Windows APIs
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+     WINDOWS CONVENTIONS
+     ▪Di erent conventions can be used in the same program
+     ▪cdecl (C programs)
+      ▪ arguments pushed on the stack, right-to-left order
+      ▪ caller saves EAX, ECX, and EDX when in use (i.e., free for callee, which has to
+        preserve instead EBP, EBX, EDI, and ESI whenever it needs them)
+      ▪ caller adjusts ESP after return
+      ▪ 32-bit return value stored in EAX
+     ▪stdcall (Win32 API)
+      ▪ arguments, caller/callee-save registers and return value as in cdecl
+      ▪ callee adjusts the stack pointer upon return
+        ▪ ret N instruction is used, where N indicates to add N+4 bytes to ESP after EIP is updated
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ff
+ EXAMPLE: CDECL
+         mov ecx, 20                                       subtract:                int __cdecl__
+                                                                                    subtract(int arg1,
+         ...                                               push ebp                 int arg2) {
+         push ecx                                          mov ebp, esp               return arg1-arg2;
+         push 10                                           mov eax, [ebp+8]         }
+
+         push 30                                           mov edx, [ebp+12]
+         call subtract                                     sub eax, edx
+         add esp, 8                                        pop ebp
+         pop ecx                                           ret
+         cmp eax, ecx
+         jnz ErrorLabel
+                                                            call subtract                 ret
+
+                  -                                 esp     <stored ebp>             <stored ebp>
+esp               -                                        <return address>   esp   <return address>
+              arg1=30                                          arg1=30                  arg1=30
+              arg2=10                                          arg2=10                  arg2=10
+            <stored ecx>                                    <stored ecx>             <stored ecx>
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+ EXAMPLE: STDCALL
+         mov ecx, 20                                       subtract:                int __stdcall__
+                                                                                    subtract(int arg1,
+         ...                                               push ebp                 int arg2) {
+         push ecx                                          mov ebp, esp               return arg1-arg2;
+         push 10                                           mov eax, [ebp+8]         }
+
+         push 30                                           mov edx, [ebp+12]
+         call subtract                                     sub eax, edx
+         add esp, 8                                        pop ebp
+         pop ecx                                           ret 8
+         cmp eax, ecx
+         jnz ErrorLabel
+                                                            call subtract                ret 8
+
+                  -                                 esp     <stored ebp>             <stored ebp>
+esp               -                                        <return address>         <return address>
+              arg1=30                                          arg1=30                  arg1=30
+              arg2=10                                          arg2=10        esp       arg2=10
+            <stored ecx>                                    <stored ecx>             <stored ecx>
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+CALLER-SAVE VS CALLEE-SAVE
+▪Caller-save registers are pushed to the stack before a call, if
+ the caller is going to use their values after the call
+    ▪ typically EAX, ECX, EDX                         (cdecl, stdcall)
+
+▪Callee-save registers are pushed to the stack in the prologue of
+ the callee when it needs to use them
+    ▪ typically EDI, ESI, EBX                        (cdecl, stdcall)
+
+▪Compilers often prefer callee-save registers for performance: when
+ register pressure gets high, also caller-save registers are used. But
+ in custom code we can nd any sort of assortment…
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                               fi
+EBP - ENTER AND LEAVE
+▪When used as base pointer a function prologue may set EBP with:
+   push ebp
+   mov ebp, esp
+   This can be done with a single instruction: enter
+   (optional immediate subtracted from ESP to make room for local variables)
+▪To leave a function, ESP must point to the caller’s return address.
+ EBP may come to the rescue in a function epilogue:
+   mov esp, ebp
+   pop ebp
+   This can be done with a single instruction: leave
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+LEA INSTRUCTION
+▪LEA (Load E ective Address) evaluates an expression that de nes
+ a memory address and writes it to a destination register
+    ▪ data movement and ALU instructions dereference a given address and operate
+      on the content of the pointed location
+    ▪ LEA simply computes an address!
+▪Two uses
+    ▪ address calculation (pointer arithmetic)
+    ▪ arithmetic expressions
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                      ff
+                                                                     fi
+LEA: AN EXAMPLE
+▪Suppose EBX=0x1000, and 0xABADCAFE is stored at 0x1004
+    ▪ mov eax, [ebx+4] will copy 0xABADCAFE to register EAX
+    ▪ lea eax, [ebx+4] will copy 0x1004 to register EAX
+
+▪Operands may also not be addresses
+    ▪Suppose EAX=10, EBX=4 and we have to compute C=A+2*B-1
+     lea ecx, [eax+2*ebx-1] will do the trick with a single instruction!
+    ▪Constraints: width for multiplication has to be 1, 2 or 4
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+REP INSTRUCTIONS
+▪Special instructions for manipulating bytes in bu ers
+    ▪ cmpsb to compare bytes from two bu ers
+    ▪ stosb to initialize all bytes in a bu er with same value
+    ▪ movsb to copy one bu er into another
+    ▪ scasb to search a byte in a bu er
+
+▪They are preceded by a REP pre x: it repeats the operation until
+ ECX == 0 or an additional condition on ZF is veri ed
+    ▪ EDI contains the address of the rst bu er (destination), ESI contains the
+      address of the second bu er (source), and AL contains the byte to set/search
+▪We can implement memcmp, memset, memcpy and memchr
+ from the C standard library using just the instructions above
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                  ff
+                                         ff
+                                                 ff
+                                                      fi
+                                                           ff
+                                                                ff
+                                                                     ff
+                                                                          fi
+                                                                               ff
+                                                                                    fi
+            HANDS-ON & BONUS PARTS
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+GEARING UP YOUR MACHINE
+▪ We will use IDA Freeware, which is pre-installed in the VM for this course
+▪ If you have your own VM, get IDA Freeware 8.3 or higher from the Hex Rays website
+  (quick link: https://out7.hex-rays.com/ les/idafree83_windows.exe)
+▪ In that case, you may also need the following packages:
+    ▪ Get 64-bit MSVCRT from https://aka.ms/vs/17/release/vc_redist.x64.exe
+    ▪ (Optional) get 32-bit MSVCRT too https://aka.ms/vs/17/release/vc_redist.x86.exe
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                                       fi
+CALLS\CDECL.EXE
+▪ Take a look at the C source used for generating this executable
+▪ What are the addresses of the main(), test(), and mysum() functions?
+▪ Function test()
+    ▪ What is the purpose of the sub esp, 18h instruction?
+    ▪ Why the compiler pushes ESI and EBX on the stack after the prologue?
+    ▪ What is the role of the lea eax, [esi+ebx] instruction?
+    ▪ What is the role of the instructions involving [ebp-0c]?
+▪ Function mysum()
+    ▪ Can you tell why the compiler emitted only pop ebp instead of a leave (or an
+      equivalent mov esp, ebp; pop ebp sequence) as function epilogue?
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+CALLS\POINTERS.EXE
+▪ Take a look at the C source used for generating this executable
+▪ Function main()
+    ▪ How do you take the address of a local variable?
+    ▪ How do you take the address of a global variable?
+    ▪ What can you tell by the looks of the two printed addresses?
+▪ Function mysum()
+    ▪ How is the pointer dereferencing performed?
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+CALLS\STDCALL.EXE
+▪ Take a look at the C source used for generating this executable
+▪ What are the addresses of the main(), test(), and mysum() functions?
+▪ What can you speculate about the calling conventions that test() and mysum() follow by
+  just looking at their assembly code?
+▪ Function test()
+    ▪ What is the purpose of the sub esp, 28h instruction?
+    ▪ What about the subsequent sub esp, 0Ch instruction?
+    ▪ What is the lowest value ESP can reach during the execution? (Hint: take a close
+      look at all the components that may alter it…)
+    ▪ Can you think of better ways to optimize stack allocation to use fewer bytes?
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+     MORE WINDOWS CONVENTIONS
+     Two less popular conventions
+     ▪fastcall
+         ▪ rst two arguments (left-to-right) in ECX and EDX, others on stack (right-to-left)
+         ▪ caller saves EAX, ECX, and EDX when necessary
+         ▪ callee adjusts stack pointer on return (as in stdcall)
+     ▪thiscall (Visual C++ for non-static class member functions)
+         ▪ object pointer this is passed in ECX, arguments on stack (right-to-left)
+         ▪ if the number of arguments is xed, callee adjusts stack pointer on return (as in
+           stdcall); when is variable, caller adjusts stack pointer (as in cdecl)
+
+
+
+
+     MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+fi
+                                                     fi
+REP\*.EXE
+▪ We will take a look at instructions that compactly encode common control ow patterns
+▪ Knowing popular usage patterns can speed up your code analysis
+▪ For REP bear in mind that (where this applies) EDI holds a destination address, ESI a
+  source address, and AL the byte of interest. ECX is used as counter.
+▪ At a glance:
+    ▪ memcmp() to compare bytes using rep cmbp
+    ▪ memcpy() to copy bu ers using rep movsb
+    ▪ memchr() to look up occurrences using rep scasb
+    ▪ memset() to initialize bu ers using rep stosb
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                             ff
+                                  ff
+                                                                        fl
+LOOP INSTRUCTION
+▪ Loops are normally encoded using jump instructions. However, a special loop
+  instruction is available (compilers avoid it for e ciency)
+▪ ECX is used as accumulator: loop rst decrements it, then if the value is not zero
+  it jumps to the speci ed label
+  mov ecx, 10
+  L: add eax, 1
+  loop L
+▪ For complex conditions, loop can be combined with a ZF check:
+    ▪ loope jumps when ECX != 0 && ZF = 1
+    ▪ loopne jumps when ECX != 0 && ZF = 0
+
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                               fi
+                                                           fi
+                                                                ffi
+ANTI-DISASSEMBLY
+▪ antidisassembly.exe hinders the disassembly process two steps
+    ▪ it computes a displacement for the instruction pointer by rst leaking its value using
+      the call $+5 pattern (we will meet it again in a few weeks…)
+    ▪ it jumps to the computed address, whereas the disassembler may erroneously
+      believe it to be part of an instruction starting a few bytes earlier (put in other words, the
+      disassembler chose a “wrong” initial position to look for valid instructions)
+
+▪ Using a debugger clearly helps, but we can handle this one statically:
+    ▪ call $+5 pushes on the stack the address of the subsequent pop eax instruction
+
+    ▪ this address is written to register EAX and is equal to 401468 (hexadecimal)
+    ▪ the target of the jump is 401468 + 0A = 401472. Execution will continue there!
+    ▪ older versions of the IDA disassembler interpret it as part of the instruction starting at
+      401470 (=> undefine such instruction and instruct IDA that some code starts instead at
+      401472; once the code is displayed, you can also create a function there)
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                                                     fi
+MORE ANTI-DISASSEMBLY
+▪ smc.exe takes antidisassembly.exe to the next level
+    ▪ it leaks the instruction pointer value using the call $+5 pattern and uses it to
+      compute two addresses that get stored in EAX and EDX
+    ▪ the two take part in a loop that swaps memory contents (bear in mind the code
+      called VirtualProtect to allow code edits) for endianness a ecting 4 bytes at a time
+    ▪ when it reaches the nop instruction, something odd is about to happen!
+▪ By using a debugger (or 📃&✏ if you prefer 🤯) we can tell that:
+    ▪ the pop ebp; ret sequence is gone
+    ▪ the two subsequent bytes (hint: undefine the dword 1400EB02h at address 401488)
+      02 eb after the swap became a jmp $+2 placed next to the nop
+    ▪ this will jump past the swapped ret ; pop ebp sequence and do the real gig!
+    ▪ the code that gets executed is the same that we extracted for antidisassembly.exe
+
+
+
+MALWARE ANALYSIS [AND INCIDENT FORENSICS] - X86 ASSEMBLY
+                                                           ff
+

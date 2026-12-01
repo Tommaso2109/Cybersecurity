@@ -1,0 +1,367 @@
+      INTRODUCTION
+MALWARE ANALYSIS AND INCIDENT FORENSICS
+          M.Sc. in Cyber Security
+
+             MALWARE ANALYSIS
+   M.Sc. in Engineering in Computer Science
+
+               A.Y. 2026/2027
+
+                                    CIS Sapienza
+                                   Cyber Intelligence and information Security
+GENERAL INFORMATION
+https://tinyurl.com/maif26enroll
+(full address: https://classroom.google.com/c/MTYyNzI0MDYwNDkz?cjc=ylnd7xxb)
+
+
+
+
+Google Classroom enrollment code:
+
+ylnd7xxb
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+GENERAL INFORMATION
+▪Malware Analysis and Incident Forensics - 9 CFU
+▪Malware Analysis - 6 CFU
+▪First semester
+    ▪ September 25th – December 22nd
+
+              MALWARE ANALYSIS AND INCIDENT FORENSICS
+
+
+
+                                       6 CFU             3 CFU
+
+                          MALWARE ANALYSIS
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+GENERAL INFORMATION
+▪Class Schedule
+    ▪ Tuesday 14:00-16:00
+      MAIF & MA
+      Aula 101, Building D, Viale Regina Elena 295
+
+    ▪ Thursday 14:00-17:00
+      MAIF only
+      Aula 201, Building D, Viale Regina Elena 295
+
+
+
+    ▪ Friday 14:00-17:00
+      MAIF & MA
+      Lab 16, Via Tiburtina 205
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+GENERAL INFORMATION
+Lecturers:
+
+                                         Daniele Cono D’Elia
+                                          delia@diag.uniroma1.it
+                                             Of ce hours: online only
+                                             (appointments via mail)
+
+                                     6 CFU                              3 CFU
+                                         Leonardo Querzoni
+                                        querzoni@diag.uniroma1.it
+                                             Of ce hours: online only
+                                             (appointments via mail)
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+fi
+fi
+GENERAL INFORMATION
+▪Reference textbook
+    ▪ M. Sikorski and A. Honig; Practical Malware Analysis: The Hands-On Guide to
+      Dissecting Malicious Software. No Starch Press
+▪Material shared on Classroom
+    ▪ Slides
+    ▪ Scienti c papers
+    ▪ Malware samples, code, etc.
+    ▪ Tools
+    ▪ VM for malware analysis hands-on
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+       fi
+GENERAL INFORMATION
+▪Exam format
+    ▪ Practical test
+       ▪ Sample that you will be asked to analyze
+       ▪ Answer questions on the sample
+    ▪ Questionnaire
+       ▪ Only for MAIF students
+       ▪ True/False questions
+       ▪ Mandatory (Pass/Fail), does not determine the grade
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+GENERAL INFORMATION
+Expected knowledge after this course:
+    ▪ Understanding basic characteristics of a cyber attack
+    ▪ Knowing basic structure of a malware sample
+    ▪ Performing basic static and dynamic analysis on malware with a mix of
+      automated tools and manual reverse engineering
+    ▪ Understanding the hurdles posed by anti-analysis techniques
+    ▪ (MAIF only) Understanding the basic concepts of threat intelligence
+    ▪ (MAIF only) Extracting IoCs from incidents to characterize threats
+
+
+We will focus on Windows malware. Most methods are general
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+DISCLAIMER
+Read these parts carefully:
+    ▪ Some of the techniques you will learn to identify during this course can be (and
+      most typically are) used to build malicious software
+    ▪ Make responsible use of your knowledge
+       ▪ Computer and information security comes with ethical guidelines
+       ▪ Developing and spreading malware is a crime
+    ▪ Analyzing malware written by unknown authors can pose you at risk
+       ▪ We will learn some basic protections and precautions
+       ▪ All the samples you will be asked to analyze in this course are harmless
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+WHAT ARE WE TALKING ABOUT?
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+WHAT ARE WE TALKING ABOUT?
+
+
+
+                    October 2017: all 3 billion accounts
+                   managed by Yahoo! had probably been
+                    compromised in an earlier breach.
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+WHAT ARE WE TALKING ABOUT?
+▪September 2017 - The Equifax data breach exposes extremely
+ sensitive data from >160 million consumers
+    ▪ Hackers exploited a known vulnerability in an unpatched server
+    ▪ A 2015 internal audit revealed issues on which Equifax didn’t act e ectively
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+
+                                                                  ff
+WHAT ARE WE TALKING ABOUT?
+August 2016:
+    ▪ A hacker group named Shadow Brokers sets up an auction for a SW package
+    ▪ They claim it contains several advanced tools for system penetration
+    ▪ Source: The Equation Group (allegedly tied to NSA)
+The auction goes on for a few weeks with no success
+    ▪ What was the real purpose of it?
+    ▪ The SW is then released publicly (14/4/17)
+    ▪ Contains executable code for several attacks,
+      a few of which were previously unknown (0-day)
+The SW structure makes the claim about
+the source credible
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+WHAT ARE WE TALKING ABOUT?
+▪May 2017 - Wannacry spreads infecting thousands of PCs
+    ▪ uses the EternalBlue exploit leaked from NSA
+    ▪ spreads widely but shows little care in its design
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+WHAT ARE WE TALKING ABOUT?
+▪Extremely advanced technologies are within easy reach of any
+ criminal with enough budget
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+WHAT ARE WE TALKING ABOUT?
+▪Lockbit
+    ▪ Ransomware-as-a-Service since 2019
+    ▪ Third iteration of the software platform
+    ▪ Triple extortion tactic
+       ▪ through encryption
+       ▪ threat to publish sensitive data
+       ▪ create pressure using tactics
+         like chasing third parties
+    ▪ Business oriented
+       ▪ Bug bounty program
+       ▪ Customer care
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+RELEVANT FOR THE JOB MARKET?
+
+
+
+
+                 https://www.marketsandmarkets.com/Market-Reports/malware-analysis-market-108766513.html
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+ANATOMY OF AN ATTACK
+▪The intrusion (or cyber) kill chain
+                     Reconnaissance
+
+
+
+
+                                                                                                         Data exfiltration
+                                      Weaponization
+
+
+
+
+                                                                                                                             Lateral spread
+                                                                                Persistence
+                                                                 Exploitation
+
+
+
+                                                                                              Callback
+                                                      Delivery
+
+
+
+
+     The process by which perpetrators carry out cyber attacks, as modeled by Lockheed Martin
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+ANATOMY OF AN ATTACK
+▪The intrusion (or cyber) kill chain
+                     Reconnaissance
+
+
+
+
+                                                                                                         Data exfiltration
+                                      Weaponization
+
+
+
+
+                                                                                                                             Lateral spread
+                                                                                Persistence
+                                                                 Exploitation
+
+
+
+                                                                                              Callback
+                                                      Delivery
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+EXPECTED BEHAVIORS
+▪Persistence
+    ▪ Malware installs itself in the system
+    ▪ It performs actions to guarantee its survivability to reboots and other changes
+    ▪ To achieve persistence, it typically modi es OS con guration
+    ▪ Such changes are often hidden
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+                                                         fi
+                                                              fi
+EXPECTED BEHAVIORS
+▪Uniqueness (“single-instance”)
+    ▪ Start-up checks ensure the execution of a single copy
+    ▪ Multiple concurrent executions are meaningless
+       ▪ Sometimes even harmful for malware itself (e.g., undesired side e ects)
+       ▪ Think about two ransomware instances competing for the same resources and tasks
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+                                                                ff
+EXPECTED BEHAVIORS
+▪Targeting
+    ▪ Malware is sometimes designed to attack speci c targets
+    ▪ The sample will check if it landed on the right victim machine:
+       ▪ Region/language information
+       ▪ HW/SW characteristics of the machine
+       ▪ Presence of speci c con guration
+       ▪ External devices
+       ▪ Known documents
+       ▪…
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+                     fi
+                               fi
+                                                         fi
+EXPECTED BEHAVIORS
+▪Obfuscation & evasion
+    ▪ Malware will try to hide its presence and its e ects
+       ▪ It may scramble its code to hide easily discoverable hints of its malicious nature
+       ▪ It may inject code in other processes to conceal its real identity
+       ▪ It may employ techniques to hamper the possibility to correctly analyze its behavior
+
+
+    ▪ The typical goal is to stay undercover while acting on the infected machine for
+      as long as possible
+       ▪ With exceptions: think about ransomware (why?)
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+                                                         ff
+EXPECTED BEHAVIORS
+▪Fingerprinting & beaconing
+    ▪ Malware will inspect the infected system and collect information about it
+    ▪ Information can be used to notify its presence to an attacker’s remote server
+    ▪ This phase is sometimes referred to as “beaconing”
+
+
+
+
+MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+     EXPECTED BEHAVIORS
+     ▪Communication
+         ▪ Malware often interacts with external Command & Control servers to
+            ▪ receive instructions and commands
+            ▪ update its internal components
+            ▪ ex ltrate data
+         ▪ Communication may use an impressively heterogeneous set of methodologies
+            ▪ Direct links
+            ▪ Cloud data storage
+            ▪ Social networks
+            ▪ Network services (e.g., DNS)
+         ▪ Exchanged data is often obfuscated
+
+
+
+
+     MALWARE ANALYSIS AND INCIDENT FORENSICS - INTRODUCTION
+fi
+
