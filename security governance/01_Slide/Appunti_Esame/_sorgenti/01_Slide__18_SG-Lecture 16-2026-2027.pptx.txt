@@ -1,0 +1,97 @@
+
+--- slide 1 ---
+Security Governance Master of Science in Cyber Security AA 2026/2027 how to support the incident management: SOC CERT and CSIRT
+[NOTE] 4
+--- slide 2 ---
+Security Operation Centre (SOC) A Security Operations  Center  (SOC) is a  centralized  security hub that helps organizations  detect , manage, and  mitigate  distributed security threats The responsibilities of a Security Operations  Center  (SOC) may extend to managing technical controls, depending on the specific capabilities required by the enterprise or client  The primary goal of a SOC is to strengthen an organization’s security posture by proactively detecting and responding to threats and attacks, minimizing their potential impact on business operations https:// www.agendadigitale.eu / sicurezza /soc-security-operation-center-e-cert-definizioni-differenze-e-sinergie-per-una-migliore-sicurezza/ 2
+[NOTE] 5
+--- slide 3 ---
+Services provided by SOCs Core fundamental services Log Management . Collecting, storing,  analyzing , and monitoring log data from various systems to support security, troubleshooting, and compliance Security Monitoring and Alerting . Continuous process of observing an organization’s IT environment for potential threats or anomalies and generating prioritized alerts to enable rapid detection and response Security Incident Management . The process of identifying, responding to, and resolving security incidents to minimize their impact on the organization 3
+[NOTE] 8
+--- slide 4 ---
+4 AI enhanced Additional Services Security Operation Management . Overseeing and coordinating security processes, tools, and teams to protect an organization’s IT infrastructure and respond to threats effectively Vulnerability Assessment . Identifying, evaluating, and prioritizing security weaknesses in the organization’s systems, networks, and applications Advanced SOCs Service security assessment . It evaluates the security measures and risks associated with a specific service to ensure it meets organizational and compliance standards Security analytics starting from data collected from SIEM .  Analyzes  collected security event data to identify patterns, detect threats, and enhance incident response Threat intelligence  (in partial overlapping with CERTs). Involves gathering,  analyzing , and sharing information about cyber threats to enhance organizational defence and response capabilities still  SOC
+[NOTE] 11
+--- slide 5 ---
+Building Blocks of a SOC 5
+[NOTE] 12
+--- slide 6 ---
+Overview of the Triad The Triad of Security Operations is foundational to effective security in a SOC. It consists of three key elements: People : Skilled personnel and training Process : Structured protocols for incident management Technology : Tools and systems supporting operations 6
+[NOTE] 13
+--- slide 7 ---
+People: Key Elements Formal Training: Certifications and structured learning Internal Training: Organization-specific onboarding On-the-Job Experience: Practical daily learning Vendor-Specific Training: Tool-specific expertise 7
+[NOTE] 14
+--- slide 8 ---
+Process: Key Phases - Preparation: Planning and readiness activities - Identification: Recognizing threats or incidents - Containment: Mitigating the impact of incidents - Eradication: Removing threats from the environment - Recovery: Restoring operations to normal - Lessons Learned: Improving future responses 8
+[NOTE] 16
+--- slide 9 ---
+Technology: Key Components - Endpoint: Device security (e.g., laptops, servers) - Netflow: Monitoring network traffic for anomalies - Network Monitoring: Observing and identifying threats - Incident Detection/Management: Systems for responding to threats - Forensics: Tools for analyzing security events - Threat Intel: Insights into current and emerging threats 9
+[NOTE] La mission del CERT  deve   essere  “ allineata ” con  quella   della   compagnia 22
+--- slide 10 ---
+Integration in SOC The three elements (People, Process, Technology) work together to form the core of a Security Operations Center (SOC). This integration ensures that: Skilled personnel are supported by processes and technology Robust processes guide effective incident management Advanced technology enables efficient threat detection and response 10
+[NOTE] 24
+--- slide 11 ---
+Organization of the SOC 11
+[NOTE] Does the CERT only give advice to its constituents, or can it also expect them to react in some way – such as giving acknowledgements, or even update reports – or can the CERT oblige them to solve the issue in a given time and keep the CERT informed?  Of course the kind of reaction expected from a constituent may vary with the type of incident and its priority or importance – but the question remains, what and what not can the CERT expect from its constituents?  Can the CERT give deadlines to its constituents to solve incidents? If they do not meet that deadline, what sanctions can the CERT impose? Can the CERT isolate them from the internet or corporate network, or impose protocol specific filters? Can the CERT escalate and to whom, just to its own management, or also to the constituent’s management?  27
+--- slide 12 ---
+Breakdown of the  Organizational  Chart Frontlines (First Level) Tier 1 Alert Analysts  (Green) Serve as the first line of defense in the SOC. Responsible for Monitoring security alerts and identifying potential threats Performing initial triage and determining if an alert requires escalation Documenting and categorizing incidents These analysts handle high volumes of alerts and provide rapid responses to known, low-complexity incidents Incident Response (Second Level) Tier 2 Incident Responders  (Blue) Handle escalated incidents from Tier 1 analysts. Responsible for: Investigating and analyzing potential security breaches in greater detail Coordinating the response to confirmed incidents Communicating findings to higher-level teams or external stakeholders if needed They act as the intermediate layer, bridging front-line analysts and Subject Matter Experts (SMEs) 12
+[NOTE] 42
+--- slide 13 ---
+Breakdown of the  Organizational  Chart 2 Subject Matter Experts (SMEs)/Hunters (Third Level) Specialized experts who provide advanced insights and strategies for threat management. Roles include Threat Intelligence SME Gathers, analyzes, and disseminates information on emerging threats Provides insights to proactively defend against potential attacks Network SME Focuses on network-related security issues and ensures secure network architecture Detects and mitigates advanced network-based threats Malware Reverse Engineer (Malware RE) SME Analyzes malware to understand its behavior, origin, and mitigation techniques Assists in developing defense strategies against malware attacks Endpoint SME Ensures the security of endpoint devices (e.g., desktops, laptops, servers) Handles endpoint detection and response (EDR) solutions 13
+--- slide 14 ---
+Breakdown of the  Organizational  Chart 3 SOC Manager (Core Role) Positioned at the center of the SOC structure, overseeing all operations. Responsibilities: Managing the SOC team and ensuring efficient workflows Ensuring incidents are handled in a timely and effective manner Coordinating with external stakeholders and other departments Strategic planning to improve SOC capabilities and address new security challenges Levels of Responsibility	 First Level (Tier 1): Rapid, front-line alert monitoring and triage Second Level (Tier 2): Detailed incident investigation and escalation Third Level (SMEs/Hunters): Specialized expertise for complex and advanced threats Purpose This structure ensures a layered approach to cybersecurity, enabling efficient handling of threats from detection to resolution. Each role contributes to a cohesive SOC workflow, enhancing the organization’s overall security posture 14
+--- slide 15 ---
+15
+--- slide 16 ---
+When you should adopt a SOC When it is good to have a SOC? in presence of critical or "sensitive" data or processes (in terms of business and/or regulatory compliance) when there is a growing trend of the company and an internal information security function (not structured and/or strongly unbalanced on the work of an outsourcer) can no longer "keep up" (creating bottlenecks between outsourcers and internal contacts, undersized outsourcing, etc.) there is the need to equip themselves with "pushed" monitoring and technical response capacities to information security events. 16 A SOC is critical for organizations dealing with high-risk data, experiencing growth that outpaces their existing security infrastructure, or requiring enhanced monitoring and response capabilities to safeguard against evolving cyber threats. It ensures a proactive and structured approach to information security
+--- slide 17 ---
+Computer Emergency Response Team (CERT) The term CERT (Computer Emergency Response Team) was used first in 1989 by what is now the CERT Coordination  Center  (CERT/CC) CERT/CC is hosted by Carnegie-Mellon University, USA A computer  emergency   response  team (CERT)  is  a  group  of  experts   who   respond  to  cybersecurity   incidents 17
+--- slide 18 ---
+CERT functions Over the years CERTs have extended their areas of action and intervention Shift from a pure reaction force to (in some cases) real security providers Their main functions are Providing preventive services (such as alerts on cyber security attacks) Providing  security bulletins (advisory) Training  Providing management of security services (function in overlap with a SOC) 18
+--- slide 19 ---
+Computer Security Incident Response Team (CSIRT) A capability set up for the purpose of assisting in responding to computer security-related incidents also called  Computer Incident Response Team (CIRT) or  Computer Incident Response Centre, Computer Incident Response Capability (CIRC) Currently, CERT and CSIRT are used as synonyms 19
+--- slide 20 ---
+SOC, CERT and CSIRT: Three Complementary Perspectives The distinction mainly concerns mission, constituency and responsibilities, rather than a fixed hierarchy 20
+--- slide 21 ---
+How SOCs and CSIRTs Collaborate Example: a SOC detects ransomware activity and triggers the incident response process. 21
+--- slide 22 ---
+A framework for building up a successful CERT/CSIRT The foundations of a CERT are 22
+--- slide 23 ---
+Mission of a CERT It   focuses on enhancing security and resilience against cybersecurity threats.  Incident   Response  and Management: Mitigate and  contain  cybersecurity  incidents . Vulnerability Analysis and Coordination: Identify and address software vulnerabilities. Threat Intelligence and Information Sharing: Provide actionable information on threats. Proactive Security Support: Promote best practices and security preparedness. Collaboration and Coordination: Foster partnerships with stakeholders to strengthen  d efenses . Research and Development: Advance tools and methods to combat cyber threats. Core Goal: Enable organizations to anticipate, withstand, and recover from cyber incidents. 23
+--- slide 24 ---
+Constituency of a CERT The constituency of a CERT refers to the group or entities it serves in cybersecurity matters. This defines the scope and responsibilities of the CERT. 1.  National CERTs : Serve governments and public infrastructure. 2.  Sector-Specific CERTs : Focus on industries like finance or healthcare. 3.  Organizational CERTs : Support individual organizations or corporations. 4.  Regional CERTs : Serve a geographic region or multiple countries. 5.  Academic CERTs : Focus on universities and research institutions. 6.  Military CERTs : Serve defense and armed forces organizations. 7.   Specialized CERTs : Focus on niche areas like malware or threat intelligence. 24
+--- slide 25 ---
+CERT: Responsibility When defining responsibility, the following practical questions should be taken into account:  25
+--- slide 26 ---
+CERT: Responsibility When defining responsibility, the following practical questions should be taken into account:  26
+--- slide 27 ---
+CERT: Mandate When defining the mandate, the following practical questions should be considered:  27
+--- slide 28 ---
+CERT: Organisational Framework Some aspects of governance are essential for a good incident management and need to be thoroughly considered and clearly defined Escalation Relationship with CISO and CIO Relationship with Crisis Management inside organisation 28
+--- slide 29 ---
+CERT: Services 29
+--- slide 30 ---
+CERT: Roles The mandatory roles are:  Duty officer She/he has to take care of all in-coming requests as well as carry out periodic or ad hoc activities dedicated to this role Triage officer She/he has to deal with all incidents that are reported to or by the team.  She/he needs to decide whether it is an incident that is to be handled by the team, when to handle it and who is going to be the incident handler according to the triage process.  She/he needs to be up to date with all the latest trends, attack vectors and methods used by miscreants. In many cases the duty officers are also the triage officers.  30
+--- slide 31 ---
+CERT: Roles The mandatory roles are:  Incident handler This is a crucial role in the incident handling team.  She/he deals with the incidents – analysing data, creating workarounds, resolving the incident and communicating clearly about the progress he has made to his incident manager and to and with the appropriate constituent(s).  Incident manager She/he is responsible for the coordination of all incident handling activities. He represents the incident handling team outside his team.  31
+--- slide 32 ---
+CERT: Roles The following roles are optional…  Public relations officer  Legal officer Team manager Hotline operator … However, in many cases part or all of the tasks that would fit the roles have to be undertaken in some way 32
+--- slide 33 ---
+IM Workflows Source : ENISA – Good  Proactice  Guide for Incident Management  https:// www.enisa.europa.eu /publications/good-practice-guide-for-incident-management 33
+--- slide 34 ---
+IM Workflows Source : ENISA – Good  Proactice  Guide for Incident Management  https:// www.enisa.europa.eu /publications/good-practice-guide-for-incident-management 34
+--- slide 35 ---
+IM Workflows Source : ENISA – Good  Proactice  Guide for Incident Management  https:// www.enisa.europa.eu /publications/good-practice-guide-for-incident-management 35
+--- slide 36 ---
+IM Workflows Source : ENISA – Good  Proactice  Guide for Incident Management  https:// www.enisa.europa.eu /publications/good-practice-guide-for-incident-management 36
+--- slide 37 ---
+Relationships between SOC and CERT Pre-Incident (information gathering from internal and external sources) Incident Management Post Incident Event Management Incident Prevention (e.g., Vulnerability and Security Assessment) SOC CERT 37
+--- slide 38 ---
+The Italian Cybersecurity Landscape: ACN and CSIRT Italia ACN – National Cybersecurity Agency (Agenzia per la Cybersicurezza Nazionale) Established  in 2021,  it   performs  national  coordination   functions  in the field of cybersecurity. It   is  the  Italian  National  Competent  Authority for the  implementation  of the NIS2 framework. It   coordinates  the national cybersecurity  incident   response  system and activities  aimed   at   strengthening  cyber  resilience . CSIRT Italia It   is  the  Italian  national CSIRT,  operating   within  ACN. It   receives  and  analyses   incident  reports, supports  incident   handling  and  disseminates  security  alerts  and  recommendations . It   cooperates  with  CSIRTs  from  other  EU  Member  States and with  European  cybersecurity networks. It   does   not   replace  an  organization's   internal   incident   response  team:  it   operates   at  national and  coordination   level . 38
+--- slide 39 ---
+CSIRTs and NIS2: Incident Management and Notification The NIS2 Directive strengthens incident management capabilities and cooperation between national authorities and CSIRTs. 39
+--- slide 40 ---
+CSIRTs and NIS2: Incident Management and Notification Regulatory note These deadlines derive from Article 23 of Directive (EU) 2022/2555 (NIS2) They apply to significant incidents affecting entities within the scope of the Directive, subject to the applicable provisions If the incident is still ongoing when the final report is due, an intermediate progress report must be submitted, followed by the final report within one month of handling the incident Not every cybersecurity incident is subject to these notification deadlines 40
+--- slide 41 ---
+The European Level: Cooperation Between CSIRTs Cybersecurity incidents may affect multiple countries, service providers and infrastructures. International cooperation is therefore essential. CSIRTs Network Established under the NIS Directive to promote operational cooperation between national CSIRTs. Facilitates the exchange of information about incidents, risks, vulnerabilities and threats. Supports coordinated responses to large-scale incidents and crises. Promotes information sharing and best practices among EU Member States. ENISA and EU- CyCLONe ENISA supports Member States, promotes good practices and exercises, and contributes to European cybersecurity cooperation. EU- CyCLONe  facilitates the coordination of large-scale cybersecurity crisis management at the operational level. Their roles are complementary: CSIRTs Network: technical and operational focus. EU- CyCLONe : coordination of large-scale cybersecurity crisis management. 41
+--- slide 42 ---
+References SANS white paper - SANS: Building a World-Class Security Operations  Center : A Roadmap  https://www.tahawultech.com/sans/assets/docs/WP-building-world-class-security-operations-center-roadmap-35907.pdf   ENISA –  BEST PRACTICES FOR CYBER CRISIS MANAGEMENT https://www.enisa.europa.eu/sites/default/files/2024-11/ENISA%20Study%20Best%20Practices%20Cyber%20Crisis%20Management.pdf   SOC (Security operation  center ) e CERT:  definizioni  e  sinergie  per la  sicurezza  informatica -  https://www.agendadigitale.eu/sicurezza/soc-security-operation-center-e-cert-definizioni-differenze-e-sinergie-per-una-migliore-sicurezza/   42

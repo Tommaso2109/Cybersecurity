@@ -1,0 +1,80 @@
+
+--- pag 1 ---
+(Exam) Exercises
+Security Governance
+MSc Cybersecurity
+AY 2026-27
+--- pag 2 ---
+Ex1
+• A telecommunications company provides a web portal where customers can view their 
+personal details. The portal retrieves records from a customer database. Model the 
+threats using STRIDE and propose countermeasures.
+2
+--- pag 3 ---
+Ex2
+• A regional health service provides an e-prescription system. A doctor logs in from the 
+clinic and creates a prescription. The system stores it and returns a prescription code to 
+the patient (on paper or by SMS). A pharmacist enters the code, sees the prescription and 
+marks it as dispensed. Every action is recorded in an audit log. Model the threats. Build 
+an attack tree for the goal "Obtain a controlled medicine without a valid prescription" 
+• Compute the cheapest attack and show how countermeasures change the result.
+3
+--- pag 4 ---
+Ex3
+Assess the risk that an attacker is able to compromise the availability of M3 by assuming that:
+• M3 is reachable only from machines in LAN2 and from M4
+• Alice has user access to M8 and she has the bad habits of sharing her credentials with all her 
+colleagues.
+• Bob has user access to M1 and he has poor memory. He leaves all his credentials written 
+around on post it.
+• Charlie has access to M4 and he is very careful in managing his credentials. However,  he 
+tends sometimes to leave his machine logged in while he is out for a coffee.
+• The details of the three CVE are reported in the following
+1
+0.71
+0.56
+0.395
+0.71
+0.704
+0.660
+0.660
+0.660
+0.660
+0.660
+0.660
+CVE-2014-0160
+The TLS and DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle 
+Heartbeat Extension packets, which allows remote attackers to obtain sensitive 
+information from process memory.
+Base Score (CVSS v2) 5.0 MEDIUM
+Access Vector (AV) Network (1)
+Access Complexity (AC) Low (0.71)
+Authentication (AU) None (0.704)
+Confidentiality (C) None (0)
+Integrity (I) None (0)
+Availability (A) None (0)
+Additional Information No unrestricted access , Leak information
+CVE-2014-0160
+4
+--- pag 5 ---
+Ex4
+• The XYZ company is completing an iteration of the risk assessment 
+process. In the context establishment phase, the following risk matrix 
+has been defined and at the end of the risk analysis phase, the 
+following risks have been identified
+• The risk listed in the previous table are arising by the following 
+vulnerabilities
+5
+The XYZ company needs to decide how to treat the identified risks and it has available the following mitigations
+• M1 (100K $) → This treatment partially mitigates V7 (it allows to reduce the likelihood from high to medium). The treatment also 
+patches completely V5 and V8.
+• M2 (50K $) → This treatment partially mitigates V3 (it allows to reduce the impact from High to Low).
+• M3 (50K $) → This treatment partially mitigates V6 (it allows to reduce the impact from Critical to High).
+• M4 (80K $) → This treatment mitigates V1 (it allows to reduce the impact from  critical to high).
+• M5 (20K $) → This treatment partially mitigates V2 (it allows to reduce the Likelihood from High to Medium) and it mitigates V9 
+(reducing  the impact from medium to low).
+• M6 (10K $) → This treatment mitigates V2 (it allows to reduce the Impact from  Medium to Low)
+Answer to the following points:
+1. Describe the approach you would use to manage the risk treatment phase
+2. Assuming you have a budget of 250K $, discuss which of the proposed mitigation you  would implement and why.
+3. Assuming you have a budget of 150K $, discuss which of the proposed mitigation you would implement and why

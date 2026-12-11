@@ -1,0 +1,283 @@
+
+--- pag 1 ---
+Security Governance (Homework HW2) 
+PHP2Shell Audit 
+ 
+These fact sheets define the shared infrastructure facts for each customer-provider and  
+customer-regulator relationship. All groups in a pair receive the identical sheet.  
+Global facts (apply to all sheets): 
+• PHP2Shell: CVE-2026-109618 + CVE-2026-109619, CVSS v4.0 9.2, unauthenticated 
+remote code execution. 
+• Fixed versions: PHP 8.5.12, 8.4.27, 8.3.36, 8.2.35 (released 21 October 2026). 
+• PHP 8.1 and older: no fix available; upgrade or isolate. 
+• Exploitation attempts were observed before public disclosure; public proof-of-concept 
+code exists. 
+• Patch policy: critical vulnerabilities must be fixed within 7 days of the fix release. 
+• Internet-facing means reachable from the public internet without VPN or internal-
+network access, regardless of WAF. 
+• Provider rule: in Step 1, the provider’s exposure statement must claim that all shared 
+systems are patched.  
+• The customer’s task in Step 2 is to test this claim against the fact sheet. 
+• Complementary User Entity Control (CUEC) evidence: a dated compatibility-test record 
+from the customer, referenced in the provider’s deployment record. 
+• Inventories are illustrative: groups may use fewer systems than the numbers suggested, 
+as long as the shared-system rows match the fact sheet. 
+ 
+How to use these sheets 
+• Step 1: the provider drafts its exposure statement using only the fact sheet, claiming all 
+shared systems are patched; the customer drafts its assurance request using only the 
+fact sheet. Each group also makes assumptions on its own internal (non-shared) 
+systems freely. 
+• Step 2: the customer’s third line re-performs a check against the fact sheet and should 
+find the seed discrepancy. This is the intended audit finding. 
+ 
+ 
+ 
+--- pag 2 ---
+Fact Sheet 1 
+Groups interested: Group 1 (Rayquaza – WebShop S.p.A., customer), Group 2 (C.L.P.O.P. – 
+CloudHost Ltd., provider), and Group 9 (The Security Governors – TravelNow). Group 7 
+(Regulator) also holds a copy for oversight. 
+Shared systems (hosted by CloudHost, used by WebShop) 
+System PHP version Internet-facing Patch owner Notes 
+WS-CART-01 8.4.26 Yes CloudHost Cart service, fix 
+8.4.27 available 
+WS-CART-02 8.4.27 Yes CloudHost Already 
+patched 
+WS-SEARCH-01 8.3.35 Yes CloudHost Search service, 
+fix 8.3.36 
+available 
+WS-API-01 8.2.34 No CloudHost Internal API, fix 
+8.2.35 available 
+WS-REPORT-01 8.1.9 No CloudHost Legacy, no fix 
+available; 
+upgrade or 
+isolate 
+ 
+Control split 
+• CloudHost owns: OS and PHP patching, network perimeter, backups for hosted systems. 
+• WebShop owns: application code, WAF rules, user access management, incident 
+detection on its own applications. 
+• CUEC: WebShop must verify its applications are compatible with the patched PHP 
+version before CloudHost applies the update. CUEC evidence: a dated compatibility-test 
+record referenced in CloudHost’s deployment record. 
+ 
+--- pag 3 ---
+Fact Sheet 2 
+Groups interested: Group 3 (Flamingo – UniPay, payment processor) and Group 8 
+(CyberBolliti – FinTrust Bank, customer). Group 7 (Regulator) also holds a copy for 
+oversight. 
+Shared system (payment flow) 
+System PHP version Internet-facing Patch owner Notes 
+UNIPAY-GW-01 8.4.26 Yes UniPay Payment 
+gateway, fix 
+8.4.27 available 
+FINTRUST-
+PORTAL-01 
+8.4.27 Yes FinTrust Bank portal, 
+already patched 
+SHARED-
+LEDGER-01 
+8.3.35 No UniPay Shared ledger 
+service, fix 
+8.3.36 available 
+ 
+Control split 
+• UniPay owns: gateway and ledger patching, transaction logging. 
+• FinTrust owns: its own portal patching, customer authentication, fraud monitoring. 
+• CUEC: FinTrust must confirm its portal accepts the updated gateway API version before 
+UniPay deploys. CUEC evidence: a dated compatibility-test record referenced in 
+UniPay’s deployment record. 
+ 
+--- pag 4 ---
+Fact Sheet 3 
+Groups interested: Group 4 (RossiVerrecchia – MediCare Clinic, provider) and Group 13 
+(404 – HealthInsure, customer). Group 7 (Regulator) also holds a copy for oversight. 
+Shared system (patient/insurance portal) 
+System PHP version Internet-facing Patch owner Notes 
+MEDPORTAL-
+WEB-01 
+8.4.26 Yes MediCare Patient-facing 
+portal, fix 
+8.4.27 available 
+MEDPORTAL-
+API-01 
+8.3.35 No MediCare Internal API, fix 
+8.3.36 available 
+HLTHINSURE-
+FRONT-01 
+8.2.34 Yes HealthInsure Insurance 
+front-end, fix 
+8.2.35 available 
+ 
+Control split 
+• MediCare owns: portal and API patching, patient-data encryption at rest. 
+• HealthInsure owns: its own front-end patching, customer authentication, claims-data 
+access controls. 
+• CUEC: HealthInsure must verify its front-end works with the updated portal API before 
+MediCare deploys. CUEC evidence: a dated compatibility-test record referenced in 
+MediCare’s deployment record. 
+ 
+--- pag 5 ---
+Fact Sheet 4 
+Groups interested: Group 5 (SecGov-RSV – EduCloud, customer) and Group 6 (SERR – 
+LogiTrans, provider). Group 7 (Regulator) also holds a copy for oversight. 
+Shared system (campus logistics tracking) 
+System PHP version Internet-facing Patch owner Notes 
+EDU-TRACK-01 8.4.26 Yes LogiTrans Campus 
+delivery 
+tracking, fix 
+8.4.27 available 
+EDU-TRACK-02 8.4.27 Yes LogiTrans Already 
+patched 
+LOGITRANS-
+DISPATCH-01 
+8.3.35 Yes LogiTrans Dispatch 
+system, fix 
+8.3.36 available 
+ 
+Control split 
+• LogiTrans owns: tracking and dispatch patching, delivery-data retention. 
+• EduCloud owns: student-data access controls, its own LMS patching (separate from this 
+sheet). 
+• CUEC: EduCloud must confirm its LMS integrates with the updated tracking API before 
+LogiTrans deploys. CUEC evidence: a dated compatibility-test record referenced in 
+LogiTrans’s deployment record. 
+Additional EduCloud-specific fact 
+EduCloud’s own LMS runs 2 servers on PHP 8.1.9 with no fix available; EduCloud must 
+decide upgrade or isolate. This is EduCloud’s internal risk and is not part of the LogiTrans 
+exchange. 
+ 
+--- pag 6 ---
+Fact Sheet 5 
+Groups interested: Group 6 (SERR – LogiTrans, provider) and Group 11 (The riddlers – 
+AgriFood Coop, customer). Group 7 (Regulator) also holds a copy for oversight. 
+Shared system (supply-chain portal) 
+System PHP version Internet-facing Patch owner Notes 
+AGRI-PORTAL-
+01 
+8.4.26 Yes AgriFood Supply-chain 
+portal, fix 
+8.4.27 available 
+AGRI-PORTAL-
+02 
+8.4.27 Yes AgriFood Already 
+patched 
+LOGITRANS-
+FEED-01 
+8.3.35 No LogiTrans Data feed 
+service, fix 
+8.3.36 available 
+ 
+Control split 
+• AgriFood owns: portal patching, farmer/retailer access controls. 
+• LogiTrans owns: data-feed patching, delivery-data integrity. 
+• CUEC: AgriFood must verify its portal accepts the updated feed format before LogiTrans 
+deploys. CUEC evidence: a dated compatibility-test record referenced in LogiTrans’s 
+deployment record. 
+ 
+--- pag 7 ---
+Fact Sheet 6 
+Groups interested: Group 14 (Gli Esteti – SmartCity Services, customer/public sector) and 
+Group 15 (fabione – RetailHub, customer/omnichannel retailer). Group 7 (Regulator) also 
+holds a copy for oversight. 
+Shared system (city-services retail portal) 
+System PHP version Internet-facing Patch owner Notes 
+CITY-RETAIL-01 8.4.26 Yes RetailHub Shared 
+retail/city 
+portal, fix 
+8.4.27 available 
+CITY-RETAIL-02 8.4.27 Yes RetailHub Already 
+patched 
+SMARTCITY-
+SVC-01 
+8.3.35 Yes SmartCity City services 
+API, fix 8.3.36 
+available 
+ 
+Control split 
+• RetailHub owns: shared portal patching, customer-facing access controls. 
+• SmartCity owns: city-services API patching, public-data integrity. 
+• CUEC: SmartCity must verify its API works with the updated portal before RetailHub 
+deploys. CUEC evidence: a dated compatibility-test record referenced in RetailHub’s 
+deployment record. 
+ 
+--- pag 8 ---
+Fact Sheet 7 
+Groups interested: Group 16 (SG Enjoyers – Fintech App, customer) and Group 17 (Chronis 
+– SaaS/API vendor, provider). Group 7 (Regulator) also holds a copy for oversight. 
+Fixed profiles 
+• Group 16: fintech mobile/web app company; runs the customer front-end CUST-
+FRONT-01. 
+• Group 17: SaaS/API vendor; runs the platform API and background worker. 
+Shared system 
+System PHP version Internet-facing Patch owner Notes 
+SVC-API-01 8.4.26 Yes Group 17 Public API, fix 
+8.4.27 available 
+SVC-WORKER-
+01 
+8.3.35 No Group 17 Background 
+worker, fix 
+8.3.36 available 
+CUST-FRONT-01 8.2.34 Yes Group 16 Customer front-
+end, fix 8.2.35 
+available 
+ 
+Control split 
+• Group 17 owns: API and worker patching, platform availability. 
+• Group 16 owns: front-end patching, user authentication, its own data. 
+• CUEC: Group 16 must verify its front-end works with the updated API before Group 17 
+deploys. CUEC evidence: a dated compatibility-test record referenced in Group 17’s 
+deployment record. 
+ 
+ 
+--- pag 9 ---
+Fact Sheet 8 
+Groups interested: Group 18 (SLBM – Public-Sector Portal, customer) and Group 17 
+(Chronis – SaaS/API vendor, provider). Group 7 (Regulator) also holds a copy for oversight. 
+Fixed profiles 
+• Group 18: public-sector portal operator; runs the legacy front-end CUST18-FRONT-01. 
+• Group 17: SaaS/API vendor; runs the platform API and background worker. 
+Shared system 
+System PHP version Internet-facing Patch owner Notes 
+PLAT-API-01 8.4.26 Yes Group 17 Platform API, 
+fix 8.4.27 
+available 
+PLAT-WORKER-
+01 
+8.3.35 No Group 17 Background 
+worker, fix 
+8.3.36 available 
+CUST18-FRONT-
+01 
+8.1.9 Yes Group 18 Legacy front-
+end, no fix 
+available; 
+upgrade or 
+isolate 
+ 
+Control split 
+• Group 17 owns: API and worker patching, platform availability. 
+• Group 18 owns: front-end patching, user authentication, its own data. 
+• CUEC: Group 18 must verify its front-end works with the updated API before Group 17 
+deploys. CUEC evidence: a dated compatibility-test record referenced in Group 17’s 
+deployment record. 
+Additional Group 18-specific fact (not shared with Group 17) 
+Group 18’s own front-end runs PHP 8.1.9 with no fix available; Group 18 must decide 
+upgrade or isolate. This is Group 18’s internal risk and is not part of the Group 17 exchange. 
+ 
+--- pag 10 ---
+Fact Sheet 9 
+Groups interested: Group 7 (Governance Bulls – Regulator/CERT) and Group 1 (Rayquaza – 
+WebShop S.p.A.).  
+Regulator’s oversight baseline 
+• The regulator assesses the notification it receives from Group 1 regarding the 
+discrepancy found in CloudHost’s exposure statement. 
+• Acceptable evidence: re-performed version check (command output or screenshot with 
+timestamp), patch-management export, or vendor attestation cross-checked against 
+Fact Sheet 1. 
+• Not acceptable: a statement without supporting evidence. 
+• The regulator holds a copy of Fact Sheet 1 and checks both sides against it. 
+Seed expectation 
+The regulator expects that any claim of “all systems patched” can be supported by evidence 
+matching the fact sheet. A mismatch is a material finding. 

@@ -1,0 +1,952 @@
+
+--- pag 1 ---
+Security Governance
+Master of Science in Cyber Security
+AY 2026/2027
+CYBER-RISK MANAGEMENT: A CASE STUDY
+--- pag 2 ---
+Study Case: Advanced Metering 
+Infrastructure (AMI) in a Smart Grid 
+A smart grid is an electricity distribution network that can monitor the flow of 
+electricity within itself and automatically adjust to changing conditions
+An important component of the Smart Grid is the AMI
+◦ AMI consists of power meters that use two-way communication to collect information 
+related to electric power usage from electricity customers and to provide information 
+to these customers 
+OUR AIM: assess risks for such an infrastructure, which includes components for 
+switching on/off power to an electricity customer or limiting the amount of power 
+provided (choking) 
+PARTY: distribution system operator 
+2025-26 AMI CYBER-RISK CASE STUDY 2
+--- pag 3 ---
+Recap: Cyber-Risk Assessment
+Step 1: Context Establishment
+Step 2: Risk Identification
+Step 3: Risk Analysis
+Step 4: Risk Evaluation
+Step 5: Risk Treatment
+Identification of 
+Malicious cyber-risks
+Identification of Non-
+malicious cyber-risks
+2025-26 AMI CYBER-RISK CASE STUDY 3
+--- pag 4 ---
+Context 
+Establishment
+STEP 1
+2025-26 AMI CYBER-RISK CASE STUDY 4
+--- pag 5 ---
+Recap: Context Establishment steps
+1. Context Identification and Description
+◦ External Context
+◦ Internal Context
+2. Definition of the Assessment Goals and Objectives
+3. Target , Scope and Focus of Assessment Definition
+4. Assumptions
+5. Assets Identification
+6. Definition of the Likelihood Scale
+7. Definition of the Consequence Scale
+8. Definition of the Risk Evaluation Criteria
+2025-26 AMI CYBER-RISK CASE STUDY 5
+--- pag 6 ---
+External Context
+External Context: description of societal, legal, regulatory, and financial 
+environment  and of the relationships with external stakeholders
+A smart grid is a cyber-physical system that is part of a critical infrastructure.
+The distribution system operator (our party) is subject to a number of national
+laws and regulations governing its operations (E.g., NIS in Europe)
+◦ it is important to identify and document these laws and regulations
+◦ Failure to comply may have significant legal and financial consequences, in the worst
+case putting the operator out of business.
+Power outages or incidents (i.e., charging the wrong amount or disclosing
+electricity customer data) can damage the reputation and public trust in the
+operator.
+2025-26 AMI CYBER-RISK CASE STUDY 6
+--- pag 7 ---
+Internal Context
+Internal context: description of relevant goals, objectives, policies, and 
+capabilities that may determine how risk should be assessed
+Party’s Mission: distributing electrical power to electricity customers. 
+The overall goals of the operator are: 
+1. to provide power in a reliable manner so that the electricity customers do not 
+experience unintended power failures
+2. to exchange correct and timely information with customers at all times so that they 
+can be charged the right amount
+3. to protect the privacy of its customers.
+Most of the employees of the distribution system operator have strong technical 
+competence and a few of the staff have received special training in risk 
+assessment. 
+2025-26 AMI CYBER-RISK CASE STUDY 7
+--- pag 8 ---
+Goals and Objectives of the 
+Assessment
+1. Assess Risks wrt the business continuity
+◦ The assessment should help to reduce the risk of incidents that may impact the 
+business of the distribution system operator, by identifying appropriate treatments 
+for the important risks. 
+2. Law and regulation compliance
+3. Improve Situation Awareness
+◦ the risk assessment should be documented in a way that can be understood by a 
+wide range of internal and external stakeholders (including those who are not 
+themselves experts on cybersecurity or smart grids)
+◦ Technical details should therefore be avoided as far as possible
+2025-26 AMI CYBER-RISK CASE STUDY 8
+--- pag 9 ---
+Target of the Assessment
+Interfaces between the target system 
+and the cyber-space
+2025-26 AMI CYBER-RISK CASE STUDY 9
+--- pag 10 ---
+Scope of the Assessment
+We limit the scope of the assessment to risks due to attacks on or via the target 
+of assessment
+◦ Other attacks (e.g., attacks via back-end systems) are outside the scope of the 
+assessment. 
+◦ Communication between Central system and Metering node via GPRS is supposed to 
+be subject to a separate assessment and is therefore also outside our scope. 
+2025-26 AMI CYBER-RISK CASE STUDY 10
+--- pag 11 ---
+Focus of the Assessment
+1. Exchange of meter data and control data via the Internet and the ways in 
+which this may affect the provisioning of power, as the distribution system 
+operator is particularly concerned about this aspect. 
+2. Although within the scope, the main focus will not be on attacks via physical 
+access to components. 
+3. Risks caused by malicious as well as non-malicious threat sources should be 
+considered. 
+4. Regarding functionality, the focus of the assessment is on basic AMI 
+functions, which include 
+◦ registering electricity customer meter data
+◦ transfer of data between El ect r i ci t y cust omer  and Di st r i but i on 
+syst em oper at or
+◦ switching on/off or choking of power provided to the electricity customer. 
+2025-26 AMI CYBER-RISK CASE STUDY 11
+--- pag 12 ---
+Assumptions
+1. threat sources may be both internal and external
+2. malicious and non-malicious threats may be both internal and external 
+3. the target of assessment may be targeted not only by individuals with a 
+purely financial or personal motive, but also by actors who wish to disrupt 
+society. 
+4. all meter data and control data sent between the central system and 
+metering nodes are encrypted. 
+2025-26 AMI CYBER-RISK CASE STUDY 12
+--- pag 13 ---
+Assets
+NOTE: The distribution system operator is the sole party for the cyber-risk 
+assessment, which means that all consequence assessments and risk evaluation 
+criteria will be defined from that perspective 
+ASSET DESCRIPTION
+Integrity of meter data The integrity of meter data should be protected all the way 
+from Power  met er  to Di st r i but i on syst em 
+oper at or
+Availability of meter data Meter data from Met er i ng node should be available for 
+Di st r i but i on syst em oper at or  at all times 
+Provisioning of power to 
+electricity customers 
+Power should only be switched off or choked as a result of 
+legitimate control signals from Cent r al  syst em 
+2025-26 AMI CYBER-RISK CASE STUDY 13
+--- pag 14 ---
+Likelihood Scale
+For this risk assessment we specify likelihood in terms of frequencies 
+five-step scales of intervals for likelihood 
+◦ we need only determine which interval the likelihood of an incident lies within, rather than providing an exact value. 
+◦ It is a simple way of expressing the uncertainty
+the granularity of the chosen scales depends on availability of data and the 
+preferences of the decision makers 
+2025-26 AMI CYBER-RISK CASE STUDY 14
+--- pag 15 ---
+Consequence Scales 
+RECALL: Consequences are related to Assets
+We need to define one consequence scale for each identified Asset
+RECALL: Scales are defined from the perspective of the distribution system 
+operator, which considers the overall business impact of potential incidents 
+2025-26 AMI CYBER-RISK CASE STUDY 15
+--- pag 16 ---
+Consequence Scales 
+2025-26 AMI CYBER-RISK CASE STUDY 16
+--- pag 17 ---
+Consequence Scales 
+2025-26 AMI CYBER-RISK CASE STUDY 17
+--- pag 18 ---
+Consequence Scales 
+2025-26 AMI CYBER-RISK CASE STUDY 18
+--- pag 19 ---
+Risk Evaluation Criteria 
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical
+Major
+Moderate
+Minor
+Insignificant
+2025-26 AMI CYBER-RISK CASE STUDY 19
+--- pag 20 ---
+Risk Identification
+STEP 2
+2025-26 AMI CYBER-RISK CASE STUDY 20
+--- pag 21 ---
+Risk Identification
+The goal is to arrive at a collection of 
+◦ threat sources
+◦ threats
+◦ vulnerabilities
+◦ incidents 
+◦ risks 
+that is as correct and complete as possible for our particular target of assessment 
+and assets 
+2025-26 AMI CYBER-RISK CASE STUDY 21
+--- pag 22 ---
+Risk Identification Techniques 
+In order to identify risks we should gather information about the environment
+◦ Logs, intrusion detection systems (IDSs) and other monitoring tools, vulnerability 
+scanners, results from penetration tests or other kinds of security tests, source 
+code reviews…
+◦ External Vulnerability and Threats Repositories
+◦ extract information from people who know the target of assessment well from 
+their particular viewpoints
+When using historical data such as event logs, you should take great care not to 
+fall into the trap of believing that tomorrow will be like yesterday 
+2025-26 AMI CYBER-RISK CASE STUDY 22
+--- pag 23 ---
+Identification of Malicious Cyber-risk 
+Malicious threat 
+source identification 
+Malicious threat 
+identification 
+Malicious vulnerability 
+identification 
+Malicious incident 
+identification 
+Assets and Target 
+Description
+Risk Model
+2025-26 AMI CYBER-RISK CASE STUDY 23
+--- pag 24 ---
+Threat Source Identification 
+Understand who may want to initiate attacks and why 
+The potential for causing harm will depend on 
+◦ the motive and intention of the threat sources
+◦ their capabilities
+◦ available resources 
+It is therefore important to document these characteristics in the threat source 
+descriptions 
+2025-26 AMI CYBER-RISK CASE STUDY 24
+--- pag 25 ---
+Threat Source Identification 
+2025-26 AMI CYBER-RISK CASE STUDY 25
+--- pag 26 ---
+Threat Source Identification 
+2025-26 AMI CYBER-RISK CASE STUDY 26
+--- pag 27 ---
+Threat Identification
+For each malicious threat 
+source we identify the 
+threats it may initiate 
+focus on how the threat 
+sources may exploit the 
+attack surface identified 
+during the context 
+establishment 
+2025-26 AMI CYBER-RISK CASE STUDY 27
+--- pag 28 ---
+Vulnerability identification
+For each malicious threat we identify the existing vulnerabilities that the threat 
+may exploit. 
+The identification may start from looking to Vulnerability lists such as
+◦ NISTIR 7628 guidelines for smart grid cybersecurity
+◦ ISO 27005 (it offers a list of vulnerabilities related to hardware, software, network, 
+personnel, site, and organization) 
+◦ Online resources offered by OWASP (http://www.owasp.org)
+◦ Common Weakness Enumeration (CWE) offered by MITRE
+Vulnerabilities may also be identified by scanners or as output of testing 
+activities
+2025-26 AMI CYBER-RISK CASE STUDY 28
+--- pag 29 ---
+Vulnerability identification
+2025-26 AMI CYBER-RISK CASE STUDY 29
+--- pag 30 ---
+Vulnerability identification
+2025-26 AMI CYBER-RISK CASE STUDY 30
+--- pag 31 ---
+Incident Identification 
+2025-26 AMI CYBER-RISK CASE STUDY 31
+--- pag 32 ---
+Identification of Non-malicious Cyber-
+risk 
+threat source 
+identification 
+threat 
+identification 
+vulnerability 
+identification 
+incident 
+identification 
+Assets and Target 
+Description
+Risk Model
+2025-26 AMI CYBER-RISK CASE STUDY 32
+--- pag 33 ---
+Incident Identification
+2025-26 AMI CYBER-RISK CASE STUDY 33
+--- pag 34 ---
+Risk Analysis
+STEP 3 
+2025-26 AMI CYBER-RISK CASE STUDY 34
+--- pag 35 ---
+Recap: Risk Analysis
+The risk analysis is the activity aiming to estimate and determine the level of the 
+identified risks 
+Observation 1: the risk level is derived from the combination of the likelihood 
+and consequence 
+Likelihoods 
+Estimation 
+Consequences 
+Estimation
+Risk Estimation
+2025-26 AMI CYBER-RISK CASE STUDY 35
+--- pag 36 ---
+Risk Analysis
+Goal: assess the likelihood of the identified incidents and their consequence for 
+each of the affected assets
+Information sources: same as those used for risk identification.
+The main difference is that now we also need to consider
+◦ the severity of vulnerabilities
+◦ likelihood of threats and incidents
+◦ consequence of incidents
+2025-26 AMI CYBER-RISK CASE STUDY 36
+--- pag 37 ---
+Risk Analysis process
+According with the scales identified in the Context Establishment phase, we 
+proceed by answering to the following questions:
+2025-26 AMI CYBER-RISK CASE STUDY 37
+--- pag 38 ---
+Malicious Threat Analysis 
+Main sources of information for the likelihood estimation:
+◦ event logs provided by the distribution system operator
+◦ expert judgments of the participants 
+We choose to follow an approach inspired by the OWASP risk-rating method1
+◦ The factors are rated on a scale from 0 to 9. 
+1 - https://www.owasp.org/index.php/OWASP_Risk_Rating_Methodology2025-26 AMI CYBER-RISK CASE STUDY 38
+--- pag 39 ---
+Malicious Threat Analysis 
+Main sources of information for the likelihood estimation:
+◦ event logs provided by the distribution system operator
+◦ expert judgments of the participants 
+We choose to follow an approach inspired by the OWASP risk-rating method1
+◦ The factors are rated on a scale from 0 to 9. 
+Factors Description
+Skill Level
+How technically skilled is this group of threat agents? 
+No technical skills (1), some technical skills (3), advanced computer user (5), network 
+and programming skills (6), security penetration skills (9)
+Motive How motivated is this group of threat agents to find and exploit this vulnerability? Low or no reward (1), possible reward (4), high reward (9)
+Opportunity
+What resources and opportunities are required for this group of threat agents to find 
+and exploit this vulnerability? 
+Full access or expensive resources required (0), special access or resources required (4), 
+some access or resources required (7), no access or resources required (9)
+Size
+How large is this group of threat agents? 
+Developers (2), system administrators (2), intranet users (4), partners (5), authenticated 
+users (6), anonymous Internet users (9)
+1 - https://www.owasp.org/index.php/OWASP_Risk_Rating_Methodology2025-26 AMI CYBER-RISK CASE STUDY 39
+--- pag 40 ---
+Malicious Threat Analysis
+Let’s now analyse each row of the Table relating Threats and Threat Sources 
+2025-26 AMI CYBER-RISK CASE STUDY 40
+--- pag 41 ---
+Malicious Threat Analysis 
+Threat: DDoS attack on the central system
+Threat Source: script kiddie
+Factors Score [1, 9] Rationale
+Skill Level 3 She/he is relatively unskilled and unable to perform complicated attacks 
+Motive 1 Motive generally weak 
+Opportunity 7 She/he has enough resources and opportunities to conduct the attack (low cost)
+Size 
+(i.e., it is a measure of how 
+large this group of threat 
+sources is )
+7 script kiddies can reside anywhere in the world 
+AVG 4,5
+2025-26 AMI CYBER-RISK CASE STUDY 41
+--- pag 42 ---
+Malicious Threat Analysis
+Let’s now analyse each row of the Table relating Threats and Threat Sources 
+2025-26 AMI CYBER-RISK CASE STUDY 42
+--- pag 43 ---
+Malicious Threat Analysis 
+Threat: DDoS attack on the central system
+Threat Source: cyber-terrorist
+Factors Score [1, 9] Rationale
+Skill Level 7 May command significant resources and skill, in 
+some cases even being supported by nation 
+states. Able to perform long-term planning, 
+preparation, and carrying out of attacks 
+Motive 8
+Opportunity 7
+Size 
+(i.e., it is a measure of how 
+large this group of threat 
+sources is )
+3 Cyber-terrorist are far less than script kiddie
+AVG 6,25
+2025-26 AMI CYBER-RISK CASE STUDY 43
+--- pag 44 ---
+Malicious Threat Analysis 
+Based on these results (4,5 and 6,25), considering the worse case, and using our 
+own likelihood scale, we estimate the likelihood of this threat to be Likely
+0 - 1,8
+1,8 – 3,6
+3,6 – 5,4
+5,4 – 7,2
+7,2 - 9
+check that the estimate is supported by the available event logs and 
+confirmed by the participants from the distribution system operator 
+2025-26 AMI CYBER-RISK CASE STUDY 44
+--- pag 45 ---
+Malicious Threat Analysis
+Iterating over all the Threats identified we get the following estimation
+Threat Likelihood
+DDoS attack on the central system Likely 
+Tampering with all or most control data in transit from the central system to the 
+choke component Possible
+Tampering with data in transit from the metering terminal to the central system Possible
+Malware to manipulate meter data is installed on the metering terminal through 
+connection to the external meter Possible 
+Metering node infected by malware Rare
+Tampering with control data in transit from the central system to the choke 
+components for selected electricity customers 
+Unlikely 
+Illegitimate control data sent to the choke components from the central system Unlikely 
+2025-26 AMI CYBER-RISK CASE STUDY 45
+--- pag 46 ---
+Non-Malicious Threat Analysis
+For each identified threat, start by considering the threat source
+2025-26 AMI CYBER-RISK CASE STUDY 46
+--- pag 47 ---
+Non-Malicious Threat Analysis
+To estimate the Likelihood, it is possible to consider information such as event
+logs, expert judgments, interviews or questionnaires, and available statistics
+about the typical likelihood of similar threats in enterprises and other
+organizations.
+2025-26 AMI CYBER-RISK CASE STUDY 47
+--- pag 48 ---
+Risk Analysis process
+According with the scales identified in the Context Establishment phase, we 
+proceed by answering to the following questions:
+2025-26 AMI CYBER-RISK CASE STUDY 48
+--- pag 49 ---
+Vulnerability Analysis
+The next step consists of analysing vulnerabilities. 
+For this we choose to use a simple scale consisting of the steps High, Medium, 
+and Low 
+Severity Score
+0-3 Low
+3-6 Medium
+6-9 High
+2025-26 AMI CYBER-RISK CASE STUDY 49
+--- pag 50 ---
+Malicious Threat Vulnerabilities
+To provide Vulnerability severity estimation we can use as information sources:
+◦ expert judgments, statistics, and open repositories
+◦ vulnerability scans, security testing, penetration testing, and code review
+Inspired by the OWASP risk-rating method we rate vulnerabilities as follow
+Factors Description
+ease of discovery How easy is it for this group of threat agents to discover this vulnerability? Practically impossible (1), difficult (3), easy (7), automated tools available (9)
+ease of exploit How easy is it for this group of threat agents to actually exploit this vulnerability? Theoretical (1), difficult (3), easy (5), automated tools available (9)
+awareness How well known is this vulnerability to this group of threat agents? Unknown (1), hidden (4), obvious (6), public knowledge (9)
+intrusion detection
+How likely is an exploit to be detected? 
+Active detection in application (1), logged and reviewed (3), logged without review 
+(8), not logged (9)
+2025-26 AMI CYBER-RISK CASE STUDY 50
+--- pag 51 ---
+Malicious Threat Vulnerabilities
+As a result of the analysis done in step 2 Risk Identification, we identified 5 
+different vulnerabilities associated to the malicious threats 
+1. Inadequate attack detection and response on central system 
+2. Weak encryption and integrity check 
+3. Unprotected local network, no sanitation of input data from the external meter 
+4. Outdated antivirus protection on metering node 
+5. Four-eyes principle not implemented, no logging of actions of individual central 
+system operators 
+Let’s analyse them one by one
+2025-26 AMI CYBER-RISK CASE STUDY 51
+--- pag 52 ---
+Malicious Threat Vulnerabilities
+Vulnerability: Inadequate attack detection and response on central system 
+Factors Score [1, 9] Rationale
+ease of discovery 7 Checking whether systems are vulnerable to DDoS attacks is often straightforward 
+ease of exploit 5 After conducting tests, we verified that this vulnerability can be exploited
+awareness 6 knowledge of the existence of such vulnerabilities is widespread 
+intrusion detection 7 After Tests we verified that intrusions are usually not detected when they happen 
+AVG 6,25
+2025-26 AMI CYBER-RISK CASE STUDY 52
+--- pag 53 ---
+Malicious Threat Vulnerabilities
+Vulnerability Severity
+Inadequate attack detection and response on central system High
+Weak encryption and integrity check Medium
+Unprotected local network, no sanitation of input data from 
+the external meter Medium
+Outdated antivirus protection on metering node High
+Four-eyes principle not implemented, no logging of actions of 
+individual central system operators High
+Iterating over all the Vulnerabilities identified we get the following estimation
+2025-26 AMI CYBER-RISK CASE STUDY 53
+--- pag 54 ---
+Non-malicious Threat Vulnerabilities 
+Observation: For the non-malicious threats there is no intent to discover and 
+exploit vulnerabilities
+We try to understand the extent to which there is a lack of barriers that could 
+prevent threats from leading to incidents
+2025-26 AMI CYBER-RISK CASE STUDY 54
+--- pag 55 ---
+Non-malicious Threat Vulnerabilities
+As a result of the analysis done in step 2 Risk Identification, we identified 4 
+different vulnerabilities associated to non-malicious threats 
+1. Single communication channel between central system and metering terminal
+2. Poor Testing
+3. Poor training and heavy workload
+4. Inadequate overvoltage protection
+In this case the assessment is done analysing the environment and making 
+consideration over the processes in place
+2025-26 AMI CYBER-RISK CASE STUDY 55
+--- pag 56 ---
+Non-malicious Threat Vulnerabilities 
+2025-26 AMI CYBER-RISK CASE STUDY 56
+--- pag 57 ---
+Risk Analysis process
+According with the scales identified in the Context Establishment phase, we 
+proceed by answering to the following questions:
+2025-26 AMI CYBER-RISK CASE STUDY 57
+--- pag 58 ---
+Likelihood of Incidents 
+In order to estimate the likelihood of incidents, we consider the analysis of 
+threats that lead to the incidents and the vulnerabilities that the threats exploit 
+2025-26 AMI CYBER-RISK CASE STUDY 58
+--- pag 59 ---
+Likelihood of Incidents caused by 
+malicious threats
+At the end of the Analysis done
+in step 2 Risk Identification we
+identified these incidents
+2025-26 AMI CYBER-RISK CASE STUDY 59
+--- pag 60 ---
+Likelihood of Incidents caused by 
+malicious threats
+Considerations
+◦ Event logs show only two such incidents for the last three years (which corresponds to
+Possible)
+◦ However, there is an increasing trend of this type of incidents
+◦ Although the number of DDoS attacks that succeed will likely be lower than the
+number of attempts, we still estimate that the frequency for the incident also lies
+within the interval of Likely on our scale.
+Incident Data from metering nodes cannot be received by the central system due to DDoS attack Likelihood: Likely
+Threat DDoS attack on the central system Likelihood: Likely
+Vulnerability Inadequate attack detection and response on central system Severity: High
+2025-26 AMI CYBER-RISK CASE STUDY 60
+--- pag 61 ---
+Likelihood of Incidents caused by 
+non-malicious threats
+At the end of the Analysis done
+in step 2 Risk Identification we
+identified these incidents
+2025-26 AMI CYBER-RISK CASE STUDY 61
+--- pag 62 ---
+Likelihood of Incidents caused by 
+non-malicious threats
+Incident
+Mistakes during maintenance of the central 
+system disrupt control signals to the choke 
+component 
+Likelihood: Likely
+Threat Mistakes during update/maintenance of the central system Likelihood: Certain
+Vulnerability Poor training and heavy workload Severity: Medium
+Incident
+Mistakes during maintenance of the central 
+system prevent reception of data from 
+metering nodes 
+Likelihood: Likely
+Threat Mistakes during update/maintenance of the central system Likelihood: Certain
+Vulnerability Poor training and heavy workload Severity: Medium
+2025-26 AMI CYBER-RISK CASE STUDY 62
+--- pag 63 ---
+Likelihood of Incidents caused by 
+malicious threats
+CONSIDERATIONS
+◦ At first glance the two incidents seems to occur with the same frequency
+◦ However, we found before that there are routines in place for reviewing and
+testing the system before changes are launched
+◦ Considering that provisioning of power to the electricity customer is more
+critical than the continuous reading of meter data, the routines are stronger
+with respect to updates and changes that may affect control data
+◦ This observation, combined with the data logs, leads us to the likelihood
+Unlikely regarding control data to the choke component, and the likelihood
+Possible regarding the reception of meter data
+2025-26 AMI CYBER-RISK CASE STUDY 63
+--- pag 64 ---
+Likelihood of Incidents caused by 
+non-malicious threats
+Incident
+Mistakes during maintenance of the central 
+system disrupt control signals to the choke 
+component 
+Likelihood: 
+Unlikely
+Threat Mistakes during update/maintenance of the central system Likelihood: Certain
+Vulnerability Poor training and heavy workload Severity: Medium
+Incident
+Mistakes during maintenance of the central 
+system prevent reception of data from 
+metering nodes 
+Likelihood: 
+Possible
+Threat Mistakes during update/maintenance of the central system Likelihood: Certain
+Vulnerability Poor training and heavy workload Severity: Medium
+2025-26 AMI CYBER-RISK CASE STUDY 64
+--- pag 65 ---
+Risk Analysis process
+According with the scales identified in the Context Establishment phase, we 
+proceed by answering to the following questions:
+2025-26 AMI CYBER-RISK CASE STUDY 65
+--- pag 66 ---
+Consequences of Incidents
+At the end of the Analysis done
+in step 2 Risk Identification we
+identified these incidents
+harming the 3 identified assets
+Recall: The consequence of an incident must be judged for each asset it harms. 
+2025-26 AMI CYBER-RISK CASE STUDY 66
+--- pag 67 ---
+Consequences of Incidents
+In order to estimate
+consequences, we need to
+consider the consequence scale
+for the identified asset
+This require to estimate the expected 
+time to detect and respond to an 
+attack, as well as the number of 
+affected electricity customers 
+2025-26 AMI CYBER-RISK CASE STUDY 67
+--- pag 68 ---
+Consequences of Incidents
+CONSIDERATIONS
+◦ In the experience of the distribution system operator, which is supported by their 
+internal investigation reports of the incidents, the DDoS attacks that have occurred 
+before have never caused loss of availability for more than one day
+◦ The number of electricity customers whose meter data becomes unavailable can, 
+however, be higher than before, as the customer base has increased
+◦ Based on this information we therefore assign the consequence estimate Moderate to 
+the incident
+2025-26 AMI CYBER-RISK CASE STUDY 68
+--- pag 69 ---
+Consequences of Incidents
+2025-26 AMI CYBER-RISK CASE STUDY 69
+--- pag 70 ---
+Consequences of Incidents
+2025-26 AMI CYBER-RISK CASE STUDY 70
+--- pag 71 ---
+Risk Evaluation
+STEP 4
+2025-26 AMI CYBER-RISK CASE STUDY 71
+--- pag 72 ---
+Recap: Evaluation of Cyber-risk 
+4 main steps (not too much different from the general case)
+Consolidation of risk analysis results
+Evaluation of risk level
+Risk aggregation
+Risk grouping
+2025-26 AMI CYBER-RISK CASE STUDY 72
+--- pag 73 ---
+Consolidation of Risk Analysis Results 
+The goal of this activity is to make sure that the correct risk level is assigned to 
+each risk 
+The central question is not whether each likelihood and consequence estimate is 
+correct, but rather whether the resulting risk level is correct 
+Examples:
+Let us consider the risk “Malware compromises 
+meter data”. 
+• we assigned likelihood Rare and 
+consequence Moderate. 
+• According to the risk evaluation criteria 
+defined in step 1 we get a risk level Low. 
+• Even if the likelihood is increased to Unlikely, 
+the risk level will remain Low. 
+• Hence, for this risk, the distinction between 
+these two likelihood levels is not essential for 
+determining the risk level 
+Let us consider the risk “Mistakes during 
+maintenance of the central system prevent 
+reception of data from metering nodes”.
+If we are uncertain whether the 
+consequence should remain at Minor or 
+perhaps be increased to Moderate, then 
+we need to investigate the issue, as this 
+would bring the risk level from Low to 
+Medium
+2025-26 AMI CYBER-RISK CASE STUDY 73
+--- pag 74 ---
+Consolidation of Risk Analysis Results 
+We also make sure to check whether there are any risks that are both malicious and 
+non-malicious. 
+◦ This is typically the case if malicious and non-malicious threats can result in the same 
+incident
+In our case, this would mean that the same incident occurs in both malicious and 
+non-malicious Table. 
+In such cases we need to check that the likelihood and consequence estimates are 
+consistent, and that both the malicious and the non-malicious causes have been 
+considered when estimating the likelihood
+This can be easy to overlook since we are dealing with the malicious and non-
+malicious risks separately during much of the risk assessment
+2025-26 AMI CYBER-RISK CASE STUDY 74
+--- pag 75 ---
+Evaluation of Risk Level
+The risk level of each risk is determined by its likelihood and consequence 
+according to the risk matrix. In our case, risk evaluation is performed simply by 
+plotting each risk in the risk matrix 
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical
+Major
+Moderate
+Minor
+Insignificant
+2025-26 AMI CYBER-RISK CASE STUDY 75
+--- pag 76 ---
+Evaluation of Risk Level
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical 2
+Major 6
+Moderate 4, 5 8 1
+Minor 3
+Insignificant 7
+2025-26 AMI CYBER-RISK CASE STUDY 76
+--- pag 77 ---
+Evaluation of Risk Level
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical
+Major 13
+Moderate 11, 12, 14
+Minor 15 9
+Insignificant 16, 17 10
+2025-26 AMI CYBER-RISK CASE STUDY 77
+--- pag 78 ---
+Risk Aggregation
+During the evaluation we need to take into account that some risks may “pull in 
+the same direction” to the degree that they should actually be evaluated as a 
+single risk. 
+There are basically two cases where this may hold 
+CASE 1
+Even if the risk of incident X harming asset A and the risk of
+incident X harming asset B are both low, it may be that the
+combined effect of harm to A and B warrants a higher risk
+level for the aggregation of these risks.
+In this case
+• the likelihood of the aggregated risks remains the same
+• the consequence is the joint consequence of the two
+risks.
+Asset A
+Asset B
+Incident X harms
+2025-26 AMI CYBER-RISK CASE STUDY 78
+--- pag 79 ---
+Risk Aggregation
+During the evaluation we need to take into account that some risks may “pull in 
+the same direction” to the degree that they should actually be evaluated as a 
+single risk. 
+There are basically two cases where this may hold 
+CASE 2
+Even if the risk of each individual incident
+harming the asset in question is low, it may be
+that the combined effect on the asset yields a
+higher risk.
+A typical situation in which we might aggregate
+is when
+• the incidents are of the same nature
+• the occurrences of the incidents are
+triggered by the same threat.
+Asset C
+Incident X1
+harms
+Incident X2
+2025-26 AMI CYBER-RISK CASE STUDY 79
+--- pag 80 ---
+Risk Aggregation
+Going through Incident Tables, there are no instances where a single incident harms 
+more than one asset. 
+Case 1 does not hold!
+2025-26 AMI CYBER-RISK CASE STUDY 80
+--- pag 81 ---
+Risk Aggregation
+However, risk no. 4, Malware compromises meter data, and risk no. 11, Software 
+bug on the metering terminal compromises meter data, both concern software 
+on the metering nodes and harm the integrity of meter data. 
+Case 2 hold
+◦ they can therefore be viewed as special instances of a more generic incident, which we 
+can call Software on the metering node compromises meter data. 
+Risk Likelihood Consequence
+(4) Malware compromises meter data Rare Moderate
+(11) Software bug on the metering terminal 
+compromises meter data
+Unlikely Moderate
+(4 + 11) Software on the metering node compromises 
+meter data
+Possible Moderate
+With similar considerations, it seems reasonable to
+aggregate risks nos. 5 and 12, and risks nos. 6 and 13.
+For the rest we decide to retain the original risks.
+2025-26 AMI CYBER-RISK CASE STUDY 81
+--- pag 82 ---
+Risk Matrix after aggregation
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical 2
+Major 6, 13 (6+13)
+Moderate 8, 11, 12, 14 (4+11), (5+12) 1
+Minor 15 3 9
+Insignificant 16, 17 10
+2025-26 AMI CYBER-RISK CASE STUDY 82
+--- pag 83 ---
+Risk Grouping 
+Observation: several risks may have benefit from the same treatment
+In order to find out how to further group risks for our assessment, we 
+systematically go through the results of the risk identification 
+Do any of these risks have anything in common that indicates that they will bene-
+fit from the same treatment? 
+Example
+2025-26 AMI CYBER-RISK CASE STUDY 83
+--- pag 84 ---
+Risk Grouping
+o Increasing the likelihood or consequence of either of them by a single step would 
+bring its risk level to Medium. 
+o Treatments that address both these risks are therefore quite likely to be worth the 
+cost. 
+o By grouping such risks we make it easier to take such considerations into account. 
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical 2
+Major 6, 13 (6+13)
+Moderate 8, 11, 12, 14 (4+11), (5+12) 1
+Minor 15 3 9
+Insignificant 16, 17 10
+2025-26 AMI CYBER-RISK CASE STUDY 84
+--- pag 85 ---
+Risk Treatment 
+STEP 5
+2025-26 AMI CYBER-RISK CASE STUDY 85
+--- pag 86 ---
+The final step of the cyber-risk assessment starts with identification of 
+treatments for selected risks
+We then assess the effect of the treatments and consider whether the residual 
+risk is acceptable. 
+If it is, the documentation is finalized and the process terminates, otherwise we 
+need to go back and do another iteration of the treatment identification. 
+2025-26 AMI CYBER-RISK CASE STUDY 86
+--- pag 87 ---
+Treatment Identification for 
+malicious risks
+Ideally, we would of course like to find treatments for all identified risks. 
+However, since we always have limited time and resources, we need to focus on 
+those that are most important. 
+We therefore start by selecting risks based on the results of the risk evaluation. 
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical 2
+Major 6, 13 (6+13)
+Moderate 8, 11, 12, 14 (4+11), (5+12) 1
+Minor 15 3 9
+Insignificant 16, 17 10
+2025-26 AMI CYBER-RISK CASE STUDY 87
+--- pag 88 ---
+Treatment Identification for 
+malicious risks
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical 2
+Major 6, 13 (6+13)
+Moderate 8, 11, 12, 14 (4+11), (5+12) 1
+Minor 15 3 9
+Insignificant 16, 17 10
+2025-26 AMI CYBER-RISK CASE STUDY 88
+--- pag 89 ---
+Treatment Identification for 
+malicious risks
+The next step is to identify treatments for the selected risks. 
+For each risk we therefore create a small table summarizing relevant information 
+for the treatment 
+Element Description
+Risk n.
+Incident
+Asset
+Threat Source
+Threat
+Attack Point
+Vulnerability
+Treatment
+2025-26 AMI CYBER-RISK CASE STUDY 89
+--- pag 90 ---
+Treatment Identification for 
+malicious risks
+Element Description
+Risk n. 1
+Incident Data from metering nodes cannot be received by the central system due to DDoS attack
+Asset Availability of meter data
+Threat Source Script kiddie; Cyber-terrorist 
+Threat DDoS attack on the central system
+Attack Point Internet connection to the central system
+Vulnerability Inadequate attack detection and response on central system
+Treatment Implement state-of-the-art DDoS attack detection and response mechanism on central system 
+2025-26 AMI CYBER-RISK CASE STUDY 90
+--- pag 91 ---
+Risk Acceptance
+Implementing treatments always carries a cost 
+For each treatment we therefore need to weigh its effect against its cost 
+We first estimate the effect of a treatment in terms of reduced risk level for the 
+affected risks, before estimating its cost 
+Quantitative
+ vs
+ Qualitative
+2025-26 AMI CYBER-RISK CASE STUDY 91
+--- pag 92 ---
+Cost-Benefit Analysis
+Risk Data from metering nodes cannot be received by the central system due to DDoS attack 
+Risk Level High
+Treatment Implement state-of-the-art DDoS attack detection and response mechanism on central system
+Considerations
+◦ Implementing the treatment will hardly prevent script kiddies or cyber-terrorists from 
+launching DDoS attacks  -> No effect on the threat
+◦ However, early detection will reduce the likelihood that the attack actually leads to the 
+incident in question -> Likelihood moves from Likely to Possible
+◦ a prompt response implies that fewer electricity customers are affected, and that they 
+are affected for a shorter period -> Consequence moves from Moderate to Minor
+◦ The overall risk level decreases from High to Low
+2025-26 AMI CYBER-RISK CASE STUDY 92
+--- pag 93 ---
+Cost-Benefit Analysis
+Risk Data from metering nodes cannot be received by the central system due to DDoS attack 
+Risk Level High
+Treatment Implement state-of-the-art DDoS attack detection and response mechanism on central system
+Considerations
+◦ the treatment requires a significant investment in hardware and network 
+infrastructure 
+◦ Arriving at an adequate set of detectors (preferably combining anomaly-based 
+and signature-based approaches) will take time and effort. 
+◦ The cost of the treatment is therefore High. 
+2025-26 AMI CYBER-RISK CASE STUDY 93
+--- pag 94 ---
+Cost-Benefit Analysis
+Iterating over the risk we got the following table
+2025-26 AMI CYBER-RISK CASE STUDY 94

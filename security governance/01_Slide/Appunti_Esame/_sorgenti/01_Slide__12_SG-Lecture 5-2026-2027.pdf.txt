@@ -1,0 +1,411 @@
+
+--- pag 1 ---
+Security Governance
+Master of Science in Cyber Security
+AA 2026/2027
+AN INTRODUCTION TO RISK MANAGEMENT
+--- pag 2 ---
+What is Risk?
+Informally a risk is the potential that something goes wrong and thereby causes 
+harm or loss. 
+A risk is the likelihood of an incident and its 
+consequence for an asset. 
+An incident is an event that harms or reduces 
+the value of an asset. 
+An asset is anything of value to a party. 
+A party is an organization, company, 
+person, group, or other body on whose 
+behalf a risk assessment is conducted. 
+A likelihood is the chance of something 
+to occur. 
+A consequence is the impact of 
+an incident on an asset in terms 
+of harm or reduced asset value. 
+--- pag 3 ---
+What is Risk Management?
+Requirement: A risk management process must be adequate, efficient, and effective. 
+Risk management comprises coordinated 
+activities to direct and control an organization with 
+regard to risk. 
+Risk Management 
+Principles
+Risk Management 
+Framework
+Risk Management 
+Process
+inspiration
+Experience, Lessons Learnt
+Risk Management 
+Standard
+--- pag 4 ---
+A Standard for Risk Management: 
+ISO 31000
+ISO 31000 provides guidelines on managing risk faced by organizations and can be
+customized to any organization and its context.
+It provides a common approach to managing any type of risk and is not industry or
+sector specific.
+It can be used throughout the life of the organization and can be applied to any
+activity, including decision-making at all levels.
+ISO 31000 cannot be used for certification purposes, but does provide guidance for
+internal or external audit programmes.
+◦ Organizations using it can compare their risk management practices with an internationally
+recognised benchmark, providing sound principles for effective management and corporate
+governance
+Last Release: 2018
+--- pag 5 ---
+ISO 31000
+
+--- pag 6 ---
+ISO 31000 - Principles
+Risk Management is an 
+integral part of all 
+organizational activities
+A structured and 
+comprehensive approach to 
+risk management contributes 
+to consistent and comparable 
+results
+RM framework and processes 
+are customized and 
+proportionate to the 
+organization’s external and 
+internal context related to its 
+objectives
+Through learning and 
+experience
+Influence all aspects of risk 
+management
+Information and uncertainty is 
+the base for RM activities. 
+They must be timely, clear and 
+available to relevant 
+stakeholders
+Changes must be taken in to account 
+and managed in an appropriate and 
+timely manner
+Involving stakeholders increases 
+awareness and informed risk 
+management
+--- pag 7 ---
+ISO 31000 - Framework
+Purpose - assist the organization in integrating risk management into significant activities and
+functions
+Effectiveness - depends on the framework integration into the governance of the organization,
+including decision-making.
+Customization
+is needed
+--- pag 8 ---
+ISO 31000 - Process
+Suggests how to structure processes involved in the risk management activities
+--- pag 9 ---
+activities aiming to provide, share, or obtain information and to 
+interact with stakeholders regarding the management of risk 
+Risk Management General Process
+It is composed by 3 main sub-processes
+Communication and 
+Consultation
+Risk Assessment Monitoring and Review
+activities aiming to understand and document the risk 
+picture for specific parts or aspects of a system or an 
+organization 
+Check the current status to identify deviations from 
+the expected one and determine the effectiveness of 
+the risk management process, framework, risks and 
+treatments 
+--- pag 10 ---
+Communication and Consultation
+Establish a Consultative Team
+Define a Plan for Communication and Consultation
+Ensure Endorsement of the Risk Management Process
+Communicate Risk Assessment Results
+o This process may concern any part or activity of the overall risk management
+process.
+o Efficient and adequate communication and consultation support awareness
+o it is useful to establish a consultative team (or a single responsible in small
+companies) with defined responsibilities for the communication and
+consultation.
+o Consultative team typically includes internal stakeholders (e.g., decision
+makers, risk managers, employees with insight into the organization, board
+members, customers).
+o Roles and responsibilities of the team members must be clearly defined and
+specified.
+--- pag 11 ---
+Communication and Consultation
+Establish a Consultative Team
+Define a Plan for Communication and Consultation
+Ensure Endorsement of the Risk Management Process
+Communicate Risk Assessment Results
+o The consultative team (or those responsible for the communication and
+consultation) should be involved in defining the plan and procedures
+o organizations should establish procedures for how to support any of the
+processes of the overall risk management. This includes, for example,
+ensuring that
+o different areas of expertise are brought together during risk assessments,
+o interests of all relevant stakeholders are considered,
+o risk evaluation criteria are appropriate, and
+o decision making is informed.
+--- pag 12 ---
+Communication and Consultation
+Establish a Consultative Team
+Define a Plan for Communication and Consultation
+Ensure Endorsement of the Risk Management Process
+Communicate Risk Assessment Results
+o good procedures for communication and consultation help to ensure
+endorsement of and support for the risk management process
+o it is important to achieve a common agreement on and mutual understanding
+of how risk should be managed
+--- pag 13 ---
+Communication and Consultation
+Establish a Consultative Team
+Define a Plan for Communication and Consultation
+Ensure Endorsement of the Risk Management Process
+Communicate Risk Assessment Results
+o The risk assessment results may be important for
+o demonstrating policy adherence or compliance with directives and
+regulations.
+o justifying treatment plans, including the required resources for risk
+mitigation.
+o Communicating the results helps those with a vested interest to understand
+the basis on which decisions are made and why particular actions are
+required.
+o This, in turn, helps to ensure endorsement of risk treatment plans from key
+stakeholders.
+--- pag 14 ---
+Risk Assessment
+The risk assessment process is divided in 5 steps
+Step 1: Context Establishment
+Step 2: Risk Identification
+Step 3: Risk Analysis
+Step 4: Risk Evaluation
+Step 5: Risk Treatment
+--- pag 15 ---
+Context Establishment
+GOAL
+Identify and Describe the Context of the Risk Assessment process
+The first task to perform is the identification (and documentation) of the context 
+relevant for the assessment
+◦ External Context: description of societal, legal, regulatory, and financial environment  
+and of the relationships with external stakeholders
+◦ Internal Context: description of relevant goals, objectives, policies, and capabilities that 
+may determine how risk should be assessed 
+Then, goals and objectives of the risk assessment must be defined
+◦ participation of decision makers is needed
+--- pag 16 ---
+Context Establishment
+The target of assessment is 
+the parts and aspects of the 
+system that are the subject 
+of the risk assessment
+defines what is held 
+inside of and what is held 
+outside of the assessment
+The scope of the assessment 
+is the extent or range of a risk 
+assessment
+identification and 
+documentation of the 
+assets with respect to 
+which the risk 
+assessment is conducted
+The focus of the assessment 
+is the main issue or central 
+area of attention in a risk 
+assessment
+CONTEXT ESTABLISHMENT
+⊃
+taken for granted or 
+accept as true about 
+the system in question
+Assumptions
+--- pag 17 ---
+Context Description
+The context description is the input for the risk assessment process and must 
+contain:
+1. Identification of the party involved in the Assessment
+2. Assumption declaration
+3. Relevant Assets identification for the Risk Assessment (focus of the 
+assessment)
+4. Risk scales Definition
+1. for consequences and likelihoods 
+2. they can be quantitative or qualitative, continuous, discrete, or given as intervals. 
+5. risk evaluation criteria (terms of reference by which the significance of risk is 
+assessed)
+--- pag 18 ---
+Risk Identification
+The risk identification is the set of activities aiming to identify, describe, and 
+document risks and possible causes of risk 
+Observation 1: a risk is always associated with an incident 
+Observation 2: there are three elements without which there can be no risk 
+Asset
+ Vulnerability
+ Threat
+Without assets there
+is nothing to harm
+Without vulnerabilities there is
+no way to cause harm
+Without threats there
+are no causes of harm
+--- pag 19 ---
+Risk Identification
+Our Scope
+Conduct the risk identification with respect to the identified
+assets by
+1. identifying threats and
+2. understanding how the threats may lead to incidents (and
+thereby risks) by exploiting vulnerabilities
+--- pag 20 ---
+A bit of Terminology
+Risk
+A vulnerability is a 
+weakness, flaw, or 
+deficiency that can 
+be exploited by a 
+threat to cause 
+harm to an asset 
+A threat is an 
+action or event 
+that is caused by 
+a threat source 
+and that may lead 
+to an incident. 
+A threat source is 
+the potential 
+cause of an 
+incident. 
+Exploit
+Lead
+--- pag 21 ---
+Risk Analysis
+The risk analysis is the activity aiming to estimate and determine the level of the 
+identified risks 
+Observation 1: the risk level is derived from the combination of the likelihood 
+and consequence 
+Likelihoods 
+Estimation 
+Consequences 
+Estimation
+Risk Estimation
+--- pag 22 ---
+Likelihoods Estimation
+Likelihood estimation is to determine the frequency or probability of incidents to 
+occur using the defined likelihood scale. 
+It requires the use of techniques for gathering empirical data. 
+Many of the risk-modelling techniques (i.e.,  Bayesian networks, attack trees, and 
+CORAS diagrams) support the likelihood estimation and documentation 
+Very often, we need to understand how risks are most likely to arise, and which 
+threat sources are most important. 
+◦ try to estimate the likelihood that threat sources initiate threats, 
+◦ try to estimate the likelihood that such threats may lead to incidents. 
+--- pag 23 ---
+Consequences Estimation
+RECALL: An incident represents one risk for each of the assets it harms
+Thus, it is necessary to estimate the consequence for each of these assets.
+The consequence estimation should be conducted by a walk-through of all
+identified incidents and assigning the estimates with the involvement of
+personnel representing the party or someone who can judge consequences on
+behalf of the party.
+--- pag 24 ---
+Risk Evaluation
+oThe risk evaluation is the set of activities involving the comparison of the risk analysis 
+results with the risk evaluation criteria to determine which risks should be considered 
+for treatment 
+This step is quite straightforward given the risk estimates and evaluation criteria 
+However, some steps have to be done
+1. Consolidation of risk analysis results: focus on the risk estimates that we are 
+uncertain about and where this uncertainty implies doubt about the actual risk 
+level 
+2. Evaluation of risk level
+3. Risk aggregation: investigate the identified risks to see whether certain sets of 
+risks should be aggregated and evaluated as a single risk 
+◦ avoid to accept a set of risks that individually are non-critical, yet unacceptable in combination 
+◦ Investigate situation where a number of separate incidents harm the same asset or where the 
+incidents may be caused by the same threat.
+4. Risk grouping: group risks that have elements in common 
+--- pag 25 ---
+Risk Treatment
+The risk treatment is the set of activities aiming to identify and select means for 
+risk mitigation and reduction 
+In principle, we should seek to treat all risks that are unacceptable, but in the 
+end this is a question of cost and benefit, no matter the risk level 
+◦ if a low risk is very cheap to eliminate, we might do so even if the risk in principle is 
+acceptable. 
+◦ if the cost of treating a very high risk is unbearable there may be no other option than 
+to accept it. 
+The risk treatment activity, therefore, should involve both the identification and 
+the analysis of treatments 
+The analysis should take into account that some treatments can create new risks, 
+and that some groups of treatments can reduce the isolated effect of each other.
+--- pag 26 ---
+Risk Treatment
+There are four main options for risk treatment 
+reducing the likelihood and/or consequence of
+incidentsRisk Reduction 
+accept the risk by informed decision 
+Risk Retention 
+avoid the activity that gives rise to the risk in question, 
+which sometimes is the only option for unacceptable 
+risks 
+Risk Avoidance 
+transfer the risk or parts of it to another party, 
+for example, by insurance or sub-contracting Risk Sharing 
+--- pag 27 ---
+Monitoring and Review
+Monitoring is the continual checking, supervising, critically observing, or 
+determining the current status in order to identify deviations from the expected 
+or required status. 
+The review activity is to determine the suitability, adequacy, and effectiveness of 
+the risk management process and framework, as well as risks and treatments. 
+Monitoring and review apply to 
+◦ the underlying risk management framework
+◦ the risk management process
+◦ to the identified risks
+◦ to the measures that the organization implements in order to treat risks
+--- pag 28 ---
+Monitoring and Review
+The main purposes of Monitor and Review process are:
+◦ Ensure that controls are effective and efficient 
+◦ Obtain further information to improve risk assessment 
+◦ Analyse and learn lessons from incidents, changes, trends, successes, and failures 
+◦ Detect changes 
+◦ Identify emerging risks 
+--- pag 29 ---
+Monitoring and Review of Risks 
+Risks are not static and must therefore be monitored and reviewed 
+The monitoring and review of risk serves as a basis for taking actions, such as 
+modifying the risk picture or conducting new risk assessments 
+Asset
+ Vulnerability
+ Threat
+Check changes in
+• asset value or 
+priority over time 
+• internal or external 
+context 
+Check changes in
+• Internal or external 
+changes 
+Sometimes new threats 
+can be observed directly, 
+sometimes a new risk 
+assessment is needed
+• Check vulnerability that 
+potentially could be exposed to 
+new threats 
+• Check vulnerability parameters 
+(e.g., exploitability, diffusion, 
+etc.)
+--- pag 30 ---
+Monitoring and Review of Risk 
+Management 
+WHY MONITORING AND REVIEW OF THE RISK MANAGEMENT PROCESS?
+To ensure that the framework and process, as well as all related activities, 
+procedures, roles, and responsibilities, remain relevant, appropriate, and 
+adequate for the organization 
+WHAT SHOULD BE MONITORED?
+Changes in the internal or external context that may affect the adequacy of the 
+risk management. This may include the following: 
+◦ Legal and environmental context 
+◦ Competition context 
+◦ Assets and asset values 
+◦ Risk evaluation criteria 
+◦ Resources required for adhering to the risk management framework 

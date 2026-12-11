@@ -1,0 +1,149 @@
+
+--- pag 1 ---
+(Exam) Exercises 
+Security Governance 
+MSc Cybersecurity 
+AY 2026-27 
+EX1 
+A telecommunications company provides a web portal where customers can view their personal 
+details. The portal retrieves records from a customer database. Model the threats using STRIDE 
+and propose countermeasures. 
+ 
+EX2 
+A regional health service provides an e-prescription system. A doctor logs in from the clinic and 
+creates a prescription. The system stores it and returns a prescription code to the patient (on 
+paper or by SMS). A pharmacist enters the code, sees the prescription and marks it as dispensed. 
+Every action is recorded in an audit log. Model the threats. Build an attack tree for the goal 
+"Obtain a controlled medicine without a valid prescription". 
+Compute the cheapest attack and show how countermeasures change the result. 
+ 
+EX3 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Assess the risk that an attacker is able to compromise the availability of M3 by assuming that: 
+• M3 is reachable only from machines in LAN2 and from M4 
+• Alice has user access to M8 and she has the bad habits of sharing her credentials with all her 
+colleagues. 
+CVE-2014-0160 
+--- pag 2 ---
+• Bob has user access to M1 and he has poor memory. He leaves all his credentials written around 
+on post it. 
+• Charlie has access to M4 and he is very careful in managing his credentials. However,  he tends 
+sometimes to leave his machine logged in while he is out for a coffee. 
+• The details of the three CVE are reported in the following 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+
+--- pag 3 ---
+EX4 
+The XYZ company is completing an iteration of the risk assessment process. In the context 
+establishment phase, the following risk matrix has been defined and at the end of the risk analysis 
+phase, the following risks have been identified 
+ 
+ 
+The risk listed in the previous table are arising by the following vulnerabilities: 
+ 
+ 
+ 
+ 
+The XYZ company needs to decide how to treat the identified risks and it has available the 
+following mitigations 
+• M1 (100K $) → This treatment partially mitigates V7 (it allows to reduce the likelihood from high 
+to medium). The treatment also patches completely V5 and V8. 
+• M2 (50K $) → This treatment partially mitigates V3 (it allows to reduce the impact from High to 
+Low). 
+• M3 (50K $) → This treatment partially mitigates V6 (it allows to reduce the impact from Critical 
+to High). 
+• M4 (80K $) → This treatment mitigates V1 (it allows to reduce the impact from  critical to high). 
+• M5 (20K $) → This treatment partially mitigates V2 (it allows to reduce the Likelihood from High 
+to Medium) and it mitigates V9 (reducing  the impact from medium to low). 
+• M6 (10K $) → This treatment mitigates V2 (it allows to reduce the Impact from  Medium to Low) 
+Answer to the following points: 
+1. Describe the approach you would use to manage the risk treatment phase 
+2. Assuming you have a budget of 250K $, discuss which of the proposed mitigation you  would 
+implement and why. 
+3. Assuming you have a budget of 150K $, discuss which of the proposed mitigation you would 
+implement and why 
+
+--- pag 4 ---
+EX5 
+A company reports that an employee account may have been compromised. The security team is 
+asked to investigate whether unauthorized access occurred and whether sensitive information 
+was exposed. For each item, decide whether it should be considered Evidence or Not Evidence. 
+1. The authentication server log records a successful login to the employee account from an 
+unfamiliar IP address at 02:14 AM. 
+2. A colleague says that the employee seemed worried about something last week. 
+3. The employee states that they did not access the system that night. 
+4. The firewall logs show multiple failed login attempts against the employee account before 
+the successful login. 
+5. An anonymous online post claims that the company was hacked. 
+6. A screenshot shows an email requesting the employee's password, but the sender and 
+timestamp are not visible. 
+7. The endpoint detection system reports that a suspicious executable was launched on the 
+employee's workstation. 
+8. The IT administrator believes that the employee probably clicked on a phishing link. 
+9. The email gateway log confirms that a phishing email was delivered to the employee's 
+mailbox. 
+10. The employee's workstation was found powered off during the investigation. 
+11. A forensic analysis identifies an executable associated with known credential-stealing 
+malware. 
+12. A manager says that the employee is usually very careful with passwords. 
+13. The database audit log records a large export of customer records using the compromised 
+account. 
+14. A security report from six months ago identified an unpatched vulnerability on the same 
+server. 
+15. The company experienced a similar incident two years ago. 
+ 
+The employee's account was compromised and customer data was stolen. Identify which items 
+support this claim, which contradict it, and which are insufficient. 
+ 
+ 
+--- pag 5 ---
+EX6 
+Let us consider the XYZ company that is rapidly growing both in terms of market and size. The 
+company passed in one year from 20 to 50 employees and most of them have no technical  
+background, but they have been just trained to be able to use the XYZ applications. 
+Given its small size in the past, XYZ has no strict and encoded security process and almost every 
+employee was able to perform all the tasks. Consequently, there were just two types of 
+credentials used to access systems and applications (one as administrator and one as user) that 
+were shared by every employee. 
+However, XYZ realized that its growth in the last period requires an investment in order to manage 
+security risks deriving from improper accesses and that can lead to data breaches in terms of 
+confidentiality and integrity. 
+Considering the context described above and the set of controls reported in Table 1, address the 
+following points: 
+1. Identify the set of controls that XYZ company should implement, providing a motivation for each 
+of them 
+2. For each control selected, provide an implementation plan that XYZ company can follow 
+3. Provide a prioritization of all actions identified by implementation plans. 
+NOTE: For every relevant aspect not explicitly stated, the student should make assumptions and 
+provide answers accordingly. 

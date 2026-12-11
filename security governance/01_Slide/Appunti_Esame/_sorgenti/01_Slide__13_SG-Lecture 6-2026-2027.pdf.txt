@@ -1,0 +1,584 @@
+
+--- pag 1 ---
+Security Governance
+Master of Science in Cyber Security
+AA 2026/2027
+CYBER-RISK MANAGEMENT
+--- pag 2 ---
+Recap: Risk Identification
+Observation
+there are three elements without which there can be no risk
+Asset
+ Vulnerability
+ Threat
+--- pag 3 ---
+Cyber-Systems
+A cyberspace is a collection of interconnected computerized networks, including 
+services, computer systems, embedded processors, and controllers, as well as 
+information in storage or transit. 
+A cyber-system is a system that makes use of a cyberspace. 
+A cyber-physical system is a cyber-system that controls and responds to physical 
+entities through actuators and sensors. 
+--- pag 4 ---
+Cyber-Security
+Cybersecurity is the protection of cyber-systems against cyber- threats. 
+. 
+Malicious
+Caused by intention
+e.g., denial of service (DoS) attacks 
+and injection attacks 
+Non-Malicious
+Accidental
+e.g., crash due to programming errors or loss 
+of Internet connection due to wear and tear 
+of communication cables or other hardware
+A cyber-threat is a threat 
+that exploits a cyberspace
+
+--- pag 5 ---
+How Does Cybersecurity Relate to 
+Information Security 
+Information 
+Security
+Cyber Security
+Information security 
+is the preservation 
+of Information CIA 
+properties
+Cybersecurity concerns 
+protection from threats 
+that use a cyberspace 
+There exists information 
+that must be protected, but 
+their threats do not come 
+from the cyberspace
+Infrastructures are just an 
+example of another 
+important asset that must 
+be protected from threats 
+that use a cyberspace 
+--- pag 6 ---
+Cyber-Risk
+A cyber-risk is a risk that is caused 
+by a cyber-threat. 
+Malicious 
+cyber-risk
+Non-Malicious 
+cyber-risk
+Malicious 
+cyber-risk
+Non-Malicious 
+cyber-risk
+An incident of unauthorized 
+access to some sensitive data 
+can be caused by
+• a hacker (i.e., malicious 
+cyber-risk) 
+• accidental posting of the 
+data on an open website 
+is (i.e., non-malicious 
+cyber-risk) 
+--- pag 7 ---
+activities aiming to provide, share, or obtain information and to 
+interact with stakeholders regarding the management of risk 
+Recap: Risk Management General 
+Process
+It is composed by 3 main sub-processes
+Communication and 
+Consultation
+Risk Assessment Monitoring and Review
+activities aiming to understand and document the risk 
+picture for specific parts or aspects of a system or an 
+organization 
+Check the current status to identify deviations from 
+the expected one and determine the effectiveness of 
+the risk management process, framework, risks and 
+treatments 
+--- pag 8 ---
+Communication and Consultation 
+of Cyber-risk 
+Additional challenges are issued when considering cyber-systems
+1. cyber-systems may potentially have stakeholders everywhere
+ 
+2. there may potentially be adversaries everywhere 
+--- pag 9 ---
+An help comes form…
+Repositories of up-to-date information regarding, for example, 
+◦ cyber-threats, 
+◦ vulnerabilities and incidents, 
+◦ potential and confirmed adversary profiles, 
+◦ current strategies and mechanisms for cyber-risk mitigation
+◦ …
+--- pag 10 ---
+Why cyber-risk assessment is different 
+from generic risk assessment?
+1. the potentially far-reaching extent of a cyberspace implies that also the 
+origins of threats are widespread, possibly global 
+2. the number of potential threat sources and threats, both malicious and non-
+malicious, is very large 
+Need to define procedures and techniques 
+that provide guidance and direction
+--- pag 11 ---
+Cyber-Risk Assessment
+Step 1: Context Establishment
+Step 2: Risk Identification
+Step 3: Risk Analysis
+Step 4: Risk Evaluation
+Step 5: Risk Treatment
+Identification of 
+Malicious cyber-risks
+Identification of Non-
+malicious cyber-risks
+
+--- pag 12 ---
+Context Establishment for Cyber-risk 
+Understanding and documenting the interface to the cyberspace is important for 
+cyber-risk management in general and for identification of cyber-risks in 
+particular 
+Typical assets of concern in the setting of cyber-risk assessment are:
+◦ information
+◦ information infrastructures (including software, services, and networks) 
+The attack surface is all of the different 
+points where an attacker or other threat 
+source could get into the cyber-system, and 
+where information or data can get out 
+--- pag 13 ---
+Identification of Malicious Cyber-risk 
+Attacker Defender (target and a set of assets)
+Risk Assessor
+Observation 
+What we can expect from the adversary depends 
+on the (i) motives, (ii) abilities, (iii) helpers and 
+(iv) resources available to the adversary 
+--- pag 14 ---
+Identification of Malicious Cyber-risk 
+Malicious threat 
+source identification 
+Malicious threat 
+identification 
+Malicious vulnerability 
+identification 
+Malicious incident 
+identification 
+Assets and Target 
+Description
+Risk Model
+--- pag 15 ---
+Malicious threat source 
+identification 
+It is important to understand
+◦  who may want to initiate attacks
+◦ what motivates them
+◦ what their capabilities and intentions are
+◦ how attacks can be launched
+Threat and threat sources as not 
+just just external!
+ Consider that they may be inside 
+your cyber-system
+
+--- pag 16 ---
+Malicious threat identification
+Pay particular attention to the interface to the cyberspace and the documented 
+attack surface 
+Make active use of the description of the target of assessment, investigating 
+where and how attacks can be launched 
+Examples of helpful catalogues and repositories that concern cybersecurity 
+(and cyber-threats in particular) are those that are provided by MITRE and 
+OWASP, NIST etc.
+--- pag 17 ---
+Malicious vulnerability 
+identification
+Focus on the identified attack surface 
+By investigating existing controls and defence mechanisms to determine their 
+strength and adequacy with respect to the identified threats and assets 
+By running  security testing i.e., penetration testing and vulnerability scanning 
+◦ to check whether or how easily a specific threat source can actually launch an attack
+◦ to investigate the severity of known vulnerabilities, 
+◦ to look for potential vulnerabilities, and 
+◦ to look for possible incidents that the malicious threats may lead to 
+--- pag 18 ---
+Malicious incident identification
+investigating how the malicious threats can cause harm to the identified assets 
+given the identified vulnerabilities 
+Help and guidance come from
+◦ event logs about previous incidents of relevance
+◦ investigation of the kinds of incidents that the threats and vulnerabilities may lead to 
+based on the result of penetration testing activities 
+--- pag 19 ---
+Identification of Non-malicious 
+Cyber-risk
+Normally there is no intent or motive behind non-malicious risks… 
+…It is not practical to start by identifying and documenting threat sources
+It is recommend to start from the valuables to be defended 
+  
+--- pag 20 ---
+Identification of Non-malicious 
+Cyber-risk
+1. Answer to the question “In which way the considered asset may be directly 
+harmed?” 
+◦ Each possibility corresponds to an incident
+2. Identify the vulnerabilities and threats that may cause these incidents
+◦ focus only on the parts and aspects of the target that are of relevance to the 
+identified incidents
+3. identify the non-malicious threat sources that can cause the threats. 
+
+--- pag 21 ---
+Identification of Non-malicious Cyber-
+risk 
+Malicious threat 
+source identification 
+Malicious threat 
+identification 
+Malicious vulnerability 
+identification 
+Malicious incident 
+identification 
+Assets and Target 
+Description
+Risk Model
+--- pag 22 ---
+Non-malicious Incident 
+Identification 
+Start by investigating how the assets are represented and how they are related to 
+the target of assessment 
+Accidents and unintended acts are often recurring and known
+Use logs, monitored data, and other historical data to support the identification 
+--- pag 23 ---
+Non-malicious vulnerability 
+identification 
+It is possible to investigate technical parts of the target of assessment, as well as 
+the culture, routines, awareness, and so forth of the organization and personnel 
+in question. 
+Open sources, such as the ISO 27005 standard, come with lists of typical 
+vulnerabilities. 
+--- pag 24 ---
+ISO 27005 Annex Example
+ISO/IEC 27005:2011(E) 
+© ISO/IEC 2011 – All rights reserved 45
+ 
+Annex D 
+(informative) 
+ 
+Vulnerabilities and methods for vulnerability assessment 
+D.1 Examples of vulnerabilities 
+The following table gives examples for vulnerabilities in various security areas, including examples of threats 
+that might exploit these vulnerabilities. The lists can provide help during the assessment of threats and 
+vulnerabilities, to determine relevant incident scenarios. It is emphasized that in some cases other threats may 
+exploit these vulnerabilities as well. 
+Types Examples of vulnerabilities Examples of threats 
+Insufficient maintenance/faulty installation 
+of storage media 
+Breach of information system 
+maintainability 
+Lack of periodic replacement schemes Destruction of equipment or media 
+Susceptibility to humidity, dust, soiling Dust, corrosion, freezing 
+Sensitivity to electromagnetic radiation Electromagnetic radiation 
+Lack of efficient configuration change 
+control Error in use 
+Susceptibility to voltage variations Loss of power supply 
+Susceptibility to temperature variations Meteorological phenomenon 
+Unprotected storage Theft of media or documents 
+Lack of care at disposal Theft of media or documents 
+Hardware 
+Uncontrolled copying Theft of media or documents 
+No or insufficient software testing Abuse of rights 
+Well-known flaws in the software Abuse of rights 
+No 'logout' when leaving the workstation Abuse of rights 
+Disposal or reuse of storage media without 
+proper erasure Abuse of rights 
+Lack of audit trail Abuse of rights 
+Wrong allocation of access rights Abuse of rights 
+Widely-distributed software Corruption of data 
+Applying application programs to the 
+wrong data in terms of time Corruption of data 
+Complicated user interface Error in use 
+Lack of documentation Error in use 
+Incorrect parameter set up Error in use 
+Software 
+Incorrect dates Error in use 
+ 
+--- pag 25 ---
+Non-malicious threat identification 
+We need to answer to the following question:
+Which unintended events may lead to the identified incidents due to the identified 
+vulnerabilities, and how? 
+We need to carefully consider the interface to the cyberspace to identify non-
+malicious threats that arise outside of the system. 
+Relevant sources on typical threats include, for example, the ISO 27005 standard 
+and the NIST risk assessment guide, which provide representative examples of 
+non-malicious threats. 
+--- pag 26 ---
+ISO 27005 Annex Example
+ISO/IEC 27005:2011(E) 
+42 © ISO/IEC 2011 – All rights reserved
+ 
+Annex C 
+(informative) 
+ 
+Examples of typical threats 
+The following table gives examples of typical threats. The list can be used during the threat assessment 
+process. Threats may be deliberate, accidental or environmental (natural) and may result, for example, in 
+damage or loss of essential services. The following list indicates for each threat type where D (deliberate), A 
+(accidental), E (environmental) is relevant. D is used for all deliberate actions aimed at information assets, A is 
+used for all human actions that can accidentally damage information assets, and E is used for all incidents 
+that are not based on human actions. The groups of threats are not in priority order. 
+Type Threats Origin 
+Fire A, D, E 
+Water damage A, D, E 
+Pollution A, D, E 
+Major accident A, D, E 
+Destruction of equipment or media A, D, E 
+Physical damage 
+Dust, corrosion, freezing A, D, E 
+Climatic phenomenon E 
+Seismic phenomenon E 
+Volcanic phenomenon E 
+Meteorological phenomenon E 
+Natural events 
+Flood E 
+Failure of air-conditioning or water supply system A, D 
+Loss of power supply A, D, E Loss of essential services 
+Failure of telecommunication equipment A, D 
+Electromagnetic radiation A, D, E 
+Thermal radiation A, D, E Disturbance due to radiation 
+Electromagnetic pulses A, D, E 
+Interception of compromising interference signals D 
+Remote spying D 
+Eavesdropping D 
+Theft of media or documents D 
+Theft of equipment D 
+Retrieval of recycled or discarded media D 
+Disclosure A, D 
+Data from untrustworthy sources A, D 
+Tampering with hardware D 
+Tampering with software A, D 
+Compromise of 
+information 
+Position detection D 
+--- pag 27 ---
+Non-malicious threat source 
+identification
+Who are the users of the system, and how can they cause the unintended or 
+accidental events? 
+Consider non-human threat sources, such as failure of hardware or other 
+technical components, wear and tear, acts of nature, and so forth. 
+Event logs and historical data aid the identification of non-malicious threat 
+sources, as do open sources such as the abovementioned ISO standard and NIST 
+guide, which both provide categorized lists. 
+--- pag 28 ---
+Analysis of Cyber-risk
+There are two main aspects that distinguish the analysis of cyber-risk from risk 
+analysis in general. 
+1. for malicious threats behind which there is human intent and motive, it can be 
+hard to estimate the likelihood of occurrence. 
+2. due to the nature of cyber-systems we have several options for logging, 
+monitoring, and testing that can facilitate the analysis. 
+Use techniques for threat modelling to describe aspects such as attack prerequisites, 
+attacker skills or knowledge required, resources required, attacker motive, attack 
+opportunity, and so forth.
+ Similar descriptions can be made for vulnerabilities, such as ease of discovery and 
+ease of exploit. 
+In combination, this information can be used to derive likelihoods of threats and 
+incidents 
+--- pag 29 ---
+Evaluation of Cyber-risk 
+4 main steps (not too much different from the general case)
+• Similarly to the general case, focus on the cyber-risks for which 
+the estimates are uncertain
+• Make the distinction between malicious and non-malicious risks
+Consolidation of risk analysis 
+results
+for convenience it is possible to evaluate malicious and 
+non-malicious cyber-risks separatelyEvaluation of risk level
+As in the general case Risk aggregation
+Risks are grouped based on the distinction between 
+malicious and non malicious cyber-risk to improve the 
+selection of the most appropriate treatments
+Risk grouping
+--- pag 30 ---
+Treatment of Cyber-risk
+There are two features in particular that distinguish the risk treatment of cyber- 
+systems from the general case: 
+1. the highly technical nature of cyber-systems means that the options for risk 
+treatment are also technical
+◦ There is also the need to consider the sociotechnical aspects and human 
+involvement. 
+2. the distinction between malicious and non-malicious cyber-risks has 
+implications for the most adequate risk treatment
+--- pag 31 ---
+MITRE CAPEC1
+CAPEC is a publicly available catalogue of attack patterns along with a 
+comprehensive schema and classification taxonomy created to assist in the 
+building of secure software 
+1- https://capec.mitre.org
+
+--- pag 32 ---
+MITRE CAPEC
+Understanding how the adversary operates is essential to effective cyber 
+security. 
+CAPEC helps by providing a comprehensive dictionary of known patterns of 
+attack employed by adversaries to exploit known weaknesses in cyber-enabled 
+capabilities. 
+◦ “Attack Patterns” are descriptions of common methods for exploiting software 
+providing the attacker’s perspective and guidance on ways to mitigate their effect 
+It can be used by analysts, developers, testers, and educators to advance 
+community understanding and enhance defences
+--- pag 33 ---
+CAPEC Attack Pattern Example
+
+--- pag 34 ---
+CAPEC Attack Pattern Example
+
+--- pag 35 ---
+MITRE CWE
+CWE is a community-developed list of common software security weaknesses. 
+It serves as a common language, a measuring stick for software security tools, 
+and as a baseline for weakness identification, mitigation, and prevention efforts.
+
+--- pag 36 ---
+MITRE CWE Example
+
+--- pag 37 ---
+Vulnerability Classification
+Vulnerabilities may affect a system at different levels:
+◦ Hardware, Software, Network, Personnel, Organizational…
+Mitre Corporation maintains a list of disclosed vulnerabilities in a system called 
+Common Vulnerabilities and Exposures (CVE), where vulnerability are classified 
+(scored) using Common Vulnerability Scoring System (CVSS).
+NIST collects and makes available scored vulnerabilities rough the NVD data-base 
+(https://nvd.nist.gov/cvss.cfm)
+--- pag 38 ---
+CVE Example
+
+--- pag 39 ---
+Common Vulnerability Scoring 
+System (CVSS)
+The Common Vulnerability Scoring System (CVSS) captures the principal technical 
+characteristics of software, hardware and firmware vulnerabilities
+Its outputs include numerical scores indicating the severity of a vulnerability 
+relative to other vulnerabilities 
+CVSS is composed of three metric groups: 
+◦ Base metrics: reflect the severity of a vulnerability according to its intrinsic 
+characteristics which are constant over time and assumes the reasonable worst case 
+impact across different deployed environments 
+◦ Temporal metrics: adjust the Base severity of a vulnerability based on factors that 
+change over time, such as the availability of exploit code 
+◦ Environmental metrics: adjust the Base and Temporal severities to a specific 
+computing environment. They consider factors such as the presence of mitigations in 
+that environment 
+--- pag 40 ---
+CVSS 3.1
+TLP:WHITE	
+TLP:WHITE	
+ 
+CVSS v3.1 Specification Document - Revision 1 
+https://www.first.org/cvss/ 3 of 24 
+The Temporal Metrics adjust the Base severity of a vulnerability based on factors that change over 
+time, such as the availability of exploit code. The Environmental Metrics adjust the Base and 
+Temporal severities to a specific computing environment. They consider factors such as the 
+presence of mitigations in that environment. 
+Base Scores are usually produced by the organization maintaining the vulnerable product, or a 
+third party scoring on their behalf. It is typical for only the Base Metrics to be published as these do 
+not change over time and are common to all environments. Consumers of CVSS should 
+supplement the Base Score with Temporal and Environmental Scores specific to their use of the 
+vulnerable product to produce a severity more accurate for their organizational environment. 
+Consumers may use CVSS information as input to an organizational vulnerability management 
+process that also considers factors that are not part of CVSS in order to rank the threats to their 
+technology infrastructure and make informed remediation decisions. Such factors may include: 
+number of customers on a product line, monetary losses due to a breach, life or property 
+threatened, or public sentiment on highly publicized vulnerabilities. These are outside the scope of 
+CVSS. 
+The benefits of CVSS include the provision of a standardized vendor and platform agnostic 
+vulnerability scoring methodology. It is an open framework, providing transparency to the individual 
+characteristics and methodology used to derive a score.  
+1.1. Metrics	
+CVSS is composed of three metric groups: Base, Temporal, and Environmental, each consisting of 
+a set of metrics, as shown in Figure 1. 
+Figure 1: CVSS Metric Groups 
+The Base metric group represents the intrinsic characteristics of a vulnerability that are constant 
+over time and across user environments. It is composed of two sets of metrics: the Exploitability 
+metrics and the Impact metrics.  
+
+--- pag 41 ---
+CVSS Scoring
+When the Base metrics are assigned values by an analyst, the Base equation 
+computes a score ranging from 0.0 to 10.0 
+TLP:WHITE	
+TLP:WHITE	
+ 
+CVSS v3.1 Specification Document - Revision 1 
+https://www.first.org/cvss/ 4 of 24 
+The Exploitability metrics reflect the ease and technical means by which the vulnerability can be 
+exploited. That is, they represent characteristics of the thing that is vulnerable, which we refer to 
+formally as the vulnerable component. The Impact metrics reflect the direct consequence of a 
+successful exploit, and represent the consequence to the thing that suffers the impact, which we 
+refer to formally as the impacted component.  
+While the vulnerable component is typically a software application, module, driver, etc. (or possibly 
+a hardware device), the impacted component could be a software application, a hardware device or 
+a network resource. This potential for measuring the impact of a vulnerability other than the 
+vulnerable component, was a key feature introduced with CVSS v3.0. This property is captured by 
+the Scope metric, discussed later. 
+The Temporal metric group reflects the characteristics of a vulnerability that may change over time 
+but not across user environments. For example, the presence of a simple-to-use exploit kit would 
+increase the CVSS score, while the creation of an official patch would decrease it.  
+The Environmental metric group represents the characteristics of a vulnerability that are relevant 
+and unique to a particular user’s environment. Considerations include the presence of security 
+controls which may mitigate some or all consequences of a successful attack, and the relative 
+importance of a vulnerable system within a technology infrastructure. 
+Each of these metrics are discussed in further detail below. The User Guide contains scoring 
+rubrics for the Base Metrics that may be useful when scoring. 
+1.2. Scoring	
+When the Base metrics are assigned values by an analyst, the Base equation computes a score 
+ranging from 0.0 to 10.0 as illustrated in Figure 2. 
+Figure 2: CVSS Metrics and Equations 
+Specifically, the Base equation is derived from two sub equations: the Exploitability sub-score 
+equation, and the Impact sub-score equation. The Exploitability sub-score equation is derived from 
+the Base Exploitability metrics, while the Impact sub-score equation is derived from the Base 
+Impact metrics. 
+The Base Score can then be refined by scoring the Temporal and Environmental metrics in order to 
+more accurately reflect the relative severity posed by a vulnerability to a user’s environment at a 
+
+--- pag 42 ---
+Common Weakness Scoring 
+System (CWSS)
+The Common Weakness Scoring System (CWSS) provides a mechanism for prioritizing 
+software weaknesses in a consistent, flexible, open manner
+It is a collaborative, community-based effort that is addressing the needs of its 
+stakeholders across government, academia, and industry
+CWSS is distinct from (but not a competitor to) the Common Vulnerability Scoring 
+System (CVSS). 
+◦ CVSS and CWSS  have different roles, and they can be leveraged together
+CWSS offers:
+◦ Quantitative Measurements of the unfixed weaknesses that are present within a software 
+application
+◦ Common Framework for prioritizing security errors ("weaknesses") that are discovered in 
+software applications
+◦ Customized Prioritization
+--- pag 43 ---
+CWSS Structure
+CWSS is organized into three metric groups:
+◦ Base Finding metric group: captures the inherent risk of the weakness, confidence in 
+the accuracy of the finding, and strength of controls.
+◦ Attack Surface metric group: the barriers that an attacker must overcome in order to 
+exploit the weakness.
+◦ Environmental metric group: characteristics of the weakness that are specific to a 
+particular environment or operational context.
+
+--- pag 44 ---
+CWSS Scoring
+1. Each factor in the Base Finding 
+metric group is assigned a 
+value 
+◦ These values are converted to 
+associated weights, and a Base 
+Finding sub-score is calculated 
+◦ The Base Finding sub-score can 
+range between 0 and 100
+2. The same method is applied to 
+the Attack Surface and 
+Environmental metric group
+◦  their sub-scores can range 
+between 0 and 1
+3. The three sub-scores are 
+multiplied together to get a 
+CWSS score between 0 and 100

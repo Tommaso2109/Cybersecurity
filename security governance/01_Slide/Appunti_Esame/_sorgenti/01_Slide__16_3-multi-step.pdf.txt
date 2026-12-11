@@ -1,0 +1,983 @@
+
+--- pag 1 ---
+Attack Graphs
+Security Governance
+MSc Cybersecurity
+AY 2026-27
+--- pag 2 ---
+Outline
+• Multi-step Attacks
+• Attack Graphs
+• Definitions
+• Reachability analysis
+• Modeling privileges
+• Modeling algorithms
+• Scalability challenges
+• Risk assessment
+• Exercise(s)
+• End of Lesson
+2
+--- pag 3 ---
+Multi-step Attacks
+3
+--- pag 4 ---
+Security of hosts: the story so far
+1. Identify the assets
+2. Scan vulnerabilities in each asset
+3. Analyze and patch
+4
+--- pag 5 ---
+Network security: remote exploit
+• GitLAB
+• CVE-2024-45409: https://projectdiscovery.io/blog/ruby-saml-gitlab-auth-bypass
+• This vulnerability allows an attacker to bypass SAML authentication mechanisms and 
+gain unauthorized access by exploiting a flaw in how SAML responses are handled.
+INTERNET
+5
+--- pag 6 ---
+Multi-step Attacks
+A multi-step attack is a complex cyberattack strategy that unfolds in distinct stages, often 
+designed to evade detection and maximize impact on a target system or network. 
+Rather than carrying out a single action to achieve its goal, a multi-step attack progresses 
+through several carefully planned phases, each building upon the previous one to infiltrate, 
+control, and exploit the target.
+6
+--- pag 7 ---
+Motivation
+• Modern systems rarely fail through one vulnerability alone.
+• Attackers typically progress through a chain:
+1. Initial access
+2. Discovery and reconnaissance
+3. Privilege escalation
+4. Lateral movement
+5. Data access, disruption, or persistence
+• Security controls that assess components independently can miss the risk created by 
+their interactions.
+• The relevant question is not only “Is this component vulnerable?” but also “What can an 
+attacker reach after exploiting it?”
+7
+--- pag 8 ---
+Single-step vs Multi-step
+Example: A vulnerable web endpoint is a single weakness; using it to steal cloud 
+credentials, access internal APIs, and exfiltrate database records is a multi-step attack.
+Single-Step Attack Multi-Step Attack
+Scope One asset or vulnerability Multiple assets, services, and controls
+Attacker objective Immediate compromise or disruption Progressive movement toward a strategic goal
+Required knowledge Often limited Increases during reconnaissance and discovery
+Typical defenses Patching, input validation, filtering Defense in depth, segmentation, identity controls, monitoring
+Detection challenge Often visible at the affected component Individual stages may appear benign or unrelated
+Risk assessment Vulnerability-centric Path- and reachability-centric
+8
+--- pag 9 ---
+Multi-step Attack Lifecycle
+1. Reconnaissance
+Identify exposed services, software versions, identities, endpoints, and trust 
+relationships.
+2. Initial access
+Exploit a public-facing application, steal credentials, abuse a misconfigured cloud 
+service, or compromise a supplier.
+3. Execution and persistence
+Run malicious code, establish a backdoor, create tokens, or modify authentication 
+mechanisms.
+4. Privilege escalation
+Obtain stronger permissions through vulnerable services, weak role assignments, or 
+credential reuse.
+5. Lateral movement
+Move across hosts, containers, services, network zones, or cloud accounts.
+6. Collection and impact
+Access sensitive data, alter operations, deploy ransomware, disrupt availability, or 
+manipulate business processes.
+9
+--- pag 10 ---
+Distributed Systems Increase the Attack Surface
+Distributed systems introduce characteristics that make multi-step attacks more likely and harder to 
+analyze:
+• Numerous interacting services rather than a single monolithic application.
+• Remote procedure calls, APIs, message queues, service meshes, and shared identity 
+providers.
+• Replicated data, distributed caches, event streams, and asynchronous workflows.
+• Multiple deployment domains: on-premises, cloud, edge, mobile, and third-party SaaS.
+• Dynamic scaling and short-lived workloads, such as containers and serverless functions.
+• Complex trust assumptions between services and between organizational units.
+The attack surface is therefore defined by the communication and authorization paths among them.
+10
+--- pag 11 ---
+Attack Graphs
+11
+--- pag 12 ---
+Definitions
+An attack graph represents possible ways via which a potential attacker can intrude into the target 
+network by exploiting a series of vulnerabilities on various network hosts and gaining certain 
+privileges at each step.
+Represent the elicitation of the possible multi-step attacks into a network.
+In a typical attack graph:
+• Nodes represent the privileges gained by the attacker on the network hosts
+• Edges represent the vulnerability exploits employed by the attacker to gain these privileges
+The computation of an attack graph requires the computation of the reachability conditions among 
+the network hosts by considering all network protocol layers, modelling attacks and attack paths, and 
+devising an efficient method to compute possibly huge number of attack paths
+12
+--- pag 13 ---
+Attack Graph formalization
+A state-based attack graph can be formally defined as:
+𝐴𝐺 = 𝑆 𝜏 𝑆0 𝑆𝐺 𝐿
+where:
+𝐒 Finite set of security-relevant system states
+𝛕⊆𝐒×𝐒 Transition relation between states
+𝐒𝟎 ⊆𝐒 Set of initial attacker/system states
+𝐒𝐆 ⊆𝐒 Set of goal or success states
+𝐋:𝐒→𝟐𝐀𝐏 Labelling function associating states with true atomic propositions
+13
+--- pag 14 ---
+Attack Graph formalization: example
+Consider four security states:
+𝑆= 𝑠0 𝑠1 𝑠2 𝑠3
+𝑠0
+𝚎𝚡𝚙𝚕𝚘𝚒𝚝_𝚠𝚎𝚋𝑠1 𝚜𝚝𝚎𝚊𝚕_𝚜𝚎𝚛𝚟𝚒𝚌𝚎_𝚝𝚘𝚔𝚎𝚗𝑠2 𝚊𝚌𝚌𝚎𝚜𝚜_𝚍𝚊𝚝𝚊𝚋𝚊𝚜𝚎𝑠3
+Interpretation:
+State Meaning
+𝑠0 Attacker has only Internet access
+𝑠1 Attacker has execution on the web server
+𝑠2 Attacker possesses a privileged service token
+𝑠3 Attacker can access the customer database
+14
+--- pag 15 ---
+Preconditions and Postconditions
+How to model transitions by actions a? 𝑠𝑖՜
+𝑎
+𝑠𝑗
+Each attack action can be described by:
+𝑎= 𝑷𝒓𝒆(𝒂) 𝑷𝒐𝒔𝒕 𝒂
+where:
+• Pre 𝑎 is the set of facts required to perform action 𝑎.
+• Post 𝑎 is the set of facts made true after successful execution.
+An action 𝑎 is enabled in state 𝑠 if:
+Pre 𝑎 ⊆𝐿 𝑠
+After the action, the resulting state 𝑠′satisfies:
+𝐿 𝑠′ =𝐿 𝑠 ∪Post 𝑎
+15
+--- pag 16 ---
+Attack Graph Generation
+16
+--- pag 17 ---
+Attack Graph generation
+Attack graph generation starts from a model of the environment.
+Required inputs
+• Network topology and connectivity
+• Hosts, services, and software versions
+• Known vulnerabilities
+• User and service identities
+• Access-control policies and privileges
+• Trust relationships
+Conceptual process
+• Systemfacts+Attackrules+Initialattackercapabilities→Attackgraph→ Risk assessment
+The resulting graph contains the reachable security states and the attacker actions that connect them.
+17
+--- pag 18 ---
+How to generate Attack Graph
+There are 4 main steps to generate attack graphs:
+1. Reachability Analysis
+• Collect reachability information on the network
+• Collect vulnerabilities in the network
+2. Attack Template Determination (Modeling privileges)
+• Determine how to link vulnerabilities each others
+• Determine how to model attack graph
+3. Attack Graph Core Building (Modeling algorithms)
+• Compute the possible attack paths (multi-step attacks)
+• Address the scalability issue
+4. Use Attack Graph for network security
+• Cyber Risk Assessment
+• Network Hardening
+• Intrusion Detection
+• … 
+18
+--- pag 19 ---
+Attack Graph Generation
+Reachability Analysis
+22
+--- pag 20 ---
+Reachability Analysis
+The reachability analysis phase mainly investigates the network reachability conditions within 
+the target network, which, in a simplistic viewpoint, determine whether two given hosts can 
+access each other 
+Two main classification criteria for the reachability information are reachability scope and 
+reachability content. 
+• Reachability scope determines the scope of the network hosts among which the 
+reachability conditions are computed before the attack graph core building process. 
+• Reachability content determines the network security objects (entities) that are 
+accounted for in the computation of the reachability information. 
+23
+--- pag 21 ---
+Reachability Analysis: Taxonomy
+24
+--- pag 22 ---
+Reachability Analysis
+• The attack graph core building process utilizes network reachability data to check for the 
+target hosts’ reachability for an attacker from the current attacking host
+• Network reachability data are mostly represented as a reachability matrix
+• columns and rows include the hosts in the network
+• each entry represents the reachability condition between the two hosts on the 
+corresponding row and column 
+• each entry in the reachability matrix may be a boolean or indicate the protocols
+used between the two corresponding hosts to reach each other 
+• can be used to represent any type of connection among the hosts:
+• Trust, physical, network, transport or application-level connection 
+25
+--- pag 23 ---
+Reachability Matrix: example
+26
+--- pag 24 ---
+Gathering Information for Reachability Matrix computation
+The configuration information can include the following: 
+• the topology of the target network, 
+• the applications (software or hardware installations) on the network hosts, 
+• the employed filtering and access control rules, 
+• the intrusion detection/prevention system configurations and 
+• trust relations among the network hosts. 
+The more network configuration information is obtained, the more accurate the attack 
+graphs will be
+27
+--- pag 25 ---
+Reachability Analysis: what data and tools?
+• Network topology
+• Obtained through network configuration or reachability analyzers
+• Batfish, minesweeper, tiros, AWS reachability analyzers, ...
+• Applications on the network hosts
+• Obtained through network configuration or vulnerability scanners 
+• Nessus, OpenVAS, nmap, ...
+• Filtering and access control rules
+• Obtained through network configuration
+• Batfish, margrave, fireman, ...
+• Trust relations among the network hosts
+• Obtained through network configuration
+28
+--- pag 26 ---
+Network security: running example “NetSec”
+• It consists of two firewalls protecting the Demilitarized Zone (DMZ)
+which includes a Web Server (H1) and a Login Server (H2).
+• Firewall-1 protects the DMZ from the external network, where the
+attacker is located (in host H0). Firewall-1 allows http and ssh
+traffic to Web and Login servers and blocks all other traffic.
+• Firewall-2 protects the DMZ from the internal network, which
+includes a Database Server running in host H3. Firewall-2 allows
+access to the Database server only from the Web server.
+• Host H1 is running a vulnerable version of Apache web server,
+which has a vulnerability (CVE-2023-37941) that allows a remote
+attacker to exploit and gain user privilege on the Web Server.
+• The ssh service on H2 has a vulnerability (CVE-2021-34718),
+which allows remote attackers to gain user privilege.
+• Database server H3 is a Linux box running MySQL database
+which has a remotely exploitable vulnerability (CVE-2023-48712),
+enabling the attacker to gain user privilege. The Linux kernel in
+host H3 also has a vulnerability (CVE-2019-3819) that allows local
+users to gain root privilege.
+ 29
+--- pag 27 ---
+Reachability Analysis (“NetSec”)
+Let us consider that all the links are bi-directional and 
+we want to model data exchange; all device are 
+trusted.
+H0 H1 H2 H3
+H0 1 (http, ssh)
+H1 1 (http, ssh) 1 1
+H2 1
+H3 1 1
+Apparently, H0 can not communicate (and 
+attack) with H3
+At least with a single-step attack ☺
+NOTE: If you do not analyze your network with attack graphs you are going to say that host H3 is 
+safe from external attackers
+30
+--- pag 28 ---
+Attack Graph Generation
+Modeling privileges
+31
+--- pag 29 ---
+Attack Template Determination → Modeling Privileges
+An attack graph contains the privileges gained on the target network hosts by an attacker
+These privileges are related to the possible vulnerability exploits. 
+The relationships between a set of privileges and a vulnerability exploit are determined by 
+using an attack template.
+An attack template specifies the conditions required by an attacker to perform a  set of 
+specific attacks successfully. It also describes the conditions gained by an  attacker, after 
+the corresponding attacks are successfully performed. 
+32
+--- pag 30 ---
+Privileges
+The determination of what can be a privilege should be performed in the attack template design 
+process.
+Example privileges include: 
+• access levels (e.g., user, root), 
+• file access/modification 
+• rights and memory access/modification rights. 
+One can design privileges based on the type of applications that can be installed on a host computer:
+• file modification rights on browser cookies, 
+• system or web server files. 
+When the detail level of the determined privileges increases, the precision of the resulting chains of the 
+vulnerability exploits in the generated attack graphs increases, but the time and space requirements of 
+the attack graph core building process also grow.
+33
+--- pag 31 ---
+Estimating and classifying privileges
+3 possible approaches:
+1. MANUALLY by analyzing CVE descriptions 
+• Complex and time-consuming
+• Based on human expertise
+2. Through CVSS metrics of CVE vulnerabilities 
+• Easy modeling privileges
+• High degree of approximation
+3. Through NLP from the CVE descriptions ☺
+• Least time-consuming method
+• Complex to model for potentially low accuracy 
+34
+An alternative to CVSS metrics is 
+estimating privileges based on 
+alerts (historical data)
+--- pag 32 ---
+Privileges from vulnerabilities: CVSS-V2
+Through CVSS metrics Version 2
+35
+--- pag 33 ---
+Privileges from vulnerabilities: CVSS-V2
+36
+function preCondition(AV, AC, Au):
+if AV == N:
+reachability = REMOTE
+else if AV == A:
+reachability = ADJACENT_NETWORK
+else if AV == L:
+reachability = LOCAL_HOST_ACCESS
+if Au == N:
+privilege = NONE
+else if Au == S:
+privilege = USER
+else if Au == M:
+privilege = ROOT
+return (reachability, AC, privilege)
+function postCondition(C, I, A):
+impact = maximum(C, I, A) using the order N < P < C
+if impact == N:
+return NONE
+else if impact == P:
+return USER
+else:
+return ROOT
+--- pag 34 ---
+Privileges from vulnerabilities: CVSS-V3.1 & CVSS-V4
+Through CVSS metrics Version 3 & 4
+37
+--- pag 35 ---
+Privileges from vulnerabilities: CVSS-V3/4
+function preCondition(AV, PR):
+if AV == N:
+reachability = REMOTE
+else if AV == A:
+reachability = ADJACENT_NETWORK
+else if AV == L:
+reachability = LOCAL_HOST_ACCESS
+else if AV == P:
+reachability = PHYSICAL_ACCESS
+else:
+return NOT_APPLICABLE
+if PR == N:
+privilege = NONE
+else if PR == L:
+privilege = USER
+else if PR == H:
+privilege = ROOT
+else:
+return NOT_APPLICABLE
+return (reachability, privilege)
+38
+function postCondition(S, C, I, A):
+CIA_max = maximum(C, I, A) using the order N < L < H
+if CIA_max == N:
+return NONE
+if CIA_max == L:
+return USER
+if CIA_max == H and S == U:
+return USER
+if CIA_max == H and S == C:
+return ROOT
+--- pag 36 ---
+Privileges from NLP-based systems
+Privileges
+Basically, they learn the privileges from CVE descriptions and PREDICT the privileges for unknown 
+vulnerabilities
+• Accuracy, Precision, Recall to evaluate → currently around 90%
+39
+--- pag 37 ---
+Network security: running example “NetSec”
+• It consists of two firewalls protecting the Demilitarized Zone (DMZ)
+which includes a Web Server (H1) and a Login Server (H2).
+• Firewall-1 protects the DMZ from the external network, where the
+attacker is located (in host H0). Firewall-1 allows http and ssh
+traffic to Web and Login servers and blocks all other traffic.
+• Firewall-2 protects the DMZ from the internal network, which
+includes a Database Server running in host H3. Firewall-2 allows
+access to the Database server only from the Web server.
+• Host H1 is running a vulnerable version of Apache web server,
+which has a vulnerability (CVE-2023-37941) that allows a remote
+attacker to exploit and gain user privilege on the Web Server.
+• The ssh service on H2 has a vulnerability (CVE-2021-34718),
+which allows remote attackers to gain user privilege.
+• Database server H3 is a Linux box running MySQL database
+which has a remotely exploitable vulnerability (CVE-2023-48712),
+enabling the attacker to gain user privilege. The Linux kernel in
+host H3 also has a vulnerability (CVE-2019-3819) that allows local
+users to gain root privilege.
+ 40
+--- pag 38 ---
+Modeling Privileges (“NetSec”)
+CVE-2023-37941: CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H 
+41
+Step Metric Value Interpretation Output
+1 Firewall-1 rule HTTP allowed from H0 to H1 H1 is reachable through a network connection. —
+2 Attack Vector AV:N The vulnerable service can be reached remotely over the network. reachability = REMOTE
+3 Attack Complexity AC:H Exploitation requires difficult conditions that are not fully controlled by the attacker. complexity = HIGH
+4 Privileges Required PR:H The attacker must already have high privileges, interpreted here as write access to the Superset metadata database. privilege = ROOT
+5 User Interaction UI:N No action by another user is required. userInteraction = NONE
+6 Required-privilege function preCondition(N,H,H,N) Apply the required-privilege algorithm. ROOT
+Step Metric or condition Value Interpretation Output
+1 Confidentiality impact C:H Exploitation can cause a high loss of confidentiality. —
+2 Integrity impact I:H Exploitation can cause a high loss of integrity. —
+3 Availability impact A:H Exploitation can cause a high loss of availability. —
+4 CIA aggregation max 𝐻 𝐻 𝐻 Use the maximum of the three impact dimensions. 𝐶𝐼𝐴max =𝐻
+5 Scope S:U The impact remains within the same security authority; it does not cross a CVSS security boundary. scope = UNCHANGED
+6 Resulting-privilege rule CIA_max=H and S=U High impact with unchanged scope maps to USER in the proposed abstraction. USER
+--- pag 39 ---
+Exercise
+• Take a set of vulnerabilities (around 10) and model privileges using the algorithms
+• It is important you understand this before going on
+• https://www.cve.org/
+42
+--- pag 40 ---
+Attack Graph Generation
+Modeling algorithms
+43
+--- pag 41 ---
+Step 2.2: Attack Graph Modeling. How to model attack graphs?
+• Topological Attack Graph → model the attacker states according to the network topology
+• Logical Attack Graph → model the dependencies of attacker states through logical axiom
+TOPOLOGICAL
+MultiGraph
+• Focus on vulnerability chains
+TVA→ Topology Vulnerability Analysis
+• Focus on network topology
+NetSPA→ Network Security Planning Architecture
+• Focus on prerequisites of network topology
+LOGICAL
+MulVAL→ Multihost Multistage Vulnerability 
+Analysis
+• Focus on the dependencies between attack 
+steps
+44
+--- pag 42 ---
+MultiGraph
+It is a topological attack graph that considers the conditions between the vulnerability exploits 
+and the network assets, in which
+• Nodes are couples <privilege,host>, indicating certain privilege on a certain host. For 
+example, node <user,H0> indicate user privilege in host H0.
+• Edges represent the vulnerability allowing a certain privilege escalation. For example, edge 
+⟨H0,H1, V1> indicates that by exploiting vulnerability V1, the attacker moves from host H0 to 
+H1.
+The sources of the edges represent preconditions into a source host, while the destination of the 
+edges represent postcondition into the target host.
+NOTE: MultiGraph may have multiple edges between the same source and destination nodes.
+45
+--- pag 43 ---
+Example of MultiGraph
+root
+user
+guest
+H1
+root
+user
+guest
+H2
+root
+user
+guest
+H3
+CVE-2023-48712
+CVE-2019-3819
+root
+user
+guest
+H0
+46
+--- pag 44 ---
+TVA Attack Graph
+It is a topological attack graph that considers the dependencies between the possible exploits and the network assets. It is 
+referred to as an Exploit Dependency Graph with two types of nodes:
+• Security condition nodes represent the attacker pre- and post-conditions for each exploit. For example, the node 
+⟨http(H0,H1)⟩ indicates the accessibility condition of a web service in host H1 from host H0, while the node ⟨user(H0)⟩
+indicates that the attacker has user privileges in host H0.
+• Exploit nodes represent the exploitation of vulnerabilities. For example, node ⟨V1(H0,H1)⟩ indicates that by exploiting 
+vulnerability V1, the attacker moves from host H0 to H1.
+Direct edges from security conditions to exploit nodes are the pre-conditions the attacker must meet to perform the exploit 
+Direct edges from exploit nodes to security conditions nodes are the post-conditions gained after the exploit.
+47
+--- pag 45 ---
+TVA algorithm
+1. The TVA generation algorithm consists of two steps. In the first phase (forward phase), the 
+algorithm considers the set of initial conditions S_init (i.e., initial attacker capabilities) and, 
+based on topological links, finds the conditions whose pre-conditions match the post-conditions 
+of S_init
+2. Iterate this procedure without revisiting the nodes twice. This first phase results in the graph 
+G_init with all the forward dependencies from conditions S_init​.
+3. In the second phase (backward phase), the algorithm considers the set of attacker goal 
+conditions S_goal and performs a backward traversal of G_init​. The resulting graph is the 
+attack graph with all the necessary and sufficient sets of exploits for initial and goal conditions.
+To compute the possible attack paths given the resulting attack graph, TVA performs a backward 
+traversal from the attacker goal conditions S_goal and substitutes each traversed exploit with the 
+conjunction of its preconditions, resulting in a disjunction of conjunctions.
+48
+--- pag 46 ---
+Example of TVA
+1. Initial conditions
+2. Goal conditions
+3. Attack Path: disjunction of conjunction
+security condition
+exploit
+49
+--- pag 47 ---
+NetSPA Attack Graph
+It is a topological attack graph that introduces the notion of a prerequisite being either a reachability condition or a 
+required access level
+We refer to it as a Multiple Prerequisite Graph and has three types of nodes:
+• State nodesrepresent an attacker’s level of access on a particular host. For example, the node ⟨user@H0⟩
+indicates that the attacker has user privilege at host H0.
+• Prerequisite nodes represent reachability groups (i.e., subnetworks). For example, the node ⟨can reach H1, H2⟩
+indicates that host H0 can reach H1 and H2.
+• Vulnerability nodes represent a particular vulnerability instance. For example, the node ⟨V1⟩ indicates the 
+exploit of vulnerability V1.
+Direct edges from state to prerequisite nodes represent capabilities enabled by these states. 
+Direct edges from prerequisite to vulnerability nodes are the pre-conditions for the exploit.
+Direct edges from vulnerability to state nodes are the states the attacker gains after the exploit.
+50
+--- pag 48 ---
+NetSPA algorithm
+1. Group network hosts based on the topology conditions (e.g., hosts in the same LAN) 
+and creates reachability groups
+2. Starting from the set of initial attacker states stored in a queue, it iteratively adds nodes 
+reachable from the currently visited node. 
+3. The resulting graph is the attack graph with the sets of all exploits, considering initial 
+and goal conditions, enriched with information about reachability groups.
+To compute possible attack paths given the resulting attack graph, NetSPA performs BFS 
+traversal starting from the attacker’s initial conditions.
+51
+--- pag 49 ---
+Example of NetSPA
+1. Reachability groups
+2. Condition chaining
+3. Attack Path: path in a graph
+ prerequisite
+state
+vulnerability
+52
+--- pag 50 ---
+MulVAL: prerequisites
+• Datalog
+is a declarative, logic-based programming language used for querying and reasoning about data. It operates with a 
+set of rules and facts written in a logical syntax. 
+Made of facts e.g., 
+parent(alice, bob). 
+parent(bob, charlie).
+and rules e.g., 
+ancestor(X, Y) :- parent(X, Y). 
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+we can query Datalog [return true or false] e.g., 
+?- ancestor(alice, charlie). 
+XSB is a database system that solve the above reasoning task automatically
+• Conjunct⇒ Fact
+is a not standard syntax to facilitate complex structure where conjunct is a conjunction of conditions e.g., 
+parent(X, Y) AND parent(Y, Z) => grandparent(X, Z).
+53
+--- pag 51 ---
+MulVAL Attack Graph
+It is a Logical Attack Graph that uses Datalog to express logical axioms describing network 
+configuration, security policy, and vulnerabilities, and rules which define the interactions 
+between components in the network. Based on these elements, MulVAL defines:
+• Fact nodes represent the asset state or network condition that must exist for the attacker to 
+exploit the vulnerability. For example, the node ⟨execCode(H3, root)⟩ indicates the attacker 
+can execute code on host H3 with root privileges.
+• Derivation nodes represent the interaction rules the attacker must perform to attack. For 
+example, the node ⟨local exploit of OS kernel⟩ represents the action that the attacker must 
+perform to reach root privileges on host H3.
+Direct edges from fact to derivation nodes and vice versa are the logical “depends on” relation. 
+54
+--- pag 52 ---
+MulVAL Reasoning Rules and Facts
+• Host Access Control List
+• Specify access conditions
+• Policy specification
+• Specify how principal can assess data
+• Binding information
+• Maps account to network hosts
+• Multi-hop connection rule
+• Specify how principal access to network hosts
+• Exploit rule
+• How an attacker can exploit a vulnerability in a host
+• Access rule
+• How a principal access files
+55
+--- pag 53 ---
+MulVAL algorithm
+1. The MulVAL reasoning engine translates the attacker goals into a set of trace steps, 
+which are logical formulas expressing an attack step. 
+• A trace step is of the form: Conjunct⇒ Fact, where Conjunct is a list of facts that must 
+all be satisfied for the exploit, Fact is the specific attacker goal, and the whole formula 
+expresses a MulVAL rule for an attack step.
+2. The algorithm starts from the set of attack steps T and for each attack step, its 
+derivation nodes Nr​ are figured out (i.e., the nodes composing the trace step). 
+3. By iterating the procedure over all the attack steps, the algorithm builds the logical 
+attack graph by chaining formal clauses. 
+4. The resulting graph is the attack graph with the sets of all logical clauses that must be 
+satisfied to reach the attacker's goal.
+To compute the possible attack paths given the resulting attack graph, MulVAL uses the 
+Prolog engine XSB.
+56
+--- pag 54 ---
+Example of MulVAL
+• Facts nodes
+• Derivation nodes
+• Attack paths: logical formula
+derivation
+fact
+57
+--- pag 55 ---
+Example of MulVAL
+ http://www.arguslab.org/software/mulval.html
+58
+--- pag 56 ---
+Attack Graph Generation
+Scalability challenges
+59
+--- pag 57 ---
+Compute the attack paths (formally)
+Let us consider the worst-case scenario of a fully connected network
+• n hosts
+• m vulnerabilities per host
+• The number of paths (no repetition) of length k is:
+• From which the number of attack paths is: 
+VERY VERY small network with n=10 hosts and m=5 vulnerabilities per host (length k=5)
+94,500,000 paths
+SCALABILITY PROBLEM
+60
+--- pag 58 ---
+Compute the attack paths (practically)
+1. Generate synthetic networks to stress AG scalability
+2. Design the parameters and metrics to evaluate scalability
+3. Perform deep experimental evaluation to collect results
+Vulnerable Network 
+Generator
+Attack Graph
+Analytical Framework
+Attack Graph
+Experimental Evaluation
+AG Root Cause 
+Analysis
+61
+--- pag 59 ---
+Compute the attack paths (practically)
+Scalability parameters:
+• Number of hosts → [1, 1000]
+• Number of vulnerabilities → [1, 500]
+• Network topologies → {star, ring, tree, mesh, LAN, Random, PowerLaw}
+• Vulnerability diversity → [0,1]
+• Vulnerability distribution → {Bernoulli, Uniform, Binomial, Poisson}
+Emulated services:
+• OS → {Win, Ubuntu, Debian}
+• DB → {MySQL, PostgreSQL, Neo4J}
+• Cloud → {Azure, AWS}
+• Web → {Apache, http, nginx}
+24,000 vulnerable networks
+Vulnerable 
+Networks
+Attack Graph Model
+(TVA, NetSPA, MulVAL)
+Attack Path 
+Computation
+Space 
+complexity
+Time 
+complexity
+• AG nodes
+• AG edges
+• AG density
+• AG centrality
+• Connected components
+• Node degree
+• Generation time
+• Attack Path computation time
+• Graph metrics time
+62
+--- pag 60 ---
+Compute the attack paths (practically)
+• Num hosts and vulnerabilities
+comparably affect the scalability
+• Topology may alter scalability results 
+up to 4 times
+• Diversity may alter scalability results 
+up to 6 times
+• Diversity may cause impractical 
+computations
+• Vulnerability distribution effects on 
+scalability are comparable to diversity
+63
+--- pag 61 ---
+Compute the attack paths: How to address the scalability?
+Attack Path 
+Computation
+Distributed 
+Computing
+Heuristic Real-time computation AI-based Storage-based
+Distributed Path pruning Alert-based computation Graph Neural Network (GNN) Graph Database
+Distribute the 
+generation among 
+different agents and 
+then merge sub-graphs
+Limit the 
+lengths of 
+attack paths
+Aggregate alerts from 
+IDS and reconstruct 
+the attack paths based 
+on them
+Train GNN to learn how 
+vulnerabilities are 
+distributed based on alerts 
+and use it to predict next 
+vulnerabilities
+Model attack graphs 
+in graph DB (e.g., 
+neo4j) and leverage 
+query language to 
+extract paths
+Parallel
+Use CUDA or other 
+parallel algorithms
+Natural Language 
+Processing (NLP)
+Use NLP to process the CVE 
+descriptions and extract 
+information to interconnect 
+vulnerabilities and hosts
+Asset 
+priority
+Assign priority to assets 
+(e.g., network hosts) and 
+compute paths only for 
+high-priority assets
+Vulnerability 
+priority
+Compute the paths 
+only for high-risk 
+vulnerabilities
+NOTE: if you work with these, you 
+are considering INCOMPLETE 
+attack graphs
+64
+--- pag 62 ---
+Attack Graphs
+Risk assessment
+65
+--- pag 63 ---
+Attack Path Analysis: Risk Assessment (1/3)
+We focus on calculating the risk of each single Attack Path (ELEMENTARY RISK)
+We consider an attack path as a Markov Chains so as to leverage its properties
+H1 H2 H3
+CVE-2023-37941 CVE-2023-48712 H1 H2 H3
+𝜆𝑘 = SOJOURN TIME
+Time spent by the attacker in state Hk for the exploit
+𝜆2𝜆1
+CVSS v2
+CVSS v3𝜆𝑘 = 𝐴𝑉⋅𝐴𝐶⋅𝑃𝑅⋅𝑈𝐼
+𝜆𝑘 = 𝐴𝑉⋅𝐴𝐶⋅𝐴𝑢𝑡ℎ
+H1 H2 H3
+𝜆2 = 0.34𝜆1 =0.09 𝑀𝑇𝐴𝑂= Mean Time to Attack Object
+Mean time to complete the whole multi-step attack of a path
+MTAO=σ𝑘 1 𝜆𝑘 66
+--- pag 64 ---
+Attack Path Analysis: Risk Assessment (2/3)
+1. The likelihood is the MAGNITUDE of the MTAO i.e., evaluate how probable is the attack based on the 
+required time (and effort) for the attacker. We use the standard magnitude formula:
+𝐿𝑖𝑘𝑒𝑙𝑖ℎ𝑜𝑜𝑑=−20⋅log10(𝑀𝑇𝐴𝑂 −𝑀𝑇𝐴𝑂𝑚𝑖𝑛 𝑀𝑇𝐴𝑂 )
+MTAOmin is the minimum value of MTAO (i.e., the easiest single step), default to 1
+2. The impact is evaluated based on Confidentiality, Integrity, and Availability (CIA) of the target (i.e., the last 
+vulnerability in the attack path).
+𝐼𝑚𝑝𝑎𝑐𝑡=𝐶𝑛+𝐼𝑛+𝐴𝑛
+Where n is the last step of the attack
+3. We calculate the risk with its standard definition:
+𝑅𝑖𝑠𝑘=𝐿𝑖𝑘𝑒𝑙𝑖ℎ𝑜𝑜𝑑 ∗𝐼𝑚𝑝𝑎𝑐𝑡
+H1 H2 H3
+CVE-2023-37941 CVE-2023-48712
+H1 H2 H3
+𝜆2 =0.34𝜆1 =0.09
+Likelihood = −20⋅log10 0.93 =0.64
+Impact = 1.5+1.5+1.5=4.5
+Risk = 2.88
+MTAO=σ𝑘 1 𝜆𝑘 =14.04
+67
+--- pag 65 ---
+Attack Path Analysis: Risk Assessment (3/3)
+Summarizing:
+1. Given a source s and a target t compute all the possible paths
+2. Calculate the risk of each possible paths
+3. The risk of the target t to be attacked from s is the maximum risk among all the paths
+• 𝑟𝑖𝑠𝑘 𝑠,𝑡 =max
+i
+𝐴𝑃𝑖 , where APi are all the attack paths from s to t.
+4. One can leverage the risk of each paths to rank them and provide mitigation actions 
+accordingly
+• e.g., by patching the high-risk path at first
+• As a possible reference of the risk, considering CVSS metric, we can assume the ranges of:
+• Likelihood in [0.05, 2.5]
+• Impact in [0, 1.98] (CVSS v2) or [0.125, 4.5] (CVSS V3)
+68
+--- pag 66 ---
+Open issues with Attack Graphs
+1. Scalability of distributed approaches
+• Existing distributed approaches considers only topology, but including vulnerability clustering 
+during the distribution could enhance the scalability more.
+2. Accuracy/scalability trade-off
+• Heuristics, Alert-based, and AI-based solutions introduce a degree of uncertainty. 
+• How much this impact the risk assessment is unclear.
+3. Risk calculation
+• Risk calculation is based on different assumptions, but the impact of these assumptions on 
+the final risk values can be high and it has been never studies. 
+• This leads to an approximation, crucially to assess.
+4. Lack of data
+• To design attack graph-based algorithms we need sensitive data that are difficult to retrieve 
+from organizations, therefore there is need to dataset generator that provides synthetic but 
+realistic inputs for attack graphs. 69
+--- pag 67 ---
+Case Study
+70
+--- pag 68 ---
+Exam exercise: Oct 10, 2023
+Assess the risk that an attacker is able to compromise the availability of M3 by assuming that:
+• M3 is reachable only from machines in LAN2 and from M4
+• Alice has user access to M8 and she has the bad habits of sharing her credentials with all her 
+colleagues.
+• Bob has user access to M1 and he has poor memory. He leaves all his credentials written 
+around on post it.
+• Charlie has access to M4 and he is very careful in managing his credentials. However,  he 
+tends sometimes to leave his machine logged in while he is out for a coffee.
+• The details of the three CVE are reported in the following
+1
+0.71
+0.56
+0.395
+0.71
+0.704
+0.660
+0.660
+0.660
+0.660
+0.660
+0.660
+CVE-2014-0160
+The TLS and DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle 
+Heartbeat Extension packets, which allows remote attackers to obtain sensitive 
+information from process memory.
+Base Score (CVSS v2) 5.0 MEDIUM
+Access Vector (AV) Network (1)
+Access Complexity (AC) Low (0.71)
+Authentication (AU) None (0.704)
+Confidentiality (C) None (0)
+Integrity (I) None (0)
+Availability (A) None (0)
+Additional Information No unrestricted access , Leak information
+CVE-2014-0160
+71
+--- pag 69 ---
+Exam exercise: Oct 10, 2024 
+(small variation)
+Assess the risk, using TVA, that an external attacker is able to compromise the availability 
+of M3 by assuming that:
+• M3 is reachable only from machines in LAN2 and from M4
+• Alice has user access to M8 and she has the bad habits of sharing her credentials with all her 
+colleagues.
+• Bob has user access to M1 and he has poor memory. He leaves all his credentials written 
+around on post it.
+• Charlie has access to M4 and he is very careful in managing his credentials. However,  he 
+tends sometimes to leave his machine logged in while he is out for a coffee.
+• The details of the three CVE are reported in the following
+1
+0.71
+0.56
+0.395
+0.71
+0.704
+0.660
+0.660
+0.660
+0.660
+0.660
+0.660
+CVE-2014-0160
+The TLS and DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle 
+Heartbeat Extension packets, which allows remote attackers to obtain sensitive 
+information from process memory.
+Base Score (CVSS v2) 5.0 MEDIUM
+Access Vector (AV) Network (1)
+Access Complexity (AC) Low (0.71)
+Authentication (AU) None (0.704)
+Confidentiality (C) Partial (0.275)
+Integrity (I) None (0)
+Availability (A) None (0)
+Additional Information No unrestricted access , Leak information
+CVE-2014-0160
+79
+--- pag 70 ---
+TVA model NetSPA, MulVALleft as exercise …
+Guest(H0) openssl(H0,M4)
+Guest(M4)
+Root(M4) grc(M4, M3)
+Root(M3)
+CVE-2014-0160(H0,M4)
+CVE-2015-0078(M4)
+CVE-2013-3678(M4,M3)
+0.197
+0.499
+0.397
+𝜆 𝑀𝑇𝐴𝑂
+1.019.58 1.98
+𝐿𝑖𝑘𝑒𝑙𝑖ℎ𝑜𝑜𝑑 𝐼𝑚𝑝𝑎𝑐𝑡
+80
+--- pag 71 ---
+Takeaways
+• Attackers compromise systems through paths, not only isolated vulnerabilities.
+• An attack graph shows how an attacker can move from an initial foothold to a target asset.
+• A vulnerability matters only when it is reachable, exploitable, and connected to a valuable 
+target.
+• Preconditions capture what an attacker needs before exploitation: reachability, authentication, 
+privileges, and special conditions.
+• Postconditions capture what exploitation enables: data access, modification, service 
+disruption, or increased control.
+• Firewall rules, routing, ACLs, identities, and permissions determine which attack paths are 
+feasible.
+• CVSS helps model exploitability and impact, but severity alone does not measure real risk.
+• Prioritize vulnerabilities that lie on attack paths to critical assets.
+• The best defenses break the attack chain through patching, least privilege, segmentation, and 
+monitoring.
+81
+--- pag 72 ---
+References
+[1] Jajodia, Sushil, Steven Noel, and Brian O’Berry. “Topological Analysis of Network Attack 
+Vulnerability,” 5:247–66, 2005. https://doi.org/10.1007/0-387-24230-9_9.
+[2] Ou, Xinming, Sudhakar Govindavajhala, and Andrew W Appel. “MulVAL: A Logic-Based 
+Network Security Analyzer,” 2005, 16.
+[3] Ingols, Kyle, Richard Lippmann, and Keith Piwowarski. “Practical Attack Graph Generation 
+for Network Defense.” In 2006 22nd Annual Computer Security Applications Conference 
+(ACSAC’06), 121–30, 2006. https://doi.org/10.1109/ACSAC.2006.39
+[4] GONZALEZ-GRANADILLO, Gustavo, et al. Dynamic risk management response system to 
+handle cyber threats. Future Generation Computer Systems, 2018, 83: 535-552.
+[5] Palma, A.; and Bonomi, S. Behind the scenes of attack graphs: Vulnerable network generator 
+for in-depth experimental evaluation of attack graph scalability. Computers & Security, 157: 
+104576. October 2025. 
+[6] Kerem Kaynar “A taxonomy for attack graph generation and usage in network security”, 
+Journal of Information Security and Applications 29 (2016) 27-56
+82

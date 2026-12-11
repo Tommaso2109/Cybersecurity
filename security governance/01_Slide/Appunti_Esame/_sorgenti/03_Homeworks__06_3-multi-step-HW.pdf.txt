@@ -1,0 +1,164 @@
+
+--- pag 1 ---
+Threat Modeling
+Homework HW3
+Security Governance
+AY 2026-27
+--- pag 2 ---
+Automated Threat Modeling
+You are the security consultant for a mid-size company. You receive network.json, which 
+describes the network of the company. Your job is to model the threats and mitigations
+• what are we building?
+• what can go wrong?
+• what should we do about it?
+• did we do a good job?
+Objectives:
+1. Build a system model (DFD with trust boundaries) from machine-readable 
+configuration.
+2. Elicit threats with STRIDE. 
+3. Link CVEs to attack libraries (CAPEC, ATT&CK, CWE).
+4. Generate a multi-step attack graph and compute path risk. 
+5. Select mitigations under a budget and validate that the model improves.
+2
+--- pag 3 ---
+Network scenario
+• A file network.json contains all the details of the network, made of six zones:
+3
+Zone Hosts Main content
+dmz H01–H06 Web shop, DNS, mail gateway, VPN gateway, partner FTP, reverse proxy
+corp-lan H07–H12
+Five endpoints and a printer. H11 is 
+the admin workstation with cached 
+domain-admin credentials.
+server-lan H13–H19
+Domain controller, file server, wiki, 
+GitLab, app server, backup, log 
+server
+db-zone H20–H22 Customer DB, finance DB, HR DB (fully patched, a distractor)
+dev-lan H23–H25 Developer workstation, test CMS, CI runner
+mgmt H26–H27 Jump host, monitoring
+--- pag 4 ---
+Network scenario
+• Vulnerabilities: The network has 22 real CVEs, including Log4Shell, EternalBlue, 
+Zerologon, Dirty Pipe, PwnKit and Apache 2.4.49.
+• Non-CVE weaknesses: Two misconfigurations (default printer password, SSH password 
+login on the jump host) need alternative treatment
+• E.g., CAPEC
+• Trust relations: Nine trust relations cover SSH keys, deploy keys, cached admin 
+credentials and credentials stored in configuration.
+• Mitigations:The 18 mitigations cost €246,700 in total. They include patches, blocked 
+flows, removed trust relations, an EDR deployment that halves attacker speed, and one 
+detect-only IDS that does not change path feasibility.
+4
+--- pag 5 ---
+Network.json
+5
+
+--- pag 6 ---
+Task 1: System Model 
+• Write a script “LOADER” to parse and validate the JSON. Reject malformed input with 
+clear error messages.
+• Build a graph model of hosts, zones, services and flows.
+• Generate a Level-0 DFD (by hand) and a Level-1 DFD (automated). 
+• Mark processes, data stores, external entities and trust boundaries. 
+• Export as PNG.
+• Build the reachability matrix from the links and firewall rules.
+• Design what are your security goals (justify them!!)
+• If necessary, make assumption and modify the network.json
+• It must be very well justified (e.g., a missing firewall rule, an accept-all policy, ...)
+6
+--- pag 7 ---
+Task 2: Threat Elicitation
+• Implement a script“STRIDE” to enumerate threats automatically per DFD element. 
+• Output a threat table with these columns: 
+• E.g., id, element, STRIDE category, violated property, description, trust-boundary 
+crossed.
+• In the report, manually discuss the five threats you consider most severe and explain why 
+each is feasible. 
+• Avoid listing threats that cannot occur in the network.
+7
+--- pag 8 ---
+Task 3: Mapping to Attack Libraries
+Download (or use REST API) the current ATT&CK Enterprise bundle and the CAPEC 
+catalogue (XML or JSON). 
+• Pin the versions you use in the report.
+• Implement a script “MAPPER” so that, for each vulnerability, it produces:
+• CVE → CWE → CAPEC → ATT&CK technique → tactic
+• Or an alternative threat analysis chain
+• Use the NVD/CWE data for the first hop and CAPEC's own cross-references for the 
+others.
+• Add a STRIDE tag to each mapped technique (justify your mapping rule).
+• Report the number and percentage of CVEs successfully mapped, and the unmapped 
+ones with a short explanation. 
+• Unmapped entries must be handled explicitly, not dropped.
+• Produce an ATT&CK tactic heatmap (reconnaissance through impact) showing technique 
+counts in your network.
+8
+--- pag 9 ---
+Task 4: Attack Graph and Risk 
+Implement a script “AG” to generate the Attack Graph:
+• Privilege modeling. Implement the pre- and postcondition functions.
+• Choose your methodology (CVSS-based rules, existing NLP technique, your own 
+NLP technique, ...) 
+• Graph generation. Implement one attack-graph model of your choice:
+• MultiGraph
+• TVA
+• NetSPA
+• MulVAL (https://www.arguslab.org/software/mulval.html)
+• Path enumeration. For each attacker goal, list all attack paths.
+• If necessary, choose a scalability solution.
+• Report the path count and computation time.
+• Risk. For each path, compute the mean time to attack objective (MTAO), likelihood, 
+impact and risk. Set the target risk as the maximum over paths, and rank the paths. 
+• Visualize the graph with the top three paths highlighted.
+9
+--- pag 10 ---
+Task 5: Mitigation Selection
+• Implement a script “MITIGATE” to apply any subset of mitigations to the model (removing 
+CVEs or links, or lowering likelihood or impact) and recompute risk.
+• Solve the selection problem for budgets of 30% and 60% of the total mitigation cost. 
+Compare:
+• a greedy baseline (highest risk reduction per cost);
+• an exact or near-optimal method
+• E.g., ILP with pulp, brute force over a pruned set, or a documented heuristic.
+• Show a before-and-after table: risk per goal, number of surviving paths, budget spent.
+• Identify the critical edge or vulnerability, the one whose removal breaks the most paths.
+• Explain why patching the highest-CVSS vulnerability is not necessarily the best 
+choice.
+• Check residual risk. State which threats from Task 2 are less covered by mitigations and 
+propose a treatment (accept, transfer, avoid or reduce).
+10
+--- pag 11 ---
+General rules
+• Format: Individual or groups → Specifies roles and responsibilities of each person in the 
+group
+• The homework is the same for everyone, if you work in groups (made by yourselves), 
+you simply submit the same content.
+• Roles, responsibilities, and contributions of each person must be the first part of the 
+report
+• The same contribution to different people is a “no contribution/ no homework”
+• Rules
+• Cite every data source and library version. Mappings and conclusions must come 
+from the data.
+• If you use generative AI tools, declare how you used them.
+• Deadline
+• 11 December, 2026
+11
+--- pag 12 ---
+Deliverables
+• ONE PDF with the following structure:
+1. (optional) Group members
+• Roles, responsibilities of each person in the group
+2. A link to a github repository containing at least the following folders:
+• \output → DFD, threat table, mapping table, attack graphs, mitigation plan, ...
+• \test → a set of tests for sanity check
+• \script → LOADER, STRIDE, MAPPER, AG, MITIGATE
+• README.md → a clear readme to run the project
+3. A section for each task containing the discussion your choices and their rationale 
+1. (NO CODE SNIPPET) → no implementation details, only governance ones
+4. A final section to answer the four questions:
+• what are we building?
+• what can go wrong?
+• what should we do about it?
+• did we do a good job?
+12

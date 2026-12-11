@@ -1,0 +1,381 @@
+
+--- pag 1 ---
+Security Governance
+Master of Science in Cyber Security
+AA 2026/2027
+RISK MANAGEMENT: CHALLENGES AND GUIDELINES
+--- pag 2 ---
+Challenges in the Cyber-Risk 
+Management process
+Which Measure of Risk Level to Use? 
+What Scales Are Best Suited Under What Conditions? 
+How to Deal with Uncertainty? 
+High-consequence Risk with Low Likelihood 
+2026-2027 2
+--- pag 3 ---
+Which Measure of Risk Level to Use? 
+Up to now, we measured risk level based on two factors:
+◦ loss of asset value when a potential incident occurs (i.e., consequences)
+◦ how often this happens (i.e., likelihood)
+This is a classical two-factor measure of risk
+2026-2027 3
+--- pag 4 ---
+Three-factor Measure
+NIACAP defines risk as 
+“a combination of the likelihood that a threat will occur, the likelihood that a 
+threat occurrence will result in an adverse impact, and the severity of the 
+resulting impact” 
+Likelihood
+Likelihood that a threat 
+will occur
+Likelihood that a threat 
+occurrence will result in 
+an adverse impact
+It is a measure of the vulnerability 
+of the target with respect to the 
+threat in question
+It is a measure of the 
+extent to which the target 
+is subject to a certain 
+threat
+2026-2027 4
+--- pag 5 ---
+Three-factor Measure
+2026-2027 5
+--- pag 6 ---
+Many-factor Measure
+In some methodologies (e.g., OWASP) threats and vulnerabilities are analysed 
+under different factors
+Such factors may be considered independently as factors affecting the risk level
+◦ threat agent factors 
+◦ vulnerability factors 
+Similarly, consequence is represented by 
+◦ technical impact factors
+◦ business impact factors 
+2026-2027 6
+--- pag 7 ---
+3-factor vs Multi-factor Risk Model
+3-FACTOR MODEL
+• Simple, conceptual (Threat–
+Vulnerability–Impact)
+• Good for awareness and high-
+level decisions
+• Limited differentiation: many 
+risks look “equal”
+MULTI-FACTOR MODEL
+• Breaks probability & impact 
+into measurable sub-factors
+• More objective, repeatable 
+scoring
+• Enables smarter prioritization 
+(focus where it matters)
+2026-2027 7
+Multi-factor = from understanding the risk to managing the risk effectively
+--- pag 8 ---
+Which Measure to Use for Cyber-risk?
+Which approach you should use and how you should use it depends 
+on the context and your risk assessment situation
+Considerations
+◦ data availability is an important parameter when deciding how to measure risk 
+level
+◦ If you have good data on frequency and consequence you will probably go for the 
+two-factor approach
+◦ Within cybersecurity the popularity of multi-factor measures is growing
+◦ measuring likelihood with a reasonable degree of uncertainty in practice may be 
+difficult
+2026-2027 8
+--- pag 9 ---
+Which Measure to Use for Cyber-risk?
+Which approach you should use and how you should use it depends 
+on the context and your risk assessment situation
+Considerations
+◦ When assessing risk, the problem is not the lack of data, but the lack of the 
+right kind of data with respect to predefined factors
+◦ Most cyber-systems generate logs automatically with respect to a (large) number of 
+indicators
+◦ In such situations you may try to define your own risk function from factors matching 
+the indicators logged by the cyber-system in question
+◦ WARNING: it requires some experience and great care
+2026-2027 9
+--- pag 10 ---
+Which Measure to Use for Cyber-risk?
+Which approach you should use and how you should use it depends 
+on the context and your risk assessment situation
+Considerations
+◦ If you rely on expert or stakeholder opinions to estimate risk level, make sure 
+that the factors are carefully defined and easy to keep apart
+◦ It is also crucial that you select the right kind of scale for each factor
+2026-2027 10
+--- pag 11 ---
+What Scales Are Best Suited Under 
+What Conditions? 
+Observation
+The suitability of a scale depends on
+the factor in question
+the kind of risk assessment we are conducting
+the target of assessment
+the available data sources
+2026-2027 11
+--- pag 12 ---
+Classification of Scales
+Scale
+Nominal Scale
+Ordinal Scale
+Difference Scale
+Ratio Scale
+IS-A
+IS-A
+IS-A
+• allow the determination of equality 
+• Allow to represent disjoint categories 
+• allow the determination of greater or less 
+• Nominal scale + ordering
+• allow the determination of equality of intervals or differences 
+• is an ordinal scale such that equality of difference at the level 
+of values implies that the corresponding phenomena are 
+equally distinct 
+• allow the determination of equality of ratios 
+• is a difference scale such that equality of ratios at the level of 
+values implies that the corresponding phenomena are equally 
+distinct 
+2026-2027 12
+--- pag 13 ---
+Classification of Scales
+Scale
+Nominal Scale
+Ordinal Scale
+Difference Scale
+Ratio Scale
+IS-A
+IS-A
+IS-A
+A scale consisting of the following three categories: “non-
+human threat source”, “accidental human threat source”, 
+and “intentional human threat source” 
+A scale consisting of the following three categories: 
+“minor”, “moderate”, and “major” 
+The Celsius scale is a difference scale. 
+A 10°C difference between two correct measurements m and m′ 
+reflects the same temperature difference independent of whether 
+(m,m′) = (−10,0) or (m,m′) = (100,110). 
+a ratio scale is "the number of identity thefts in Europe per 
+year" or "the amount of financial loss (€) caused by cyber 
+incidents per year"
+2026-2027 13
+--- pag 14 ---
+Classification of Scales
+Scale
+Nominal Scale
+Ordinal Scale
+Difference Scale
+Ratio Scale
+IS-A
+IS-A
+IS-A
+Qualitative
+Quantitative
+2026-2027 14
+--- pag 15 ---
+Qualitative Versus Quantitative 
+Risk Assessment
+QUANTITATIVE
+Information that needs to be 
+quantified is homogeneous 
+Tends to work better when
+◦ The assessment is at a more technical 
+level or 
+◦ It requires fine level of granularity. 
+QUALITATIVE
+Information that needs to be 
+quantified is NOT homogeneous 
+Ex:
+◦ Reputation, political impact, public 
+perception
+EASY
+DIFFICULT
+2026-2027 15
+--- pag 16 ---
+Qualitative Versus Quantitative 
+Risk Assessment
+QUANTITATIVE
+Working with exact quantities is fine in 
+theory but not necessarily very 
+practical
+◦ Quantitative scales may yield infinitely 
+many values of risk level, although 
+perhaps three or five would be sufficient
+QUALITATIVE
+A purely qualitative approach is not 
+satisfactory on its own 
+◦ result of any risk assessment must be 
+converted to a quantitative scale in 
+some way or another in the end 
+(typically costs measured through 
+money). 
+2026-2027 16
+Every risk must ultimately be translated into numbers — cost, time, or impact 
+avoided. The key is balancing quantitative precision with qualitative practicality
+--- pag 17 ---
+Scales for Likelihood
+LIKELIHOOD IS HARD TO ESTIMATE
+• There is often significant uncertainty about the true probability of an event
+• Organizations may lack historical data or experience for the specific scenario
+• Quantitative scales may be poorly chosen or not suitable for the assessment context
+SUGGESTIONS
+• Avoid using precise probabilities when engaging with decision-makers
+• Frequency ranges or qualitative likelihood scales usually work better in practice (e.g., 
+Rare / Unlikely / Possible / Likely / Almost Certain)
+Using broad categories reduces the illusion of precision and 
+supports more reliable decision-making
+2026-2027 17
+--- pag 18 ---
+Scales for Consequence
+A risk evaluation may end up with a cost-benefit analysis or be used as input for cost-
+benefit analysis 
+Depending on the kinds of assets to be protected, this may not work well in practice. 
+◦ Example 1: if the asset in question is a bag of diamonds the consequence of an 
+incident in which some or all of the diamonds are stolen might be equal to the 
+monetary value of the diamonds stolen 
+◦ Example 2: if the asset is the integrity of a customer database, it may be easy to 
+characterize the number of records harmed, but hard to say what this means in 
+euros
+◦ Example 3: if the asset is the company’s reputation, it is hard to know or 
+characterize the impact of some incident on it, and even harder to estimate what 
+this impact corresponds to in euros
+2026-2027 18
+--- pag 19 ---
+Scales for Consequence
+OBSERVATION: The suitability of a consequence scale obviously depends on the 
+asset in question 
+It is recommended to:
+◦ Define specialized consequence scales for each asset of relevance
+◦ Define a consequence scale in such a way that it fits its intended usage
+◦ E.g.,  A consequence scale suited for communicating consequences to decision 
+makers may be unsuited to discussions with technical people. 
+2026-2027 19
+--- pag 20 ---
+What Scales to Use for Cyber-risk?
+The main simplifying feature is that cyber-risk concerns systems which to a large 
+extent are computerized
+◦ The computerized parts are well-suited for automatic measurement and logging
+A complicating feature is the openness of cyberspace and the fact that it is often 
+necessary to measure human intentions and skills. 
+2026-2027 20
+--- pag 21 ---
+How to Deal with Uncertainty?
+ISO 31000 defines uncertainty to be 
+“the state, even partial, of deficiency of information related to, 
+understanding or knowledge of an event, its consequence, or likelihood” 
+We will distinguish between two kinds of uncertainty:
+◦ epistemic uncertainty 
+◦ aleatory uncertainty
+We will focus on how to represent uncertainty and how to reduce it
+we will address challenges related to uncertainty in the setting of cyber-risk 
+assessment
+2026-2027 21
+--- pag 22 ---
+Epistemic vs Aleatory Uncertainty
+Epistemic Uncertainty relates to the uncertainty due the lack of knowledge
+◦ If knowledge were perfect, epistemic uncertainty would disappear.
+◦ Better data and evidence can reduce epistemic uncertainty
+◦ In practice, knowledge is never perfect — so some epistemic uncertainty always 
+remains
+Aleatory Uncertainty relates to the uncertainty due to inherent randomness
+If uncertainty remains even with complete knowledge, then it is aleatory, not 
+epistemic
+2026-2027 22
+--- pag 23 ---
+How can we Represent 
+Uncertainty?
+Using quantitative scales
+◦ we may represent uncertainty by using intervals 
+◦ the width of the interval specifies the level of uncertainty 
+How much uncertainty is tolerable? 
+◦ It depends on the uncertainty impacts over the decision procedure. 
+Likelihood
+Rare Unlikely Possible Likely Certain
+Consequence
+Critical
+Major
+Moderate
+Minor
+Insignificant
+r1
+r2
+r3
+r4
+r5
+2026-2027 23
+--- pag 24 ---
+We can represent uncertainty visually (using the risk matrix) or explicitly as a 
+quality of the estimate: these are not alternatives, but complementary tools
+How can we Represent 
+Uncertainty?
+Using qualitative scales
+◦ uncertainty should be expressed as a separate attribute
+◦ E.g.,  as a separate natural language expression for each measurement according to an 
+ordinal scale. 
+2026-2027 24
+--- pag 25 ---
+Reducing Uncertainty
+We may use different assessment methods to reduce 
+uncertainty using data already acquired
+◦ Fuzzy logic
+◦ Iterating data collection
+◦ Comparative Analysis
+◦ Testing the risk model against historical data or by conducting various 
+surveys across larger groups of stakeholders 
+2026-2027 25
+--- pag 26 ---
+High-consequence Risk with Low 
+Likelihood
+A black swan is an incident that is extremely rare and unexpected, but has very 
+significant consequences 
+Black swans are not likely to be discovered by risk assessment
+◦ developing good contingency plans is the best approach to cope with black swans
+◦ risk assessment does not make contingency planning (i.e., the act of preparing and 
+planning for major incidents and disasters) obsolete
+2026-2027 26
+--- pag 27 ---
+High-consequence Risk with Low 
+Likelihood
+A gray swan is an incident which has far-reaching consequences, 
+but, unlike a black swan, can be anticipated to a certain degree 
+WARNING: gray swans may also easily be overlooked 
+◦ they are not present in the documentation that we (as risk assessors) consider 
+as input
+◦ we are not interacting with the right group of stakeholders 
+◦ we cannot extract the required information 
+◦ by definition, relevant gray swans are known somewhere in the organization;
+if not documented, then implicitly in stakeholders’ knowledge or inferable 
+from existing data
+2026-2027 27
+--- pag 28 ---
+Communicating Gray Swans
+It is fundamental to define an effective process to convey the good message to 
+managers
+◦ Using probability is not recommended
+◦ When using quantitative scale, always use a reference 
+◦ if there is considerable uncertainty then it must be communicated to relevant decision 
+makers 
+The real challenge with gray swans is not estimating them, it is making sure 
+they are heard
+2026-2027 28
+--- pag 29 ---
+Dealing with Gray Swans
+We are in the treatment phase trying to aid the decision makers in making the 
+right decision regarding a gray swan. 
+Cost of Treatment
+High
+Low
+Treat the Gray Swans
+Likelihood
+Consequence
+2026-2027 29
+--- pag 30 ---
+Example & conclusion
+2026-2027 30
+Healthcare data breach: strong (and costly) prevention vs. rapid
+detection and response planning (less costly)
+For gray swans, the decision is a trade-off between the cost 
+of treatment and the residual severity of the risk

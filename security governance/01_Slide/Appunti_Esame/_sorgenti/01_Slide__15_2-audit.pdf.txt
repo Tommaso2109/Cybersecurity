@@ -1,0 +1,1189 @@
+
+--- pag 1 ---
+Auditing
+Security Governance
+MSc Cybersecurity
+AY 2026-27
+--- pag 2 ---
+Opening Case: PHP2Shell
+• 20 October 2026 → researchers at Calif find two 
+vulnerabilities of PHP with an OpenAI model
+• PHP2Shell is two critical flaws, CVE-2026-109618 and 
+CVE-2026-109619
+• They allow unauthenticated remote code execution with the 
+web server’s
+• The exploit fires before any application code runs, so 
+WordPress, Drupal, Magento or custom code are all in 
+scope 
+
+--- pag 3 ---
+Opening Case: PHP2Shell
+• Your organization runs dozens of PHP-based applications, some hosted by vendors.
+• 21 October 2026 → Fixes shipped on 21 Oct: PHP 8.5.12, 8.4.27, 8.3.36, 8.2.35. 
+• They are not installed automatically
+• Older branches such as 8.1 get no release
+• A honeypot recorded confirmed RCE against Apache mod_php on PHP 8.4.26 
+• CrowdStrike reported no successful in-the-wild exploitation as of today
+What would an auditor test to know whether you can answer within hours, "are we 
+exposed, and have we fixed it?“
+What could a vendor's SOC report tell you about it?
+--- pag 4 ---
+Outline
+• Definitions
+• Process
+• Process workflow
+• Methods
+• Principles
+• Risk-based Auditing
+• Contextualization of risk
+• COSO Model
+• Auditing Reports
+• Risk Management frameworks
+• ISAE 3402
+• SOC
+• Audit Domains
+• IT Audit
+• Different application scenarios
+• A Case Study
+• End of lesson
+4
+--- pag 5 ---
+Definitions
+Audit
+Independent, objective evaluation of whether controls, processes, or activities meet defined 
+criteria. 
+Compliance
+The degree to which an organization follows applicable rules, standards, or internal policies. 
+Assurance
+Independent confidence that information, controls, or processes are reliable and effective. 
+5
+--- pag 6 ---
+Definitions
+Auditing is the systematic and independent evaluation of processes, systems, and controls 
+to ensure that objectives are achieved effectively and securely
+It include the ability to
+• Define audit and assurance within a cybersecurity context
+• Explain the principles of risk-based auditing
+• Identify major control and governance
+• Describe IT general controls and their relevance to information integrity
+• Apply audit reasoning to evaluate cybersecurity and compliance mechanisms
+We bridge classical audit theory and contemporary cybersecurity practice, explaining risk-
+based approaches, evidence collection, and control verification as tools for organizational 
+assurance
+6
+--- pag 7 ---
+Motivation
+• Digital trust depends on the demonstrable integrity of systems and data
+• Auditing transforms technical compliance into credible assurance, enabling 
+transparency, accountability, and stakeholder confidence in organization’s cybersecurity 
+posture
+• Auditing is an evidence-based, risk-focused process that evaluates the design and 
+effectiveness of controls
+• Unlike inspections (rule-based and punitive), audits aim to understand whether 
+governance, risk management, and control mechanisms adequately support strategic 
+objectives
+7
+--- pag 8 ---
+History
+• Auditing began as a way to verify records and reduce errors or fraud in early economic 
+systems. 
+• It was mainly about checking transactions and confirming that accounts were accurate. 
+• Over time, this simple verification activity became more structured as organizations grew 
+larger and more complex.
+• Modern internal auditing emerged in the early 20th century, when organizations needed a 
+more formal way to review operations and internal controls. 
+• A major milestone came in 1941, when The Institute of Internal Auditors was founded and 
+the first major book on internal auditing was published. 
+• This marked the beginning of internal auditing as a recognized profession with its own 
+identity, language, and standards. 
+• Today, auditing is strongly connected to governance, assurance, and accountability, especially 
+in complex and digital organizations.
+8
+--- pag 9 ---
+History
+• Auditing began as a way to verify records and reduce errors or fraud in early economic 
+systems. 
+• It was mainly about checking transactions and confirming that accounts were accurate. 
+• Over time, this simple verification activity became more structured as organizations grew 
+larger and more complex.
+• Modern internal auditing emerged in the early 20th century, when organizations needed a 
+more formal way to review operations and internal controls. 
+• A major milestone came in 1941, when The Institute of Internal Auditors was founded and 
+the first major book on internal auditing was published. 
+• This marked the beginning of internal auditing as a recognized profession with its own 
+identity, language, and standards. 
+• Today, auditing is strongly connected to governance, assurance, and accountability, especially 
+in complex and digital organizations.
+9
+The Institute of Internal Auditors (IIA) is the global professional association and 
+standard-setting body for the internal audit profession. 
+It defines what internal auditing is, sets the rules and guidance practitioners 
+must follow, and supports auditors through certification, education, research, 
+and advocacy
+--- pag 10 ---
+Roles and responsibilities
+Auditing works through a set of clearly separated roles. The key idea is that management owns 
+the controls, while audit provides independent assurance on whether those controls work. 
+3 lines model:
+• First line: management and operational teams own and manage risks, and they design and 
+run controls. 
+• Second line: risk, compliance, legal, and similar functions support, monitor, and challenge 
+the first line. 
+• Third line: internal or external audit gives independent and objective assurance to the 
+governing body and senior management.
+10
+--- pag 11 ---
+Roles and responsibilities
+Senior Management (First Line)
+• Management is responsible for designing, implementing, and maintaining controls.
+• It also responds to audit findings, defines corrective actions, and ensures remediation is 
+completed.
+• Management is the owner of the risk and the first accountable party when weaknesses 
+are identified.
+Board and Audit Committee (Second Line)
+• The board sets direction, approves the audit mandate, and oversees the whole 
+assurance system. 
+• The audit committee is the main body that receives internal audit reports, monitors 
+significant findings, and follows up on remediation. 
+• Their role is oversight, not execution: they must challenge management and use audit 
+results to make informed decisions.
+11
+--- pag 12 ---
+Roles and responsibilities
+Internal Auditors (Third Line)
+• Internal audit is independent, objective, and risk-based. 
+• Its job is to evaluate governance, risk management, internal controls, and compliance 
+processes, then report findings to the board and management. 
+• It may also advise on improvements, but it must not become responsible for the controls 
+it audits.
+External Auditors (Third Line)
+• External auditors provide an independent opinion, usually focused on financial reporting 
+and statutory assurance. 
+• They may coordinate with internal audit, but they are not a substitute for it. 
+External audit serves external stakeholders, while internal audit serves governance inside 
+the organization.
+12
+--- pag 13 ---
+Internal vs External Auditing
+EXTERNAL
+• Conducted by independent auditors or 
+assurance firms, external to the organization
+• Follows international standards such as
+• ISA (International Standards on Auditing)
+• ISAE 3402 and SSAE 18 for assurance 
+engagements 
+• Ensures credibility and transparency for 
+investors, regulators, and other stakeholders
+• Typically periodic, not continuous, and 
+subject to formal reporting obligations
+• Focus: 
+• external accountability
+• regulatory compliance
+• public trust
+13
+INTERNAL
+• Performed by an independent function within the 
+organization, reporting to the board or audit committee
+• Objective: evaluate and improve governance, risk 
+management, and internal control effectiveness
+• Based on frameworks like
+• COSO Internal Control
+• COBIT
+• NIST CSF
+• Operates on a continuous and improvement-oriented basis
+• Provides management with insights and recommendations
+to strengthen operations and reduce risks
+• Focus: 
+• internal value creation
+• control maturity
+• process improvement
+--- pag 14 ---
+Certification
+• Professional certifications such as CISA, ISO 27001 Lead Auditor, and relevant ISACA 
+frameworks establish recognized competence benchmarks for auditing and cybersecurity 
+assurance. 
+• These credentials validate not only technical knowledge, but also the ability to plan audits, 
+gather and evaluate evidence, report findings, and follow up on remediation actions. 
+• They also demonstrate familiarity with professional ethics, including independence, 
+objectivity, due care, confidentiality, and accountability. 
+• Certifications help standardize audit quality across organizations and industries by defining 
+common expectations for skills and conduct. 
+• Many certifications also require ongoing professional education, which encourages 
+continuous updating of skills as threats, standards, and regulations evolve.
+14
+
+--- pag 15 ---
+The Auditing Process
+ISO 19011:2026 - Guidelines for auditing management systems
+15
+--- pag 16 ---
+Audit types
+• Financial Audit: validates the accuracy of financial statements
+• Operational Audit: evaluates efficiency and effectiveness of processes
+• Compliance Audit: tests adherence to laws, regulations, or standards
+• Performance Audit: measures achievement of objectives
+• IT Audit: examines technological infrastructure and control environment
+• …
+Common methodology, different focus.
+16
+--- pag 17 ---
+Audit types
+Audit approach Main question Typical focus
+Compliance-based auditing Are we complying with required standards and regulations? ISO 27001, NIST, GDPR, NIS2, DORA
+Controls-based auditing Are security controls properly designed and implemented? Access control, logging, incident response, encryption
+Risk-based auditing Are the most significant risks adequately addressed? Risk exposure, likelihood, impact, prioritization
+Process-based auditing Are processes correctly defined and consistently executed? Change management, vulnerability management, incident handling
+Performance-based auditing Are security measures achieving their intended outcomes? KPIs, control effectiveness, incident rates, remediation time
+Continuous auditing Can deviations and control failures be detected continuously or near real time? Automated checks, telemetry, configuration drift, alerts
+Technical auditing Do systems satisfy technical security requirements? Configuration reviews, vulnerability scanning, penetration testing
+Forensic auditing What happened, how, and who or what was responsible? Incident reconstruction, digital evidence, attribution
+--- pag 18 ---
+Auditing as a process
+According to ISO 19011, an audit is a systematic, independent, and documented process for 
+obtaining evidence and evaluating it objectively against established criteria
+1. Planning: define objectives, scope, and criteria
+2. Understanding the system: gather context and identify controls
+3. Risk assessment: determine inherent and control risks
+4. Designing tests: establish audit procedures and sampling
+5. Collecting evidence: execute fieldwork and document results
+6. Evaluating results: compare evidence to criteria
+7. Reporting: summarize findings, conclusions, and recommendations
+18
+EXAMPLE PHP2Shell:
+After PHP2Shell is disclosed, the organization wants assurance that it can identify every exposed PHP system and 
+remediate it within policy. 
+The audit focuses on the PHP asset inventory, the vulnerability alert intake, patch records, vendor-hosted systems and 
+detection logs.
+--- pag 19 ---
+Auditing as a process: Deming Cycle
+19
+
+--- pag 20 ---
+Auditing process: planning
+Define the audit objectives, scope, and criteria before any fieldwork begins.
+At this stage, the auditor determines what will be examined, why it matters, and against 
+which standards the audit will be judged.
+Good planning also helps identify the resources, timing, and evidence needs of the 
+engagement.
+20
+EXAMPLE PHP2Shell:
+The auditor defines the objective: verify that critical PHP vulnerabilities are identified, prioritized and fixed within the 
+deadline in the patch policy.
+The scope includes all internet-facing PHP applications, the patch-management platform, and vendor-hosted PHP 
+systems, covering the period from 20 October 2026 (public disclosure) to the audit date.
+The criteria are the internal vulnerability management policies (e.g, critical fixes within 7 days), the asset-inventory 
+procedure, and the vendor-contract SLAs.
+--- pag 21 ---
+Auditing process: understanding
+Gather background information about the organization, its processes, and its environment.
+Identify key activities, responsibilities, and existing controls relevant to the audit scope.
+This phase helps the auditor build context and avoid testing controls without understanding 
+how the system actually works
+21
+EXAMPLE PHP2Shell:
+The auditor learns how alerts arrive (vendor advisories, CERT notices), who triages them, and who deploys the fix.
+• E.g., a typical flow: security team receives the advisory, IT checks the inventory, system owners approve the 
+change, operations deploys the patch.
+The auditor also learns which patched branches exist: fixes were released for PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35, while 
+8.1 and older receive no release, so some systems need an upgrade, not a patch
+Control points identified: asset inventory, advisory triage, emergency change approval, FW rules, web-shell detection.
+--- pag 22 ---
+Auditing process: risk assessment
+Determine the main risks associated with the area under review.
+Assess inherent risk and control risk to prioritize what matters most in the audit.
+The result of this phase is a clearer focus on the areas where evidence and testing are 
+most needed.
+22
+EXAMPLE PHP2Shell:
+The main risk is that an unpatched PHP server is compromised through a single unauthenticated request. 
+• The flaws are rated CVSS 9.2 and affect the PHP interpreter itself, not any one application
+A second risk is that unknown or vendor-hosted PHP systems are missing from the inventory and never patched.
+A third risk is that unsupported branches (8.1 and older) have no fix.
+The auditor concludes this is a critical risk area: inherent risk is high, and impact includes data exposure, service 
+disruption and loss of server control.
+--- pag 23 ---
+Auditing process: designing tests
+Translate audit objectives into specific procedures and sampling methods.
+Define how each control will be tested, what evidence will be collected, and how the sample 
+will be selected.
+This phase makes the audit plan operational and ensures the tests are linked to the criteria.
+23
+EXAMPLE PHP2Shell:
+The auditor decides to test three things:
+1. whether the inventory is complete, 
+2. whether patches were applied within the deadline, 
+3. whether detection would have caught exploitation.
+E.g.: 20 of 120 PHP hosts selected by risk (internet-facing, mod_php, unsupported branch, vendor-managed), plus 5 random 
+hosts; 3 emergency change tickets; the advisory triage log.
+Procedures include re-performing a PHP version check on the sampled hosts and reviewing FW and web-shell detection rules.
+--- pag 24 ---
+Auditing process: collecting evidence
+Execute fieldwork and gather sufficient, appropriate, and relevant evidence.
+Evidence may come from documents, logs, interviews, observations, or testing results.
+All work performed here should be documented carefully so the findings can be supported 
+later.
+24
+EXAMPLE PHP2Shell:
+The auditor collects the patch-management export with installed PHP versions, the emergency change tickets, the triage 
+log, and the vendors' written exposure statements.
+They also run or witness a version check on the sampled hosts, and request file integrity alerts for new web shells.
+E.g., one host shows PHP 8.4.26 still installed after the fixed 8.4.27 release, while another host appears in no inventory 
+export.
+--- pag 25 ---
+Auditing process: evaluating results
+Compare the evidence collected with the audit criteria.
+Identify gaps between what should happen and what is actually happening.
+This is the point where findings begin to take shape, because the auditor interprets whether 
+the evidence supports compliance, effectiveness, or a control weakness.
+25
+EXAMPLE PHP2Shell:
+• The auditor compares the evidence with the criteria and finds that most sampled hosts were patched within 7 
+days, but 3 of 25 were not, including one internet-facing server.
+• Two vendor-hosted systems have no exposure statement, and one application runs PHP 8.1 with no available fix.
+The evidence shows that the process exists but is not consistently operating, especially for assets outside the central 
+inventory.
+--- pag 26 ---
+Auditing process: reporting
+Summarize the findings, conclusions, and recommendations in a clear report.
+The report should explain what was examined, what was found, why it matters, and what 
+should improve.
+A strong report turns audit work into action by helping management understand priorities 
+for remediation.
+26
+EXAMPLE PHP2Shell:
+The report summarizes the scope, the methods and the main findings, using the structure:
+• Criterion → Condition → Cause → Effect → Recommendation.
+A typical recommendation is to complete the PHP inventory, upgrade or isolate unsupported branches, obtain 
+vendor attestations, and add automated version scanning.
+The report assigns owners and deadlines (e.g., 30 days for the unsupported system), so that remediation can be 
+tracked and validated later.
+--- pag 27 ---
+Audit Methods
+27
+
+--- pag 28 ---
+Audit Methods
+28
+--- pag 29 ---
+Audit Principles
+• Integrity and ethical conduct: assurance
+• Independence and objectivity
+• Due professional care and competence
+• Evidence-based approach
+• Confidentiality and discretion
+• Professional skepticism and judgment
+29
+--- pag 30 ---
+Audit Principles: Assurance
+Recall definition
+An independent and objective evaluation that provides confidence to stakeholders about 
+the reliability, integrity, and effectiveness of an organization’s processes, controls, or 
+information
+• Assurance is both an engagement and its outcome: it results from audit or review 
+activities that generate evidence-based conclusions
+Key Features
+• Independent: performed by parties not involved in operations (e.g., internal audit, external 
+audit, certification bodies)
+• Objective: evidence-based, free from bias or influence
+• Evidence-driven: conclusions rely on verifiable data and documented testing
+• Purpose: to enhance trust in management assertions and governance processes
+30
+--- pag 31 ---
+Risk Management for assurance
+• Risk management creates confidence
+• Assurance validates that confidence
+31
+Risk Management Assurance (Internal Audit)
+Objective Identify, assess, and mitigate threats to achieving objectives Provide independent evaluation of how risks and controls are managed
+Responsibility Management and operational staff Internal audit and other assurance providers
+Nature of Work Proactive and continuous Reactive and periodic (independent review)
+Focus Managing risk exposure and implementing controls Testing, verifying, and reporting on control effectiveness
+Output Risk registers, mitigation plans, risk appetite statements Audit reports, assurance opinions, recommendations
+Key Question “Are we managing our risks effectively?” “Is our risk management effective?”
+--- pag 32 ---
+Level of assurance
+1. Reasonable assurance: high but not absolute confidence, based on sampling and 
+sufficient testing
+2. Limited assurance: moderate confidence, often in review engagements
+3. No assurance: purely descriptive or advisory observations
+Assurance does not mean a positive result:
+• It represents confidence based on evidence, whether the findings are good or bad
+• When an audit reveals weaknesses or non-compliance, it still provides assurance 
+about the true state of controls
+• Even a negative outcome gives assurance; it assures that controls do not meet the 
+expected standards
+• The value of assurance lies in transparency and reliability, not in favorable results
+33
+--- pag 33 ---
+Ethics & Quality in Assurance
+• Auditors must uphold ethical codes emphasizing confidentiality, objectivity, and 
+competence
+• Ethical lapses undermine trust, damage professional credibility, and may invalidate 
+assurance engagements
+• Quality assurance mechanisms (internal reviews, peer evaluations, and external 
+assessments) ensure conformity with professional standards
+• Continuous improvement reinforces the reliability and relevance of the audit function
+34
+--- pag 34 ---
+Audit Principles: Independence and objectivity
+• Auditors must remain independent in fact and in appearance, and they must avoid 
+conflicts of interest that could bias judgment.
+• Objectivity means making balanced assessments based on facts, not on loyalty, 
+assumptions, or personal preferences.
+• This principle protects the credibility of the audit and prevents auditors from auditing work 
+they are responsible for managing.
+35
+--- pag 35 ---
+Audit Principles: Professional care
+• A questioning attitude is essential to identify inconsistencies and potential misstatements
+• Auditors critically evaluate evidence, seek corroboration from multiple sources, and avoid 
+relying solely on management assertions
+• Auditors are expected to perform their work with diligence, sound judgment, and appropriate 
+technical competence.
+• Due professionnal care means planning carefully, applying the right methods, and staying 
+alert to errors, omissions, or fraud indicators.
+• Competence also implies keeping skills up to date, since audit quality depends on the 
+auditor’s ability to understand systems, risks, and control environments.
+36
+--- pag 36 ---
+Audit Principles: Confidentiality and discretion
+• Auditors often handle sensitive operational, financial, and security information, so they 
+must protect it carefully.
+• Confidentiality means not disclosing information without proper authorization, unless 
+there is a legal or professional duty to do so.
+• Discretion also supports trust between auditors and stakeholders, which is essential for 
+effective evidence collection and open communication.
+37
+--- pag 37 ---
+Audit Principles: Professional skepticism
+• Professional skepticism means keeping a questioning mind and critically assessing 
+audit evidence, especially when something looks incomplete, inconsistent, or too 
+convenient.
+• Professional judgment is the ability to interpret evidence, weigh alternatives, and decide 
+what is material and what is not.
+• Together, they help auditors avoid accepting explanations too quickly and improve the 
+quality of audit conclusions.
+38
+--- pag 38 ---
+Audit Principles: Evidence-based
+• Audit evidence must be sufficient (in quantity) and appropriate (in quality) to support 
+conclusions
+• Reliable evidence strengthens the credibility of the auditor’s opinion
+• Audit conclusions should be based on sufficient, relevant, and reliable evidence rather 
+than intuition or managerial claims.
+• This principle requires auditors to collect documents, logs, records, interviews, and test 
+results that can support a defensible conclusion. 
+• Documentation and records: policies, logs, reports, and configuration files
+• Observation of processes: direct review of control execution in real time
+• Interviews and inquiries: discussions with process owners to corroborate evidence
+• Analytical procedures: data comparisons, trend analysis, and correlation testing
+• Re-performance of controls: independent repetition of activities to confirm effectiveness
+Credible, verifiable, and traceable evidence underpins every audit conclusion
+39
+--- pag 39 ---
+Audit Principles: Evidence-based
+• Audit evidence must be sufficient (in quantity) and appropriate (in quality) to support 
+conclusions
+• Reliable evidence strengthens the credibility of the auditor’s opinion
+• Audit conclusions should be based on sufficient, relevant, and reliable evidence rather 
+than intuition or managerial claims.
+• This principle requires auditors to collect documents, logs, records, interviews, and test 
+results that can support a defensible conclusion. 
+• Documentation and records: policies, logs, reports, and configuration files
+• Observation of processes: direct review of control execution in real time
+• Interviews and inquiries: discussions with process owners to corroborate evidence
+• Analytical procedures: data comparisons, trend analysis, and correlation testing
+• Re-performance of controls: independent repetition of activities to confirm effectiveness
+Credible, verifiable, and traceable evidence underpins every audit conclusion
+40
+
+--- pag 40 ---
+Challenges
+Modern auditing faces new complexities
+• Massive data volumes and automation
+• Evolving cybersecurity threats and cloud environments
+• Integration of AI and analytics in control testing
+The discipline adapts through continuous auditing, data-driven testing, and risk intelligence
+Auditing in cybersecurity translates traditional assurance principles to digital evidence
+41
+--- pag 41 ---
+
+--- pag 42 ---
+Auditing the PHP2Shell
+PHP2Shell, two critical PHP flaws (CVSS 9.2), fixes released 21 Oct 2026. The organization has 
+120 PHP hosts. Policy: critical fixes within 7 days
+1. Planning: Which scope best supports the objective "critical PHP vulnerabilities are fixed 
+within policy"?
+a) Firewall rules only
+b) Inventory, advisory triage, patching, vendor-hosted systems, detection
+c) The text of the security policy only
+2. Understanding: Fixes exist for 8.5, 8.4, 8.3 and 8.2, but not for 8.1 and older. 
+• Why does the auditor need to know this before testing?
+3. Designing tests: You can examine 25 of the 120 hosts. How do you choose them?
+4. Evaluating: 3 of 25 sampled hosts were not patched, and one internet-facing server is 
+among them. Is the control effective, partially effective or ineffective?
+5. Skepticism: Sources disagree on whether PHP2Shell is exploited in the wild. A honeypot 
+recorded working shells, while another vendor saw none as of 28 October.
+• Does that change your risk rating?
+6. Independence: The team that patches also produces the compliance report. 
+• What is the problem?
+• Which line of defense should re-perform the check?
+--- pag 43 ---
+Risk-based Auditing
+44
+--- pag 44 ---
+Risk-based Auditing
+Risk-based auditing focuses audit efforts on areas where the probability and impact of failure are 
+greatest
+• By prioritizing high-risk domains, it ensures efficient resource allocation and enhances the 
+relevance of findings
+This approach aligns audit scope with organizational objectives, emphasizing proactive assurance 
+over reactive verification
+Audit Risk (AR) = Inherent Risk × Control Risk × Detection Risk
+• Inherent Risk: risk that an error or irregularity may occur in the absence of internal controls
+• Control Risk: risk that existing internal controls fail to prevent or detect such an error
+• Detection Risk: risk that audit procedures fail to identify the remaining error
+Managing audit risk involves balancing test depth, evidence sufficiency, and assurance confidence
+45
+--- pag 45 ---
+Risk-based Auditing
+• Inherent Risk reflects the intrinsic vulnerability of a process or system
+• Control Risk depends on the design and operational effectiveness of safeguards
+An accurate understanding of both enables the auditor to design proportionate testing strategies and 
+avoid redundant procedures
+Key aspects of Detection Risk (DR):
+• Inversely related to the level of assurance: lower DR → higher confidence
+• Managed through increased sample size, test depth, and corroborating evidence
+• Influenced by auditor competence, automation tools, and time constraints
+• Balancing DR with inherent and control risks ensures the overall audit risk remains at an 
+acceptable level
+NOTE: if inherent and control risks are high, detection risk must be reduced by applying more 
+extensive or rigorous audit procedures
+46
+--- pag 46 ---
+Meteriality
+Materiality is the threshold beyond which an error or control weakness becomes significant enough 
+to influence decisions or audit conclusions.
+• Key aspects
+• Quantitative: measurable impact or size of error
+• Qualitative: sensitivity or nature of the issue
+• Contextual: depends on risk appetite and regulatory expectations
+• Even a single critical vulnerability can be material if it threatens core systems or sensitive data
+• Even a low-likelihood events (e.g., a privileged-access breach) may be material if their potential 
+impact is critical
+• Materiality interacts with the audit risk model (AR = IR × CR × DR): higher inherent or control risk, or 
+limited detection capability, requires a lower materiality threshold and expanded testing.
+47
+--- pag 47 ---
+Materiality: scales
+48
+Materiality judgment Quantitative impact Qualitative factors Possible audit response
+Likely immaterial Small Non-production system; no sensitive data Document and monitor remediation
+Usually immaterial Low Limited effect on detection capability Recommend correction
+Material with significant 
+deficiency Moderate Indicates a systemic control deficiency Test the access governance process
+Material Potentially high
+Core system; exploitable 
+weakness; regulatory 
+implications
+Immediate escalation and 
+expanded testing
+Potentially material Difficult to quantify May prevent timely detection and regulatory reporting Review incident response readiness and conduct scenario testing
+--- pag 48 ---
+Assertions
+Assertions are claims made by management regarding data, processes, or systems
+Common categories include
+• Existence: the item or control actually exists
+• Completeness: all relevant elements are included
+• Accuracy: information is recorded correctly
+• Authorization: actions are properly approved
+• Presentation: data are appropriately disclosed or formatted
+Auditors design tests to verify each assertion objectively
+49
+--- pag 49 ---
+
+--- pag 50 ---
+Materiality: example PHP2Shell
+Example: An internet-facing server still runs PHP 8.4.26 instead of the fixed 8.4.27
+• Finding:
+• Unpatched PHP on an isolated test server, no data
+• Quantitative dimension:
+• The server stores records of about 50,000 customers
+• Qualitative dimension:
+• The weakness is an unauthenticated remote code execution flaw on a server reachable 
+by anyone, and attempts to exploit it were seen before public disclosure.
+• Likelihood:
+• Moderate-High → exploitation is easy and has been attempted.
+• Potential impact:
+• Critical → An attacker gains remote code execution and can reach customer data.
+• Materiality judgment:
+• Material → Even without proof of compromise, an attacker needs only one anonymous 
+request to take full control of a server holding customer data, so the potential 
+consequence is severe enough to change management's and regulators' decisions
+• Audit response:
+• Escalate: verify with logs and file-integrity checks, and expand testing of patching, 
+inventory and detection.
+51
+--- pag 51 ---
+Risk-based Auditing
+COSO Model
+52
+--- pag 52 ---
+Committee of Sponsoring Organizations of the Treadway Commission 
+(COSO)
+It is a private U.S.-based initiative established in 1985 to improve the quality of financial reporting and 
+internal control
+• In 1992, COSO released the Internal Control-Integrated Framework, later expanded to Enterprise Risk 
+Management (2004, 2017)
+Key aspects:
+• Defines processes, policies, and procedures established to ensure objectives are achieved effectively, 
+efficiently, and ethically
+• Its purpose is to protect assets, ensure reliable reporting, and support legal and policy compliance
+• The model must be ongoing, embedded in daily activities
+• It represents the global foundation of every audit, risk management, and governance system
+COSO view: A process effected by the board, management, and staff to provide reasonable 
+assurance on operations, reporting, and compliance
+53
+--- pag 53 ---
+The COSO Model
+The COSO Framework defines five interrelated components of internal controls:
+1. Control Environment: ethical tone, governance, and accountability
+2. Risk Assessment: identifying and evaluating risks to objectives
+3. Control Activities: policies and procedures mitigating those risks
+4. Information & Communication: ensuring reliable data flow
+5. Monitoring: evaluating control performance over time
+The five components operate as an integrated system. 
+• A weakness in one component can undermine the effectiveness of the others.
+• E.g.: If risk assessment does not identify ransomware as a major threat, management may not 
+implement adequate backup, access-control, or recovery procedures
+• Audit perspective: Auditors evaluate whether each component is present, functioning, and operating
+together effectively.
+• Outcome: Effective internal control provides reasonable assurance over operations, reporting, compliance
+54
+--- pag 54 ---
+COSO: control environment
+The control environment is the foundation of the COSO model. 
+It reflects the organization’s ethical values, governance structure, management philosophy, 
+and assignment of authority and responsibility.
+A strong control environment sets the “tone at the top” and makes internal control credible 
+across the organization.
+Example: a company with a clear code of conduct, active board oversight, and defined 
+accountability for security and compliance.
+55
+--- pag 55 ---
+COSO: risk assessment
+Risk assessment is the process of identifying and analyzing risks that could prevent the 
+organization from achieving its objectives.
+It is dynamic and should consider changes in the business, the technology environment, and 
+external threats.
+Example: identifying the risk of unauthorized access to a sensitive system and estimating 
+its likelihood and impact.
+56
+--- pag 56 ---
+COSO: control activities
+Control activities are the policies and procedures that help ensure management directives 
+are carried out.
+They include approvals, authorizations, reconciliations, segregation of duties, and other 
+preventive or detective measures.
+Example: requiring managerial approval before privileged access is granted, and 
+reviewing access periodically.
+57
+--- pag 57 ---
+Objectives of control activities
+1. Operations: ensure effective and efficient use of resources to achieve organizational goals
+2. Reporting: maintain reliable, timely, and transparent financial and non-financial reporting
+3. Compliance: adhere to applicable laws, regulations, and internal policies
+These opbjectives are necessary to:
+• Support the COSO internal control objectives by protecting digital assets and processes
+• Ensure the CIA triad within information systems
+• Confidentiality:  Access controls and encryption to restrict unauthorized access
+• Integrity: Input validation, hashing, and logging to preserve data accuracy
+• Availability: Redundancy, backups, and failover to sustain operations
+58
+--- pag 58 ---
+Bridging COSO and CIA Objectives
+• COSO defines what the organization must achieve
+• CIA triad defines how IT controls make it possible 
+• Together, they ensure trust, transparency, and resilience across both business and digital systems
+59
+COSO Objective Focus Supporting CIA (example) Example Control
+Operations
+Efficiency, effectiveness, 
+and continuity of business 
+processes
+Availability – ensure systems 
+and data are accessible when 
+needed
+Backup schedules, 
+failover systems, uptime 
+monitoring
+Reporting
+Reliability and integrity of 
+financial and non-financial 
+data
+Integrity – maintain accuracy 
+and completeness of information
+Input validation, audit 
+trails, checksum 
+verification
+Compliance Adherence to laws, regulations, and policies Confidentiality – protect sensitive information from unauthorized access Access control, encryption, segregation of duties
+--- pag 59 ---
+Control types: COSO classification
+By purpose:
+• Preventive Controls: stop errors or incidents before occurrence; act before an event to reduce its likelihood
+• least privilege, multifactor authentication, firewalls, network segmentation, input validation, and access 
+restrictions...
+• Detective Controls: Identify events, deviations, or failures while they are occurring or after they occur.
+• log monitoring, SIEM alerts, intrusion-detection systems, vulnerability scans, and periodic access reviews...
+• Corrective Controls: Contain the impact, eliminate the cause, and restore normal operations.
+• patch deployment, account revocation, malware quarantine, incident-response procedures, and backup 
+restoration...
+By execution:
+• Manual controls: Performed by people.
+• manager approval of privileged access, manual log review, and periodic control self-assessment.
+• Automated controls: Performed consistently by systems or software.
+• automatic account lockout, firewall rule enforcement, real-time alerting, and automated patch deployment.
+• Hybrid controls: Combine automated execution with human judgment.
+• a SIEM automatically detects anomalous activity, while an analyst validates and investigates the alert.
+60
+--- pag 60 ---
+Control types: examples
+Control Purpose Execution
+Role-based access control Preventive Automated
+Manager approval for administrator access Preventive Manual
+SIEM alert for unusual administrator activity Detective Automated
+Analyst investigation of the alert Detective Manual
+Disable the account and rotate credentials Corrective Hybrid
+--- pag 61 ---
+COSO: information and communication
+This component ensures that relevant information is identified, captured, and communicated 
+in a timely and useful form.
+Good communication helps people understand their control responsibilities and supports 
+informed decision-making.
+Example: security incident reports, risk dashboards, and policy updates shared with 
+managers and staff.
+62
+--- pag 62 ---
+COSO: monitoring activities
+Monitoring activities assess whether internal controls continue to work over time.
+This can happen through ongoing monitoring, separate evaluations, or both.
+Example: periodic internal audits, control self-assessments, or follow-up reviews of 
+remediation actions.
+63
+--- pag 63 ---
+Sampling in Auditing
+Testing every transaction is impractical, sampling is done
+• Statistical
+• Judgmental (non-statistical) 
+Sampling must balance efficiency with assurance, ensuring that conclusions remain valid
+Evidence sufficiency and appropriateness depend on risk level and control criticality
+• High-risk areas demand corroboration from multiple evidence types: documents, logs, 
+interviews, and re-performance
+• The auditor’s professional judgment determines when the evidence base justifies a conclusion
+64
+--- pag 64 ---
+
+--- pag 65 ---
+COSO Model in PHP2Shell
+1. Which COSO component failed in case in which...
+• Nobody knew which systems ran PHP
+• Emergency patching required no approval or testing record
+• The advisory reached IT but not the business owners
+• Patch compliance was never reviewed after the policy was written
+2. What is the classification of the controls...
+• automatic PHP updates
+• FW rule blocking the exploit pattern
+• alert on a new web shell file
+• isolating and rebuilding a compromised server
+3. Which COSO objective and which CIA property is most threatened?
+--- pag 66 ---
+Auditing reports
+67
+--- pag 67 ---
+Introduction to audit frameworks: ISO 19011
+• ISO 19011:2018 – Guidelines for Auditing Management Systems
+• It is the standard guideline to design audit management systems
+68
+
+--- pag 68 ---
+Introduction to audit frameworks: Controls Frameworks
+• Control frameworks translate governance principles into structured control sets
+• They promote consistency, comparability, and accountability across organizations
+• Frameworks like COSO, COBIT, ISO 27001, and NIST CSF help auditors benchmark 
+practices and align with regulatory expectations
+• COSO integrates objectives, components, and principles to support reliable internal 
+control systems
+• Its structure creates a holistic approach adaptable to both financial and IT domains
+• It provides a conceptual foundation for subsequent frameworks like COBIT
+• ISAE took an important place into the Auditing framework set
+69
+--- pag 69 ---
+International Standard on Assurance Engagements (ISAE)
+It is a category of professional standards issued by the International Auditing and Assurance Standards Board (IAASB), part 
+of the International Federation of Accountants (IFAC)
+• Several documents on assurance
+• Supports a structured and evidence-based conclusion on whether a subject matter meets defined criteria.
+• Applies to both financial and non-financial assurance engagements, including internal controls, outsourced services, 
+cybersecurity, sustainability information, and compliance reporting.
+• Requires the practitioner to plan the engagement, assess risks, obtain sufficient appropriate evidence, evaluate 
+identified exceptions, and issue an assurance report.
+Key standards:
+• ISAE 3000 → General, principles-based standard for assurance engagements other than audits or reviews of 
+historical financial information
+• ISAE 3402 → Assurance reporting on controls at a third-party service organization relevant to customers’ internal 
+control over financial reporting
+70
+--- pag 70 ---
+ISAE 3402: Overview
+ISAE 3402: Assurance for Service Organizations
+https://isae3402.com/ISAE3402_overview.html
+ISAE 3402 is an international standard issued by the IAASB (technical board of IFAC)
+It defines how an independent auditor evaluates and reports on the design and operating 
+effectiveness of controls at a service organization
+Purpose: to provide assurance to user entities and their auditors that outsourced processes 
+are reliable and well-controlled
+• Applies to services that impact financial reporting, such as payroll, accounting, or 
+data-hosting for ERP systems
+Scope: controls at third-party providers relevant to financial reporting
+71
+--- pag 71 ---
+ISAE 3402: Report Types
+ISAE 3402 applies to assurance reports on controls at a service organization when those controls are 
+relevant to user entities’ internal control of financial interest
+• E.g., a payroll provider, cloud provider, payment processor, or data-centre operator
+It distinguishes between Type 1 and Type 2 reports
+• Type1 → ongoing controls
+• Type 2 → past controls
+72
+What each report includes:
+• A description of the service organization’s system.
+• Management’s written assertion about the system and controls.
+• The service auditor’s reasonable-assurance opinion.
+• For Type 2, the report also includes the tests of controls performed and the results, including relevant 
+exceptions.
+--- pag 72 ---
+ISAE 3402: Report Types
+ISAE 3402 Type 1 ISAE 3402 Type 2
+Scope Description and design of controls Description, design, and operating effectiveness of controls
+Time focus A specified point in time A specified period of time
+Core question Are the controls suitably designed and implemented as of the report date? Were the controls suitably designed and implemented, and did they operate effectively throughout the period?
+Testing of operation No testing of consistent operation over time Yes: auditor tests control performance, usually using samples
+Level of assurance 
+for users
+Shows that the control framework exists and is 
+appropriately designed
+Provides stronger evidence that controls 
+worked consistently in practice
+Typical use New service, newly implemented controls, or initial readiness assessment Ongoing assurance requested by customers and their auditors
+--- pag 73 ---
+AICPA SOC Reports
+• AICPA → American Institute of Certified Public Accountants
+• Professional organization of Certified Public Accountants (CPAs) in the United States
+• Founded in 1887, the organization sets ethical standards and U.S. auditing standards.
+• SOC → System and Organization Controls
+• Is a suite of service offerings CPAs to provide with system-level controls of a service organization or 
+entity-level controls of other organizations. 
+SOC reports:
+• Provide independent evidence that relevant controls have been evaluated.
+• Support third-party risk management and vendor due diligence.
+• Reduce the need for every customer to perform a separate, full-scope audit of the provider.
+• Help customers understand relevant control responsibilities, identified exceptions, and remaining risks.
+• Do not certify that an organization is completely secure or risk-free; assurance is limited to the defined 
+system, criteria, period, and controls included in the report.
+74
+--- pag 74 ---
+ISAE 3402 vs SOC Reports
+Both standards describe the same engagement type: assurance on controls at service organizations
+• SOC 1 reports = U.S. equivalent of ISAE 3402
+SOC reports expand beyond financial reporting through SOC 2 and SOC 3
+• SOC 2 → Controls related to security, availability, processing integrity, confidentiality, and/or 
+privacy
+• SOC 3 → High-level, general-use report based on the Trust Services Criteria
+• SOC 2 and 3 introduce the CUEC (Complementary User Entity Control)
+• controls that a service provider (the vendor) expects the customer to implement so that the 
+vendor's own controls can work as designed. 
+ISAE 3402 and SOC 1 answer a financial reporting question; SOC 2 and SOC 3 answers a technology 
+and trust question. The appropriate report depends on the risks and decisions of the report users.
+75
+--- pag 75 ---
+Why ISAE 3402 and SOC Reports Matter
+The goal of both reports is to give a customer independent, evidence-based assurance that a 
+service provider’s relevant controls are properly designed and actually operated over a period. 
+• They reduce the need for every customer to audit the same provider separately.
+Assurance and Trust in outsourced environments
+• Organizations increasingly rely on third-party providers for critical processes
+• ISAE 3402 and SOC reports give confidence that these providers
+• Have documented and effective controls
+• Maintain integrity, confidentiality, and availability of data
+• Support financial reporting reliability and regulatory compliance
+• User entities can leverage these reports instead of duplicating control testing on suppliers
+• Outcome: transparency, reduced audit duplication, and trusted outsourcing
+76
+--- pag 76 ---
+Mapping Frameworks
+• Auditors often cross-reference controls between frameworks
+• e.g., mapping NIST CSF to ISO 27001 Annex A or COBIT
+• These mappings ensure comprehensive coverage, reduce redundancy, and enhance 
+interoperability across compliance regimes
+Modern auditors employ a diverse toolkit, including:
+• Policy and documentation review
+• Walkthroughs and interviews
+• Sampling and re-performance
+• Configuration inspection
+• Data analytics and automated queries
+• Observation of control operation
+Integration of technical and analytical methods strengthens audit reliability
+79
+--- pag 77 ---
+Reports: examples
+• ISAE 3402: https://www.icpak.com/wp-content/uploads/2020/02/ISAE-3402-sample-
+report.pdf
+• SOC 2: https://interpretapp.ai/Blujay%20AI-%20SOC2%20TYPE2%20-
+%20Final%20Report%20-%202025.pdf
+--- pag 78 ---
+
+--- pag 79 ---
+Audit report in PHP2Shell
+PHP2Shell (CVE-2026-109618 / 109619) is a critical PHP flaw; fixes shipped 21 Oct 2026. 
+CISA urges immediate patching
+1. A Type 1 report is dated 30 June 2026. Does it tell you anything about PHP2Shell?
+2. The vendor's SOC 2 report covers "the hosting platform". Does it cover the PHP 
+runtime?
+3. The report lists "customer must apply security updates" as a complementary user entity 
+control. What does that mean for you?
+4. The report notes two exceptions in change management. Should you still rely on it?
+5. Your vendor sends a clean Type 2 SOC 2 report dated last month. PHP2Shell is 
+disclosed today. What do you do, and what can the report tell you?
+--- pag 80 ---
+Case study 1
+99
+--- pag 81 ---
+Case Study: MediStore and HealthCloud
+Context
+• MediStore is an online pharmacy. It owns 8 PHP servers, including 3 internet-facing 
+systems that handle customer prescriptions and payment data.
+• MediStore also uses a prescription management portal hosted by HealthCloud, a 
+managed healthcare IT provider.
+• HealthCloud has sent MediStorethe following exposure statement: “All hosted systems 
+used by MediStoreare patched and are no longer vulnerable to PHP2Shell.”
+Audit objective
+• MediStore must decide whether this claim can be relied upon.
+100
+--- pag 82 ---
+Medistore work
+• First line: Inventory of MediStore’s own systems and the five HealthCloud systems; 
+remediation plan for MediStore-owned systems
+• Second line: Compliance assessment; hosted systems depend on HealthCloud’s
+remediation
+• Third line: Audit report based on an independent simulated version check of three 
+MediStore-owned internet-facing servers
+• Stakeholder: Assurance request to HealthCloud for the hosted systems
+System PHP version Internet-facing Patch owner
+RX-CART-01 8.4.26 Yes HealthCloud
+RX-CART-02 8.4.27 Yes HealthCloud
+RX-SEARCH-01 8.3.35 Yes HealthCloud
+RX-API-01 8.2.34 No HealthCloud
+RX-REPORT-01 8.1.9 No HealthCloud
+--- pag 83 ---
+Message sent by MediStore
+To: HealthCloud
+From: MediStore Audit Team
+Subject: Request for PHP2Shell exposure statement
+Request: Confirm the PHP version and patch status of the five hosted systems.
+Evidence requested: Patch records and remediation dates.
+Deadline: 13 November 2026.
+--- pag 84 ---
+HealthCloud’s exposure statement
+HealthCloud sends MediStore the following exposure statement:
+To: MediStore
+From: HealthCloud
+Subject: PHP2Shell exposure statement
+All hosted systems used by MediStore have been patched and are no longer vulnerable to 
+PHP2Shell.
+Evidence provided: Patch-management export showing five systems marked as “patched.”
+--- pag 85 ---
+MediStore’s audit
+• MediStore’s internal audit team tests HealthCloud’s claim against the fact sheet.
+• Version does not meet the requirement
+• No upgrade or isolation evidence supplied
+• The patch export says “patched”, but the runtime record shows older versions. 
+System Claim in exposure statement Fact sheet Independent simulated check Conclusion
+RX-CART-01 Patched PHP 8.4.26; fix 8.4.27 available PHP 8.4.26 Not patched
+RX-CART-02 Patched PHP 8.4.27 PHP 8.4.27 Patched
+RX-SEARCH-01 Patched PHP 8.3.35; fix 8.3.36 available PHP 8.3.35 Not patched
+RX-API-01 Patched PHP 8.2.34; fix 8.2.35 available PHP 8.2.34 Not patched
+RX-REPORT-01 Patched PHP 8.1.9; no fix available PHP 8.1.9 Unsupported version
+--- pag 86 ---
+Audit conclusion
+HealthCloud’s statement is not supported by the evidence. Three systems remain vulnerable.
+• Criterion
+Critical PHP vulnerabilities must be remediated within 7 days of the fix release.
+• Condition
+HealthCloud states that all hosted systems are patched, but three systems (RX-CART-01, RX-
+SEARCH-01 and RX-API-01) still run vulnerable PHP versions.
+• Cause
+The exposure statement was not reconciled with the actual PHP versions of the hosted 
+systems.
+• Effect
+MediStore cannot rely on HealthCloud’s assurance. Internet-facing systems may remain 
+exposed to unauthenticated remote code execution.
+• Recommendation
+HealthCloud should correct the exposure statement, complete remediation, and provide 
+timestamped evidence of the running PHP versions.
+--- pag 87 ---
+Reply from MediStore
+To: HealthCloud
+From: MediStore Audit Team
+Subject: Challenge to PHP2Shell exposure statement
+Your statement says that all hosted systems are patched. However, our independent review 
+of the fact sheet shows that RX-CART-01, RX-SEARCH-01 and RX-API-01 still run 
+vulnerable PHP versions.
+Please provide a corrected exposure statement, remediation dates, and timestamped 
+evidence of the running PHP versions for each hosted system.
+Until then, we cannot rely on the statement that all hosted systems are patched.
+--- pag 88 ---
+Case study 2
+107
+--- pag 89 ---
+Case Study: Audit of the Student Information System
+Context
+A university relies on a Student Information System (SIS) to manage exams, grades, 
+student records, and faculty access. The system is used by administrative staff, professors, 
+IT personnel, and external support vendors.
+Audit objective
+Assess whether key IT General Controls are designed and operating effectively to protect 
+the confidentiality, integrity, and availability of the SIS. 
+Audit scope
+• Access management
+• Change management
+• IT operations
+• Selected evidence from the last 6 months
+108
+If you had to choose only one area to audit first, which one would 
+you pick, and why?
+--- pag 90 ---
+What happened?
+Recent events
+• A former contractor account was still active 2 months after contract termination.
+• A professor reported that one exam grade was changed without clear traceability.
+• A scheduled backup failed twice last month, but no escalation ticket was opened.
+• Two urgent production fixes were deployed directly on Friday evening.
+109
+Which of these events points to:
+• Access management weakness?
+• Change management weakness?
+• IT operations weakness?
+--- pag 91 ---
+Controls to be tested
+Access management
+• Joiner–Mover–Leaver process
+• admin and least privilege
+• MFA for privileged access
+• Periodic review of admin accounts
+Change management
+• Approval before deployment
+• Testing evidence
+• Rollback plan
+• Traceability in version control
+IT operations
+• Backup monitoring
+• Incident escalation
+• Patch and vulnerability tracking
+• Logging and alerting
+110
+Which control would most likely 
+fail in this case?
+--- pag 92 ---
+Evidence Available to the Auditor
+• Screenshot of the admin account list showing 14 privileged accounts
+• HR exit form for a contractor who left in April
+• Quarterly access review spreadsheet with 3 blank owner fields
+• Git log showing two direct commits to production
+• Change ticket register with one emergency fix lacking approval
+• Backup dashboard showing two failed jobs with status “warning”
+• SIEM extract showing login activity from the old contractor account
+111
+For each item:
+• What control does it relate to?
+• Is it strong evidence or weak evidence?
+• What follow-up question would you ask?
+--- pag 93 ---
+Work as the audit team
+Choose one group:
+• Group A: Access management
+• Group B: Change management
+• Group C: IT operations
+Each group must produce:
+• One likely finding
+• The evidence supporting it
+• A risk rating: low / medium / high
+• One recommendation
+112
+--- pag 94 ---
+Possible findings
+Finding 1 — Access management
+A former contractor retained privileged access after termination, and periodic access review 
+records show incomplete ownership for several admin accounts. 
+This indicates that the Joiner–Mover–Leaver process and privileged access review control 
+are not operating effectively.
+Finding 2 — Change management
+Two production changes were deployed without complete approval and testing evidence. 
+This weakens traceability and increases the risk of unauthorized or unstable changes in 
+production. 
+Finding 3 — IT operations
+Backup failures were detected, but incident escalation did not occur. 
+This suggests a monitoring weakness and may reduce service recoverability in case of 
+disruption.
+113
+--- pag 95 ---
+Reporting
+Use the reporting logic:
+Criterion → Condition → Cause → Effect → Recommendation. 
+Example:
+• Criterion: Privileged accounts must be reviewed quarterly and deprovisioned 
+promptly after termination.
+• Condition: One contractor account remained active after departure; 3 privileged 
+accounts had no recorded owner.
+• Cause: Access review and offboarding processes were not consistently enforced.
+• Effect: Increased risk of unauthorized access and lack of accountability.
+• Recommendation: Enforce automated deprovisioning triggers, assign account 
+owners, and require documented quarterly review evidence.
+114
+--- pag 96 ---
+Analysis
+115
+• Which finding is the most material, and why?
+• Which evidence is strongest?
+• Would you rate the overall control environment as 
+effective or only partially effective?
+• What should management remediate first?
+--- pag 97 ---
+Takeaways
+• Auditing is not just compliance checking; it is a systematic, independent, and evidence-based evaluation that produces 
+assurance about whether controls, processes, and governance mechanisms actually work as intended. 
+• In security governance, audit creates digital trust by turning technical checks into accountable, risk-aware assurance for 
+management, boards, regulators, and other stakeholders. 
+• The most important structural idea is the separation of roles: management owns risk and controls, while internal audit 
+provides independent assurance within the three-lines model. 
+• A good audit follows a disciplined process: planning, understanding the system, assessing risk, designing tests, collecting 
+evidence, evaluating results, and reporting findings with recommendations. 
+• Audit quality depends on core professional principles such as integrity, independence, due care, confidentiality, 
+skepticism, and especially an evidence-based approach, because findings must be traceable and defensible. 
+• Modern auditing is increasingly risk-based: auditors focus effort where impact and likelihood are higher, using concepts 
+such as inherent risk, control risk, detection risk, and materiality to guide scope and testing depth. 
+• In cybersecurity and IT audit, the practical focus is on control frameworks and real domains, where evidence often 
+comes from logs, configurations, tickets, dashboards, and technical artifacts rather than only documents.
+116
+--- pag 98 ---
+References
+• ISO 19011:2018 – Guidelines for Auditing Management Systems
+• COBIT 2019 – Framework for Governance and Management of Enterprise IT (ISACA)
+• ISO/IEC 27001:2022 – Information Security Management Systems
+• NIST Cybersecurity Framework 2.0 – Risk Management Guidance
+• NIST SP 800-53 Rev. 5 – Security and Privacy Controls for Information Systems
+• ISAE 3402 / SOC 2 – Assurance Reports on Controls at a Service Organization
+• ISACA, IT Audit Fundamentals (3rd ed., 2023)
+• INTOSAI GOV 9140 – Internal Control Standards for the Public Sector
+• COSO, https://ab5bd07f-8066-4a33-869e-
+6f82d80ee59a.filesusr.com/ugd/719ba0_0b33989b84454d1682399ab5c71e49cb.pdf
+117

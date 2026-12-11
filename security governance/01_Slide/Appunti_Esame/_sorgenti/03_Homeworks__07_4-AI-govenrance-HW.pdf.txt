@@ -1,0 +1,141 @@
+
+--- pag 1 ---
+AI Governance
+Security Governance – Homework 4
+MSc Cybersecurity
+AY 2026-27
+--- pag 2 ---
+Objectives
+You will compare two systems that do the same job for the same company: 
+• a classic HR self-service portal 
+• an AI HR assistant built on a foundation model. 
+Your goal is to show, with concrete evidence, where the AI version enlarges or changes the 
+attack surface, which security assumptions it silently breaks, and why classic controls only partly 
+transfer.
+Objectives:
+• Treat an AI system as a system-use combination.
+• Build end-to-end attack paths using the OWASP Top 10 for LLM Applications 2026 and MITRE 
+ATLAS.
+• Judge which traditional controls still work, which work partially and which fail.
+• Keep the EU AI Act legal classification separate from the organisation's own risk priority.
+• Turn the main risks into auditable controls with retained evidence.
+2
+--- pag 3 ---
+Scenario
+Alpina Logistics has 1,800 employees in Italy and Germany. For years HR has run System 
+A, a classic self-service portal. 
+HR has now piloted System B, an AI assistant that will replace most of the portal's 
+functions. 
+The CISO asks your team for a security assessment before the pilot goes into production.
+• Where the scenario is silent, state your assumptions explicitly and keep them realistic. 
+3
+--- pag 4 ---
+Scenario
+Aspect System A - HR portal System B - HR Assistant
+Interface Web forms on the intranet Chat in the corporate messenger and on the intranet; replies rendered as Markdown, including links and images
+Core logic Java application, on premises, written and reviewed by the internal IT team Third-party foundation model via API (EU region); system prompt and orchestration maintained by the HR digital team
+Information sources Keyword search over published HR policies
+Retrieval index over the HR SharePoint (policies, collective agreements, 
+performance-review notes uploaded by managers) and the shared hr@ mailbox, 
+including external job applications with CV attachments
+Access control SSO with MFA; role-based access enforced server-side on every record SSO with MFA to reach the chat; the assistant's service account can read the whole HR SharePoint and mailbox; the system prompt tells the model to "only show employees their own data"
+Actions
+Leave requests; bank-detail changes need re-
+authentication, an email confirmation and a 
+payroll check
+Creates leave requests; updates the user's address and bank details through the 
+HR system's API; drafts and sends replies from hr@ for HR staff; summarises and 
+ranks CVs for recruiters; summarises performance notes for managers
+State None beyond the session Remembers user preferences and facts across conversations
+Change process Change advisory board, code review, release notes Model updated by the vendor roughly monthly; prompts edited in the vendor console by the HR digital team without change tickets
+Protection and 
+logging
+WAF, input validation, logs forwarded to the 
+SIEM
+Vendor-default content filter; transcripts kept 90 days in the vendor console; 
+retrieved document IDs and tool calls are not logged
+Suppliers Hosting provider Model vendor, vector-database service, messenger platform
+4
+--- pag 5 ---
+Task 1: Map the system
+Draw an asset relationship map for System A and for System B. Mark every trust boundary.
+For each arrow in System B, answer:
+• Which identity is used?
+• Which data crosses the boundary?
+• Who can change this component, and through which process?
+• What happens if it fails or returns malicious content?
+Finish with a short list of the trust boundaries that exist only in System B.
+5
+--- pag 6 ---
+Task 2: Attack surface difference
+Fill in a comparison table covering at least these dimensions:
+• Entry points: where can input enter, and from whom?
+• Instruction sources: who can tell the system what to do?
+• Data reachable by a single request
+• Authority: which actions can be triggered, under whose identity?
+• Output consumers: who or what trusts the output?
+• Determinism and change: can behaviour change without a reviewed code change?
+• Supply chain and state 
+• People: who operates, reviews and can be manipulated?
+Identify where System B is not worse than System A, or is even better.
+6
+--- pag 7 ---
+Task 3: Attack Path assessment
+Describe three attack paths as step-by-step chains:
+• AP1. Take bank-detail change fraud. Show what an attacker needs against System A, then 
+what they need against System B.
+• AP2. It must start from an external sender and need no interaction from the victim.
+• AP3: A slow attack that works through persistent memory, the retrieval index or a model or 
+prompt update, and shows its effect days later.
+For each path, state:
+• Preconditions and the attacker's starting access
+• The chain of steps, mapped to ATLAS techniques and/or OWASP IDs
+• Which identity performs each action
+• What the logs would show (would an innocent employee look responsible)?
+• The earliest point where a deterministic control could have cut the chain
+7
+--- pag 8 ---
+Task 4: Controls assessment
+For each System A control below:
+1. Identify the most similar control from frameworks and standards (reporting the 
+corresponding IDs and references)
+2. Rate it works, partially works or fails for System B. 
+Explain why and name the AI-specific control that fills the gap.
+• WAF and input validation
+• Server-side role-based access control
+• MFA and re-authentication for sensitive actions
+• Code review and change advisory board
+• SIEM logging
+• Email data-loss prevention
+• Security awareness training
+• Annual penetration test
+8
+--- pag 9 ---
+Task 5: Evidence analysis 
+Identify the three highest priority risks and build a control-evidence matrix with these 
+columns: 
+• control claim
+• owner
+• verification method
+• acceptance criterion
+• evidence retained
+• failure response. 
+9
+--- pag 10 ---
+Homework: deliverable
+You should submit one PDF file named <surname_AI-hw.pdf> containing:
+1. List of your assumptions
+2. One section per task
+3. References to frameworks used (citing specific parts of the framework (e.g., clauses, 
+controls IDs, etc...))
+10
+--- pag 11 ---
+General rules
+• Format: Individual
+• Rules
+• Cite every data source and library version. Mappings and conclusions must come 
+from the data.
+• If you use generative AI tools, declare how you used them.
+• Deadline
+• 21 December, 2026
+11

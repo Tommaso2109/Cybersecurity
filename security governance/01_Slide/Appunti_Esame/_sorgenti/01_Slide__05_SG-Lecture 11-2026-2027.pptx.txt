@@ -1,0 +1,94 @@
+
+--- slide 1 ---
+Security Governance Master of Science in Cyber Security AA 2026/2027 Introduction to Threat modelling
+[NOTE] 1
+--- slide 2 ---
+Introduction Threat modeling is a structured approach to identify, quantify, and address threats.  It allows system security staff to communicate the potential damage of security flaws and prioritize remediation efforts.  Goals : strengthen protection improve preparedness increase awareness Support   r isk  management 2
+[NOTE] 18
+--- slide 3 ---
+Introduction What is a threat? THREAT Vulnerability • Flaw • Weakness Actor • Person • Organization • Government Motivation • Financial • Political • Publicity THREAT SOURCE 3
+[NOTE] 32
+--- slide 4 ---
+I ntroduction How is a threat connected with risk? RISK = THREAT x PROBABILITY x IMPACT 4
+--- slide 5 ---
+Learning to Threat Model You begin threat modelling by focusing on four key questions: What are you building? What can go wrong? What should you do about those things that can go wrong?  Did you do a decent job of analysis?  5
+--- slide 6 ---
+What Are You Building? Diagrams are a good way to communicate what you are building Example:  Corporate data centre Web storage  (off site) Identify your Trust Boundaries 6
+--- slide 7 ---
+What Can Go Wrong? A simple way to answer is using the  STRIDE  Mnemonic to Find Threats  S poofing : pretending to be something or someone you’re not  T ampering : modifying something you’re not supposed to modify It can include packets on the wire (or wireless), bits on disk, or the bits in memory  R epudiation : claiming you didn’t do something (regardless of whether you did or not)  I nformation Disclosure : exposing information to people who are not authorized to see it  D enial of Service : attacks designed to harm system availability E.g.,  by crashing it, making it unusably slow, or filling all its storage  E levation of Privilege : when a program or user is technically able to do things that they’re not supposed to do  7
+--- slide 8 ---
+Example  of STRIDE  application Corporate data centre Web storage  (off site) How do you know that the web browser is being used by the person you expect?  Spoofing Information Disclosure What happens if someone modifies data in the database?  Tampering Is it ok for information to go from one box to the next without being encrypted? Information Disclosure Tampering 8
+--- slide 9 ---
+Tips for Identifying Threats Start with external entities  Never ignore a threat because it’s not what you’re looking for right now  Focus on feasible threats  9
+--- slide 10 ---
+Strategies for Threat Modeling Threat modelling variants: Asset-centric Attacker-centric Software-centric  10
+--- slide 11 ---
+Asset-centric TM Stepping stones to either of these Things attackers want  Things you want to protect  Usually assets that attackers want are relatively tangible things Many of these assets are intangibles e.g., your company’s reputation 11
+--- slide 12 ---
+Implementing Asset-Centric Modelling Make a list of your assets and then consider how an attacker could threaten each connect each item on the list to particular computer systems or sets of systems  draw the systems (showing the assets and other components as well as interconnections) until you can tell a story about them You can use this model to apply either an attack set like STRIDE or an attacker- centered  brainstorm to understand how those assets could be attacked 12
+--- slide 13 ---
+Attacker-centric TM Security experts may be able to use various types of attacker lists to find threats against a system Given a list of attackers, it’s possible to use it to provide some structure to a brainstorming approach Attacker-driven approaches are also likely to bring up possibilities that are human-centred 13
+--- slide 14 ---
+Software-centric TM Software development in an  ideal world Requirements 14
+--- slide 15 ---
+Software-centric TM Software development in an  ideal world Requirements features Implemented functionalities 15
+--- slide 16 ---
+Software-centric TM Software development in an  real  world Requirements 16
+--- slide 17 ---
+Software-centric TM Software development in an  real  world Requirements unintended and undocumented functionalities features bugs Implemented functionalities 17
+--- slide 18 ---
+Software-centric TM NETWORK HOST APPLICATION Packet spoofing, etc. SQL injections, XSS, input tampering, etc. Buffer overflows, illicit paths, etc. 18
+--- slide 19 ---
+Software-centric TM Ideally, threat models are  created during system  design prior to any  deployment.  In practice, threat models are  often created for existing  systems, making it part of  maintenance.  System designers with security experience are best equipped to identify the threats. 19
+--- slide 20 ---
+Software-centric TM 20
+--- slide 21 ---
+How to model your Software Flow Chart Less commonly used Difficult to overlay threats Data Flow Diagrams (DFD) Hierarchical in nature Focused on data input Representation used by Microsoft Universal Modeling Language (UML) Familiar to developers OO and component diagramming 21
+--- slide 22 ---
+DATA FLOW DIAGRAMS A Data Flow Diagram is a graphical representation of flow of data through an information system DFD can be used to visualize data processing what data is input for the system what data is produced as output processing steps data persistence activities DFDs are useful for threat modeling as they provide an high-level view of how the information system manages assets that need to be protected. 22
+--- slide 23 ---
+DATA FLOW DIAGRAMS Element Appearance Meaning Example External entity  People, or code outside your control  Your customer,  Microsoft.com   Data flow  Communication between processes, or between processes and data stores  Network connections, HTTP, RPC, LPC  Process  Any running code  Code written in C, C#, Python, or PHP  Data  store Things that store data  Files, databases, the Windows Registry, shared memory segments   web client HTTP DB control Log DB 23
+--- slide 24 ---
+DATA FLOW DIAGRAMS DFD elements External entity  /  Terminator Can be duplicated on the diagram one or more times Are not part of the system being studied. May be part of the same organization, but are beyond the influence of the system being described. We have no direct control on external entities   Name 24
+--- slide 25 ---
+DATA FLOW DIAGRAMS DFD elements External entity  /  Terminator Can  represent   another   system  or  subsystem   within  the  same   organization . Must  receive  data from or  send  data to the  system   being   described . Are  placed  on the  edges  of the DFD   Name 25
+--- slide 26 ---
+DATA FLOW DIAGRAMS DFD elements External entity  /  Terminator Rule 1 :  Never include in a DFD direct data flows from one external entity to another. They are irrelevant to the system being described because they are external. Like how a conversation between two people you don’t know is irrelevant to you.   Name 26
+--- slide 27 ---
+DATA FLOW DIAGRAMS DFD elements Data flows Represent data moving between elements of the system Data movements are always directed Rule 2 : Only represent data, not material goods. Each arrow has a name representing the specific data moved through the flow Rule 3 : Only include one type of data per arrow. E.g. “Orders”, “Customer Data” Name 27
+--- slide 28 ---
+DATA FLOW DIAGRAMS DFD elements Data flows A fork in a data flow means that the same data goes to two destinations.  The same data coming from several locations can also be joined. Name 28
+--- slide 29 ---
+DATA FLOW DIAGRAMS DFD elements Processes Where the business logic is implemented Rule 4 : Processes must have at least one data flow in and one data flow out. Are named with a verb and an object of the verb (the thing being processed) E.g. “Calculate ( verb ) average income ( object )”. Each process should represent  only one  function or action Name 29
+--- slide 30 ---
+DATA FLOW DIAGRAMS DFD elements Processes Processes represented with a double circling line are  composite They can be further detailed by breaking them in subprocesses connected by flows Their internal structure can be detailed at lower DFD levels Name 30
+--- slide 31 ---
+DATA FLOW DIAGRAMS DFD elements Processes Processes must be univocally numbered The break down of composite process x generates processes numbered as  x.y 1 Name 1.1 Name 1.2 Name Level 0 DFD Level 1 DFD 31
+--- slide 32 ---
+DATA FLOW DIAGRAMS DFD elements Data store Where data is stored Name is usually the plural form of the data being flowed into it Can be duplicated one or more times to avoid line crossing. Can be shared by two or more systems. Contents of datastore are detailed elsewhere in a data dictionary Name 32
+--- slide 33 ---
+DATA FLOW DIAGRAMS DFD elements Trust boundaries Represent limits in the  trustability  of subparts of the system 1.1 Name 1.2 Name 33
+--- slide 34 ---
+DATA FLOW DIAGRAMS Wrong DFD design choices: Do not use direct data flows from one data store to another.  There must be a process between the stores Do not use direct data flows from an external entity to a data store. A process is needed between them. Do not show direct data flows between external entities. 34
+--- slide 35 ---
+DATA FLOW DIAGRAMS Identify actions and actor with use cases Build context level DFD Separate external entities from the system Build level 0 DFD Identify processes in the system Build level 1 DFD Break down processes Identify inter-process data flows Identify data stores Add trust boundaries 35
+--- slide 36 ---
+DATA FLOW DIAGRAMS Context level DFD Contains only one composite process You can call it “System” o use a more meaningful name Its purpose is to focus on External entities Which are the actors that can interact with the system? Data flows between each external entity and the process Its a star-like DFD! Mainly built on the basis of use-cases System Entity Entity Entity Entity 36
+--- slide 37 ---
+DATA FLOW DIAGRAMS Example: 37
+--- slide 38 ---
+DATA FLOW DIAGRAMS Level-0 DFD Breaks down the system identify main business processes connect them with appropriate data flows It may include data stores at a high level of abstraction 38
+--- slide 39 ---
+DATA FLOW DIAGRAMS Example: 39
+--- slide 40 ---
+DATA FLOW DIAGRAMS Lower level DFDs Further detail specific composite processes Functional decomposition An iterative process of breaking a system description down into finer and finer detail Uses a series of increasingly detailed DFDs to describe an IS Balancing The conservation of inputs and outputs to a data flow process when that process is decomposed to a lower level Ensures that the input and output data flows of the parent DFD are maintained on the child DFD 40
+--- slide 41 ---
+DATA FLOW DIAGRAMS Full example: lemonade stand Step 1: think about activities that take place at a lemonade stand Create a list Activities Customer Order Serve Product Collect Payment Produce Product Store Product 41
+--- slide 42 ---
+DATA FLOW DIAGRAMS Full example: lemonade stand Step 1: include also backend activities needed to support the included ones Activities Customer Order Serve Product Collect Payment Produce Product Store Product Order Raw Materials Pay for Raw Materials Pay for Labor 42
+--- slide 43 ---
+DATA FLOW DIAGRAMS Full example: lemonade stand Step 2: build a context-level DFD 43
+--- slide 44 ---
+DATA FLOW DIAGRAMS Full example: lemonade stand Step 3: Drill down the system to build a Level-0 DFD 44
+--- slide 45 ---
+DATA FLOW DIAGRAMS Full example: lemonade stand Step 4: Further break processes apart to detail their internals 45

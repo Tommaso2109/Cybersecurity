@@ -1,0 +1,150 @@
+
+--- slide 1 ---
+Security Governance Master of Science in Cyber Security AA 2026/2027 STRIDE, attack trees and attack libraries
+[NOTE] 62
+--- slide 2 ---
+Recap Basic Steps for Threat Modelling 2025 2
+--- slide 3 ---
+STRIDE The STRIDE approach to threat modelling was invented by Loren  Kohnfelder  and  Praerit  Garg in 1999.  It falls mainly in the category of Software-centric Threat Modelling framework It was designed to help people developing software to identify the types of attacks that software tends to experience Using STRIDE can be considered as a Threat elicitation technique 2025 3
+--- slide 4 ---
+STRIDE STRIDE classification THREAT VIOLATED   PROPERTY THREAT   DEFINITION TYPICAL   VICTIMS EXAMPLES Spoofing  Authentication Pretending to be something or someone other than yourself Processes, external entities Falsely claiming to be  Acme.com ,  winsock  . dll , Barack Obama, a police officer, or the Nigerian Anti-Fraud Group 4
+--- slide 5 ---
+Spoofing Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES Spoofing a process on the same machine Create a file before the real process Renaming/linking Creating a Trojan “ su ” and altering the path Renaming Naming your process “ sshd ”  Spoofing a File Create a file in the local directory This can be a library, executable, or config file Creates a link and changes it From the attacker’s perspective, the change should happen between the link being checked and the link being accessed Creates many files in the expected directory Automation makes it easy to create 10,000 files in / tmp , to fill the space of files called / tmp  /” pid.NNNN , or similar 5
+--- slide 6 ---
+Spoofing Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES Spoofing a Machine ARP spoofing IP spoofing DNS spoofing Forward or reverse DNS compromise Compromise TLD, registrar or DNS operator IP redirection At the switch or router level Spoofing a person Sets e-mail display name Takes over a real account Spoofing a role Declares themselves to be that role Declares themselves to be that role 6
+--- slide 7 ---
+STRIDE STRIDE classification THREAT VIOLATED   PROPERTY THREAT   DEFINITION TYPICAL   VICTIMS EXAMPLES Tampering Integrity Unauthorized modification of data on disk, on a network, or in memory Data stores, data flows, processes Changing a spreadsheet, the binary of an important program, or the contents of 
+a database on disk; modifying, adding, or removing packets over a network, either local or far across the Internet, wired or wireless; changing either the data a program is using or the running program itself 
+ 7
+--- slide 8 ---
+Tampering Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES Tampering with a file Modifies a file they own and on which you rely Modifies a file you own Modifies a file on a file server that you own Modifies a file on their file server Loads of fun when you include files from remote domains Modifies a file on their file server Ever notice how much XML includes remote schemas? Modifies links or redirects 8
+--- slide 9 ---
+Tampering Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES Tampering with memory Modifies your code Hard to defend against once the attacker is running code as the same user Modifies data they’ve supplied to your API Pass by value, not by reference when crossing a trust boundary Tampering with a network Redirects the flow of data to their machine Often stage 1 of tampering Modifies data flowing over the network Even easier and more fun when the network is wireless ( WiFi , 3G, etc) Enhances spoofing attacks 9
+--- slide 10 ---
+STRIDE STRIDE classification THREAT VIOLATED PROPERTY THREAT DEFINITION TYPICAL VICTIMS EXAMPLES Repudiation  Non- Repudiation Claiming that you didn’t do something, or were'not responsible. It can be honest or false Often apperars at the business level The key question for system designers is, what evidence do you have? Processes Process or system: “I didn’t hit the big red button” or “I didn’t order that Ferrari.” Note that repudiation is somewhat the odd-threat-out here; it transcends the technical nature of the other threats to the business layer. 10
+--- slide 11 ---
+Repudiation Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES Repudiating an action Claims to have not clicked Maybe they really did Claims to have not received Receipt can be strange; does mail being downloaded by your phone mean you’ve read it? Did a network proxy pre-fetch images? Did some- one leave a package on the porch? Claims to have been a fraud victim Uses someone else’s account Uses someone else’s payment instrument without authorization Attacking the logs Notices you have no logs Puts attacks in the logs to con- fuse logs, log-reading code, or a person reading the logs 11
+--- slide 12 ---
+STRIDE STRIDE classification THREAT VIOLATED   PROPERTY THREAT   DEFINITION TYPICAL   VICTIMS EXAMPLES Information Disclosure Confidentiality Providing information to someone not authorized to see it Processes , data stores, data flows The most obvious example is allowing access to files, email, or databases, but information disclosure can also involve file- names, packets on a network, or the contents of program memory. 12
+--- slide 13 ---
+Information Disclosure Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES Information disclosure against a process Extracts secrets from error messages Reads the error messages from username/passwords to entire database tables Extracts machine secrets from error cases Can make defence against memory corruption such as ASLR far less useful Extracts business/personal secrets from error cases Information disclosure against data stores Takes advantage of inappropriate or missing ACLs Takes advantage of bad database permissions Finds files protected by obscurity Finds crypto keys on disk (or in memory) 13
+--- slide 14 ---
+Information Disclosure Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES Information disclosure against data stores Sees interesting information in filenames Reads files as they traverse the network Gets data from logs or temp files Gets data from swap or other temp storage Extracts data by obtaining device, changing OS Information disclosure against a data flow Reads data on the network Redirects traffic to enable reading data on the network Learns secrets by analysing traffic Learns who’s talking to whom by watching the DNS Learns who’s talking to whom by social network info disclosure 14
+--- slide 15 ---
+STRIDE STRIDE classification THREAT VIOLATED   PROPERTY THREAT   DEFINITION TYPICAL VICTIMS EXAMPLES Denial of Service  Availability Absorbing resources needed to provide service Processes, data stores, data flows A program that can be tricked into using up all its memory, a file that fills up the disk, or so many network connections that real traffic can’t get through 15
+--- slide 16 ---
+Denial-of-Service Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES DoS  against a process Absorbs memory (RAM or disk) Absorbs CPU Uses process as an amplifier DoS  against a data store Fills data store up Makes enough requests to slow down the system DoS  against a data flow Consumes network resources 16
+--- slide 17 ---
+STRIDE STRIDE classification THREAT VIOLATED   PROPERTY THREAT   DEFINITION TYPICAL VICTIMS EXAMPLES Elevation of Privilege Authorization Allowing someone to do something they’re not authorized to do Processes Allowing a normal user to execute code as admin; allowing a remote person without any privileges to run code. 17
+--- slide 18 ---
+Elevation of Privilege Threats THREAT EXAMPLES WHAT THE ATTACKER DOES NOTES Elevation of privilege against a process by corrupting the process Send inputs that the code doesn’t handle properly These errors are very com- mon, and are usually high impact Gains access to read or write memory inappropriately Writing memory is (hope- fully obviously) bad, but reading memory can enable further attacks Elevation through missed authorization checks Elevation through buggy authorization checks Centralizing such checks makes bugs easier to manage Elevation through data tampering Modifies bits on disk to do things other than what the authorized user intends 18
+--- slide 19 ---
+STRIDE  Variants STRIDE-per-Element (Microsoft) Observation : certain threats are more prevalent with certain elements of a diagram E.g., a data store is unlikely to spoof another data store  S T R I D E VICTIM External Entity X X Process X X X X X X Data Flow X X X Data Store X ? X X 2025 19
+--- slide 20 ---
+STRIDE Variants STRIDE-per-Iteration It is an approach to threat enumeration that considers tuples of  (origin, destination, interaction)  and enumerates threats against them  # ELEMENT INTERACTION S T R I D E 1 Process 1 Process 1 – Data Store 1 X X 2 Process 1 Data Store 1 - Process 1  X X X X Data Store 1 … X Data Flow k n External Entity For each Interaction, list all the possible threats in the identified category 2025 20
+--- slide 21 ---
+Example Let us consider the following system Browser Shopping Chart Management Payment Management Data Base Write Results Commands Responses Create_Payment Payment_Result 2025 21
+--- slide 22 ---
+Example # ELEMENT INTERACTION S T R I D E 1 Shopping Chart Management Process has outbound data flow to data store (i.e., write) X X 2 Process sends output to another process  X X X X X i Data Flow (Payment/ Result) Crosses machine boundary X X X j Data Base Process has outbound data flow to data store X X X X k Browser External interactor passes input to process X X X 2025 22
+--- slide 23 ---
+Example # ELEMENT INTERACTION S T R I D E 1 Shopping Chart Management Process has outbound data flow to data store (i.e., write) X X 2 Process sends output to another process  X X X X X i Data Flow (Payment/ Result) Crosses machine boundary X X X j Data Base Process has outbound data flow to data store X X X X k Browser External interactor passes input to process X X X Database is spoofed and Shopping Chart Management writes to the wrong place  Shopping Chart Management writes information in Database which should not be there (e.g., passwords).  2025 23
+--- slide 24 ---
+Example # ELEMENT INTERACTION S T R I D E 1 Shopping Chart Management Process has outbound data flow to data store (i.e., write) X X 2 Process sends output to another process  X X X X X i Data Flow (Payment/ Result) Crosses machine boundary X X X j Data Base Process has outbound data flow to data store X X X X k Browser External interactor passes input to process X X X Data flow is modified by MITM attack The contents of the data flow flow are sniffed on the wire  The data flow is interrupted by an external entity (e.g., messing with TCP sequence numbers) 2025 24
+--- slide 25 ---
+Example # ELEMENT INTERACTION S T R I D E 1 Shopping Chart Management Process has outbound data flow to data store (i.e., write) X X 2 Process sends output to another process  X X X X X i Data Flow (Payment/ Result) Crosses machine boundary X X X j Data Base Process has outbound data flow to data store X X X X k Browser External interactor passes input to process X X X Database is corrupted Shopping Chart Management claims not to have written to database Database reveals information Database cannot be written to 2025 25
+--- slide 26 ---
+Example # ELEMENT INTERACTION S T R I D E 1 Shopping Chart Management Process has outbound data flow to data store (i.e., write) X X 2 Process sends output to another process  X X X X X i Data Flow (Payment/ Result) Crosses machine boundary X X X j Data Base Process has outbound data flow to data store X X X X k Browser External interactor passes input to process X X X Shopping Chart Management is confused about the identity of the browser  Shopping Chart Management claims not to have received the data Shopping Chart Management not authorized to receive data 2025 26
+--- slide 27 ---
+STRIDE  Variants DESIST DESIST stands for  D ispute (replace Repudiation) E levation of privilege S poofing I nformation disclosure S ervice denial (replace Denial of Service) T ampering  2025 27
+--- slide 28 ---
+Recap Basic Steps for Threat Modelling 2025 28
+--- slide 29 ---
+Check your STRIDE-driven model There are three ways to judge whether you have done finding threats with STRIDE Not having met these criteria will tell you that you have not done, but having met them is not a guarantee of completeness 2025 29
+--- slide 30 ---
+Observations When using STRIDE you are just enumerating the things that might go wrong  The exact mechanisms for how it can go wrong are something you can analyse later It can be useful to record all possible attacks, even if there is a mitigation in place,  E.g., you may list as that “Someone could modify the management tables” and someone may complain “No, they can’t because...” that mitigation is a testable feature, and you should ensure that you have a test case for it  STRIDE is not a taxonomy or a classification mechanism It is easy to find things that are hard to match with just one STRIDE criteria 30
+--- slide 31 ---
+Recap Basic Steps for Threat Modelling 2025 31
+--- slide 32 ---
+Attack trees What is an attack tree? A way of thinking and describing security of systems and subsystems A way of building an automatic database that describes the security of a system A way of capturing expertise, and reusing it A way of making decisions about how to improve security, or the effects of a new attack on security Part of these slides from: B.  Schneier  “Attack Trees” 2025 32
+--- slide 33 ---
+Attack trees What is an attack tree? Represents attacks and countermeasures as a tree structure Root node is the  goal of the attack In a complex system there are probably several trees, each representing a different goal Leaf nodes represent specific attacks used to reach the goal 2025 33
+--- slide 34 ---
+Attack tree   Example 34
+--- slide 35 ---
+Attack  trees There are three ways you can use attack trees to enumerate threats use an attack tree someone else created to help you find threats create a tree to help you think through threats for a project you’re working on create trees with the intent that others will use them         Creating new trees for general use is challenging, even for security experts 2025 35
+--- slide 36 ---
+Using Attack Trees to Find Threats Identify Specific Threats System DFD Existing ATs The elicitation task is done trough iteration over each node in the tree considering if that issue (or a variant of that issue) impacts your system.  2025 36
+--- slide 37 ---
+Creating New Attack Trees A project-specific tree is a way to organize your thinking about threats  2025 37
+--- slide 38 ---
+Attack trees Representations AND trees  where the state of a node depends on all of the nodes below it being true  represent different steps in achieving a goal E.g., to enter through a window you need to break the window AND climb through the opening OR trees  where a node is true if any of its sub nodes are true represent different ways to achieve the same goal E.g., to break into a house you can either pick the lock OR break a window 2025 38
+--- slide 39 ---
+Create a Root Node The root node can be  the component that prompts the analysis the sub nodes should be labelled with what can go wrong for the node   an adversary’s goal  the sub nodes should be labelled with  ways to achieve that goal  a problematic state  SUGGESTIONS Create a root node with an attacker goal or high-impact action.  Use OR trees.  Draw them into a grid that the eye can track linearly 2025 39
+--- slide 40 ---
+Attack trees You can assign values to leaf nodes Values may be used to characterize the potential attack in different ways The simples values are boolean Possible vs. Impossible 2025 40
+--- slide 41 ---
+Attack trees 41
+--- slide 42 ---
+Attack trees A node’s value is a function of its children’s AND/OR nodes require different calculations Start from each root node and calculate while moving toward the root 2025 42
+--- slide 43 ---
+Attack trees 2025 43
+--- slide 44 ---
+Attack trees Any boolean value can be codified in the leaf nodes and then used to prune the tree Easy/Complex Expensive/Cheap Intrusive/Non-intrusive Legal/Illegal Special Equipment required or not required 2025 44
+--- slide 45 ---
+Attack trees 45
+--- slide 46 ---
+Attack trees You can also label leaf nodes with continuous values Cost of the attack Cost of  defense Time to achieve Resources needed to attack Probability of attack success Likelihood that an attacker will try a given attack 2025 46
+--- slide 47 ---
+Attack trees 2025 47
+--- slide 48 ---
+Attack trees Using these values you could for example calculate the cheapest attack 2025 48
+--- slide 49 ---
+Attack trees Which attacks will cost less than 100$? 2025 49
+--- slide 50 ---
+Attack trees You can also combine info: cheapest without special equipment? 2025 50
+--- slide 51 ---
+Attack trees Contextualize countermeasures in the tree 2025 51
+--- slide 52 ---
+Human-Viewable Representations Attack trees can be drawn graphically or shown in outline form  In any case, they should be compact (no more than 1 page) If your tree is too large, split it in to multiple trees Graphical representations must be information-rich and communicative  Source: A. Shostack “Threat modeling. Design for security”, Wiley, 2014 2025 52
+--- slide 53 ---
+Human-Viewable Representations Attack trees can be drawn graphically or shown in outline form  In any case, they should be compact (no more than 1 page) If your tree is too large, split it in to multiple trees Graphical representations must be information-rich and communicative  Source: A. Shostack “Threat modeling. Design for security”, Wiley, 2014 2025 53
+--- slide 54 ---
+Attack trees - EXAMPLES Source: A. Shostack “Threat modeling. Design for security”, Wiley, 2014 54
+--- slide 55 ---
+Attack trees - EXAMPLES Source: A. Shostack “Threat modeling. Design for security”, Wiley, 2014 55
+--- slide 56 ---
+Attack Libraries A library of attacks can be a useful tool for finding threats against the system you’re building.  Different libraries address different goals depending on their focus in terms of  Audience Scope  Detail vs abstraction  Abstract Detailed Check List STRIDE OWASP Top 10 CAPEC 56
+--- slide 57 ---
+RECAP: MITRE CAPEC 1 CAPEC  is a publicly available catalogue of attack patterns along with a comprehensive schema and classification taxonomy created to assist in the building of secure software  1- https:// capec.mitre.org 2025 57
+--- slide 58 ---
+RECAP: CAPEC Entry Details Typical severity  A description, including:  Summary  Attack execution flow  Prerequisites  Method(s) of attack  Examples  Attacker skills or knowledge required  Resources required  Probing techniques  Indicators/warnings of attack  Solutions and mitigations  Attack motivation/consequences  Vector  Payload  Relevant security requirements, principles and guidance  Technical context  A variety of bookkeeping fields (identifier, related attack patterns and vulnerabilities, change history, etc.) 2025 58
+--- slide 59 ---
+CAPEC Attack Pattern Example 2025 59
+--- slide 60 ---
+CAPEC Attack Pattern Example 2025 60
+--- slide 61 ---
+CAPEC You can use this very structured set of information for threat modelling in a few ways review a system being built against either each CAPEC entry or the 15 CAPEC categories.  reviewing against the individual entries is a large task Using, on average, five minutes for each of the 475 entries, that’s a full 40 hours of work.  train people about the breadth of threats.  create a training class, probably taking a day or more.  Categories Abuse  of  Functionality Architectural   Manipulation Authentication Attacks Code  Inclusion Data Leakage Data  Structure  Attacks Elevation  of  Privilege File  Manipulation Flow  Manipulation Injection Manipulating  User Interface Networking Attacks Probabilistic  Techniques Resource  Depletion Social Engineering 61
+--- slide 62 ---
+CAPEC vs STRIDE CAPEC is a classification of common attacks, whereas STRIDE is a set of security properties  62
+--- slide 63 ---
+OWASP Top 10 The OWASP Top 10 is a powerful awareness document for web application security.  It represents a broad consensus about the most critical security risks to web applications Project members include a variety of security experts from around the world who have shared their expertise to produce this list Although the original goal of the OWASP Top 10 project was simply to raise awareness amongst developers and managers, it has become the  de facto application security standard   63
+--- slide 64 ---
+OWASP Top 10 2021 OWASP Top 10 - 2021 1 Broken Access Control 2 Cryptographic Failure 3 Injection 4 Insecure Design 5 Security Misconfiguration 6 Vulnerable and Outdated Components 7 Identification and Authentication Failures 8 Software and Data Integrity Failures 9 Security Logging and Monitoring Failures 10 Server-Side Request Forgery 64
+--- slide 65 ---
+OWASP Top 10 2021 vs 2017 OWASP Top 10 - 2021 1 Broken Access Control 2 Cryptographic Failure 3 Injection 4 Insecure Design 5 Security Misconfiguration 6 Vulnerable and Outdated Components 7 Identification and Authentication Failures 8 Software and Data Integrity Failures 9 Security Logging and Monitoring Failures 10 Server-Side Request Forgery OWASP Top 10 - 2017 1 Injection 2 Broken Authentication 3 Sensitive Data Exposure 4 XML External Entities (XXE) 5 Broken Access Control 6 Security Misconfiguration 7 Cross-Site Scripting (XSS) 8 Insecure Deserialization 9 Using Components with Known Vulnerabilities 10 Insufficient Logging &amp; Monitoring 65
+--- slide 66 ---
+OWASP Top 10 2017 vs 2013 OWASP Top 10 - 2017 1 Injection 2 Broken Authentication 3 Sensitive Data Exposure 4 XML External Entities (XXE) 5 Broken Access Control 6 Security Misconfiguration 7 Cross-Site Scripting (XSS) 8 Insecure Deserialization 9 Using Components with Known Vulnerabilities 10 Insufficient Logging &amp; Monitoring OWASP Top 10 - 2013 1 Injection 2 Broken Authentication 3 Cross-Site Scripting (XSS) 4 Insecure Direct Object References 5 Security Misconfiguration 6 Sensitive Data Exposure 7 Missing Function Level Access Control 8 Cross-Site Request Forgery (CSRF) 9 Using Components with Known Vulnerabilities 10 Unvalidated Redirects and Forwards M M NEW NEW NEW 66
+--- slide 67 ---
+How did OWASP rank threats? The OWASP Top 10 - 2017 is based (primarily) on  40+ data submissions from firms that specialize in application security an industry survey that was completed by over 500 individuals This data spans vulnerabilities gathered from  hundreds of organizations and  over 100,000 real-world applications and APIs.  The Top 10 items are selected and prioritized according to this prevalence data, in combination with consensus estimates of exploitability, detectability, and impact.  Source: OWASP Top 10 – 2017 The Ten Most Critical Web Application Security Risks,  https:// owasp.org /www-project-top-ten/2017/ 67
+--- slide 68 ---
+Which metrics can you extract from OWASP Top 10? Observation: Attackers can potentially use many different paths through your application to do harm to your business or organization.  Each of these paths represents a risk that may, or may not, be serious enough to warrant attention.  Source: OWASP Top 10 – 2017 The Ten Most Critical Web Application Security Risks, https:// owasp.org /www-project-top-ten/2017/ 68
+--- slide 69 ---
+How did OWASP rank threats? For each of identified threats, OWASP provides generic information about likelihood and technical impact using the ratings scheme based on the OWASP Risk Rating Methodology 69
+--- slide 70 ---
+OWASP top 10 Example 70
+--- slide 71 ---
+OWASP top 10 Example 71
+--- slide 72 ---
+OWASP top 10 Example 72
+--- slide 73 ---
+Comparison OWASP Top 10 - 2017 Exploitability Weakness Prevalence Weakness Detectability Technical Impact 1 Injection 3 2 3 3 2 Broken Authentication 3 2 2 3 3 Sensitive Data Exposure 2 3 2 3 4 XML External Entities (XXE) 2 2 3 3 5 Broken Access Control 2 2 2 3 6 Security Misconfiguration 3 3 3 2 7 Cross-Site Scripting (XSS) 3 3 3 2 8 Insecure Deserialization 1 2 2 3 9 Using Components with Known Vulnerabilities 2 3 2 2 10 Insufficient Logging &amp; Monitoring 2 3 1 2 73

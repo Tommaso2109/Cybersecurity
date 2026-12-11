@@ -1,0 +1,524 @@
+
+--- pag 1 ---
+Regulations and Decrees
+Security Governance
+MSc Cybersecurity
+AY 2026-27
+--- pag 2 ---
+Outline
+• Definitions
+• Regulations
+• NIS2
+• FISMA
+• GDPR
+• Cybersecurity Act
+• Application to decrees
+• Introduction to decrees
+• From regulations to decrees: examples
+• End of Lesson
+2
+--- pag 3 ---
+Definitions
+Regulation
+Legal rule adopted by a public authority that has the force and effect of law within its jurisdiction
+• Compliance with applicable regulations is mandatory; regulators can monitor behaviour and enforce 
+compliance through sanctions, penalties, or other corrective measures.instituteforgovernment. 
+Framework / Norm
+Shared reference model that sets agreed characteristics, criteria, or practices in a given field, usually 
+developed by sector stakeholders through consensus rather than imposed by law
+• Norms are standards, i.e., codify best practices legally recognized (!!) and provide a common 
+technical or organizational language to evaluate quality, safety, interoperability, or performance
+Decree
+Authoritative official act or decision issued by a body with legal power
+• government, head of state, public authority, or court. 
+• Depending on the legal system and context, it can be a binding rule with the force of law, an 
+administrative decision, or a judicial ruling.
+3
+--- pag 4 ---
+Motivation: why we talk about framework and standards
+from previous episodes...
+Framework and standards provides a roadmap to assess, improve, and communicate 
+security posture.
+ 
+→Regulations define what must be protected, which risks must be managed, and the legal 
+consequences of failure, but they rarely prescribe a detailed technical control set.
+→Decree specifies agreed requirements in a specific government or jurisdiction
+→ Organizations therefore adopt recognized frameworks and standards to translate legal 
+requirements and high-level norms into concrete policies, processes, and technical 
+controls that can be audited and improved
+4
+--- pag 5 ---
+Organization of Security Governance
+Regulation: Legally binding requirements that organizations must comply with
+• NIS2, FISMA, DORA, GDPR, Cybersecurity Act, AI Act
+Decree: Legal operationalization layer. It gives effect to, details, or supports 
+enforcement of the higher-level legal instrument.
+• D.lgs. No. 138, Emergency government measures, Ministerial act
+Framework: Principles and practices for managing and improving security
+• ISO27001, ISO 15408, ETSI 303-645, NIST CSF, Italian Cybersecurity Framework
+Controls: Specific safeguards and measures to mitigate security risks
+• ISO 27002, NISP SP 800-53, CIS controls
+IMPLEMENTATION
+5
+What must be achieved?
+How is the legal act made 
+operational in a jurisdiction?
+How should we organize 
+and manage the work?
+What specifically will 
+we implement?
+--- pag 6 ---
+More specifically...
+6
+Regulation Implementing decree Norm/standard Framework Implementation
+GDPR
+No national transposition: 
+Regulation (EU) 2016/679 applies 
+directly
+ISO/IEC 27701 NIST Privacy Framework NIST SP 800-53 Rev. 5 privacy controls
+NIS2
+Italy: Legislative Decree No. 
+138/2024 (D.lgs. 138/2024); other 
+Member States adopt their own 
+national implementation laws. 
+ISO/IEC 27001 NIST CSF 2.0 CIS Controls v8.1
+DORA
+No national transposition: 
+Regulation (EU) 2022/2554 applies 
+directly.
+ISO/IEC 27001; ISO/IEC 27005 NIST CSF 2.0
+CIS Controls v8.1, plus DORA-
+specific processes for incident 
+reporting, resilience testing, and ICT 
+third-party risk
+Cybersecurity Act
+No national transposition: 
+Regulation (EU) 2019/881 applies 
+directly. 
+ISO/IEC 15408
+Common Criteria Recognition 
+Arrangement (CCRA) and 
+Common Criteria evaluation 
+methodology
+Common Criteria Security 
+Functional Requirements (SFRs) and 
+Security Assurance Requirements 
+(SARs)
+Cyber Resilience Act (CRA)
+No national transposition: 
+Regulation (EU) 2024/2847 applies 
+directly. 
+ETSI EN 303 645 — Consumer 
+IoT cybersecurity baseline
+NIST Secure Software 
+Development Framework 
+(SSDF)
+OWASP ASVS and secure-
+development verification 
+requirements; vulnerability-handling 
+processes
+AI Act
+No national transposition: 
+Regulation (EU) 2024/1689 applies 
+directly.
+ISO/IEC 42001; ISO/IEC 23894 NIST AI Risk Management Framework (AI RMF 1.0) OWASP Top 10 for LLM Applications for LLM-enabled systems;  ...
+--- pag 7 ---
+Regulations
+NIS2
+7
+--- pag 8 ---
+Regulations
+• Cybersecurity regulation turns security from a technical choice into a legal and governance obligation. 
+• It defines who is responsible, which entities are covered, what controls are expected, and how 
+incidents must be reported
+• A regulation is legally binding and creates mandatory obligations, enforcement, and possible sanctions.
+• Regulations also push organizations to move from ad hoc security practices to structured risk management 
+and resilience programs.
+2 core cybersecurity regulations:
+• NIS2 establishes a broad EU cybersecurity regime across 18 critical sectors.
+• FISMA governs information security programs for US federal agencies and relies heavily on NIST standards 
+and guidance. 
+... and 1 core domain-specific:
+• DORA focuses on digital operational resilience in the EU financial sector. 
+8
+--- pag 9 ---
+Network & Information System (NIS) Directive → towards NIS2
+• The NIS Directive EU 2016/1148 was the first EU-wide cybersecurity legislation and 
+aimed to achieve a high common level of security for network and information systems 
+across the Union. 
+• NIS focused on improving Member States’ cybersecurity capabilities, strengthening 
+cooperation among countries, and increasing security obligations for operators of 
+essential services and digital service providers. 
+• Over time, its implementation showed significant fragmentation across Member States, 
+with differences in scope, supervision, security requirements, and enforcement. 
+• To address growing cyber threats, digitalisation, and supply-chain dependencies, the EU 
+introduced NIS2, which expands the sectors covered, strengthens security and reporting 
+obligations, and harmonises enforcement more strictly across the Union.
+9
+--- pag 10 ---
+NIS2: Directive (EU) 2022/2555
+• NIS2 replaces the earlier NIS Directive and significantly expands both the sectors covered and the obligations 
+imposed on organizations. 
+• Its purpose is to improve resilience, incident handling, cross-border cooperation, and accountability for essential and 
+important entities.
+Why NIS2 was needed:
+• The original NIS regime was considered too fragmented in scope, supervision, and implementation across Member 
+States, which limited consistency across the EU. 
+• NIS2 addresses this by widening the sectors in scope, tightening security requirements, and strengthening
+supervisory and enforcement powers. 
+• The directive reflects the idea that cybersecurity is now a strategic issue for essential services, supply chains, and 
+the digital economy as a whole
+• NIS2 connects resilience, governance, supply-chain security, and incident response in a single regulatory model. 
+10
+--- pag 11 ---
+NIS vs NIS2
+11
+--- pag 12 ---
+NIS2
+https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32022L2555
+• It is the most compehesive EU cybersecurity legislation to date, covering 18 sectors and 
+over 180k companies.
+• Its purpose is to establish a baseline of security measures for digital service providers and 
+operators of essential services, mitigate the risk of cyber attacks, and improve the 
+cybersecurity in overall EU.
+12
+--- pag 13 ---
+NIS2: sectors
+13
+--- pag 14 ---
+Essential and important entities
+• NIS2 distinguishes between essential and important entities, with different supervisory 
+consequences but broadly similar cybersecurity obligations. 
+• Essential entities: Large companies of high criticality (at least 250 employees)
+• Important entities: Medium-sized (at least 50 eployees) enterprises operating in the 
+sectors of high criticality or large-sized enterprises that do ot fall into th essential entity 
+category
+• Listed in Annex I → https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32022L2555
+• This classification matters because it determines the intensity of supervision and the 
+potential enforcement approach.
+• Essential entities → Fine of >10 million € (or 2% of global annual turnover)
+• Important entities → Fine >1,7 million € (or 1,4% of global annual turnover)
+• Annex I sectors map to essential entities and Annex II sectors to important entities, subject 
+to the directive’s size and sector criteria.
+14
+--- pag 15 ---
+Management responsibility
+• NIS2 strengthens governance by making management bodies responsible for approving and 
+overseeing cybersecurity risk-management measures. 
+• Cybersecurity under NIS2 is not only an IT issue; it becomes a board-level and executive-level 
+responsibility. 
+IN FACT
+• NIS2 requires organizations to adopt appropriate and proportionate technical, operational, and 
+organizational measures to manage risks to network and information systems.
+• Incident handling, 
+• business continuity, 
+• backup and disaster recovery, 
+• supply-chain security, 
+• vulnerability handling, 
+• policies for assessing the effectiveness of measures, and 
+• basic cyber hygiene and training
+• The key point is that NIS2 expects a comprehensive risk-management program, not isolated 
+security controls
+15
+--- pag 16 ---
+What does NIS2 mean for organizations?
+16
+Cybersecurity Risk Management Measures Incident Reporting Obligations
+Risk
+Management
+Security Policies Incident handling
+(prevention, 
+detection and 
+response)
+Business 
+continuity
+& crisis 
+management
+Supply chain 
+security:
+consider supplier 
+vulnerabilities
+Vulnerability 
+handling
+and disclosures
+Regular assessments to determine the 
+effectiveness of cybersecurity risk 
+management measures 
+(e.g., state-of-the-art security posture)
+The use of cryptography
+and encryption where
+warranted
+Basic cybersecurity
+hygiene and
+training
+The use of MFA or
+continuous
+authentication
+Report incidents with significant* impact on the provision of services
+Within
+24 hours
+Within 72 hours
+an early report
+Within 1 month a final 
+report / progress report
+*An incident is significant if it causes, or could cause, severe operational 
+disruption or financial loss, or considerable material or non-material damage 
+to others.
+Computer Security
+Incident Response
+Team (CSIRT)
+Competent Authority Recipients of
+services
+--- pag 17 ---
+Regulations
+FISMA
+17
+--- pag 18 ---
+Federal Information System Management Act (FISMA)
+USA President signs the E-government Act where in Title III “Federal Information System 
+Management Act” requires that:
+each federal agency develops, documents and implements an agency-wide program to 
+provide information security to all information and information systems that support assets 
+and agency processes, including those provided or managed by other agencies, 
+contractors or third parties
+• Step 1: Standards and Guidelines Development (2003-2012+)
+• Step 2: Implementation and Assessments Aids
+18
+--- pag 19 ---
+Key Phases of FISMA Implementation
+1. Risk Assessment & Planning
+2. Selection of Security Controls
+3. Implementation of Controls
+4. Continuous Monitoring
+5. Certification & Accreditation
+6. Incident Response
+7. Ongoing Reporting & Documentation
+19
+--- pag 20 ---
+FISMA Ecosystem Implementation Project (documents)
+• NIST Special Publication 800-18 Revision 1, Guide for Developing Security Plans for Federal Information 
+Systems
+• NIST Special Publication 800-30 Revision 1, Risk Management Guide for Information Technology Systems
+• NIST Special Publication 800-37 Revision 1, Guide for Applying the Risk Management Framework to 
+Federal Information Systems: A Security Life Cycle Approach
+• NIST Special Publication 800-39, Managing Information Security Risk: Organization, Mission, and 
+Information System View
+• NIST Special Publication 800-53 Revision 4, Security and Privacy Controls for Federal Information Systems 
+and Organizations
+20
+--- pag 21 ---
+FISMA Ecosystem Implementation Project (documents)
+• NIST Special Publication 800-53 Revision 4, Security and Privacy Controls for Federal Information Systems and 
+Organizations
+• NIST Special Publication 800-53A Revision 1, Guide for Assessing the Security Controls in Federal Information 
+Systems and Organizations, Building Effective Security Assessment Plans
+• NIST Special Publication 800-59, Guide for Identifying an Information System as a National Security System 
+• NIST Special Publication 800-60, Revision 1, Guide for Mapping Types of Information and Information Systems to 
+Security Categories
+• NIST Special Publication 800-128, Guide for Security-Focused Configuration Management of Information Systems
+• NIST Special Publication 800-137, Information Security Continuous Monitoring for Federal Information Systems 
+and Organizations
+21
+--- pag 22 ---
+Federal Information Processing Standards (FIPS)
+Two documents with less than 10 pages each: 
+- FIPS 200: “Minimum Security Requirements for Federal Information and Information Systems”
+- all agencies owning federal data must have their information systems certified according to 800-53 with 
+low, moderate and high profiles compared to baseline 800-53
+- FIPS 199: “Standards for Security Categorization of Federal Information and Information Systems”
+- Defines the potential impact on organizations and individuals in case of confidentiality, integrity, or 
+availability loss (3 levels) 
+22
+
+--- pag 23 ---
+Regulations
+Cybersecurity Act
+45
+--- pag 24 ---
+Cybersecurity Act
+https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32019R0881
+• Regulation (EU) 2019/881 (“Cybersecurity Act”) is an EU regulation establishing a strengthened 
+mandate for ENISA and a European cybersecurity certification framework for ICT products, 
+services and processes. 
+• Its aims are to improve the functioning of the internal market by increasing cybersecurity, cyber 
+resilience and trust, and to avoid fragmentation from divergent national certification schemes.
+It applies without prejudice to Member States’ competences on public security, defence, national 
+security and criminal law activities.
+46
+--- pag 25 ---
+Cybersecurity Act: Structure
+The Act is a single regulation with two major pillars:
+• Pillar 1: ENISA mandate and tasks 
+• support to Member States, EU institutions, capacity-building, awareness, technical advice.
+• Pillar 2: European cybersecurity certification framework
+• requirements, procedures, roles of national certification authorities, assurance levels. 
+It is directly applicable in all Member States and entered into force on 27 June 2019, with 
+some certification provisions applying from June 2021.
+• ENISAreceives a permanent mandate and an expanded role as the EU’s centre of 
+expertise for cybersecurity, including supporting implementation of EU policies (NIS, 
+Cybersecurity Act certification, etc.). 
+• It prepares the technical ground for specific European certification schemes, maintains a 
+public registry of certificates, and provides guidance and awareness on cybersecurity 
+risks and best practices.digital-strategy.
+47
+--- pag 26 ---
+European Cybersecurity Certification Framework
+• The Cybersecurity Act creates an EU-wide certification framework to attest that ICT 
+products, services and processes comply with specified security requirements, 
+protecting availability, authenticity, integrity and confidentiality throughout their lifecycle.
+• Schemes are adopted at EU level and recognised across all Member States, so 
+manufacturers and providers can certify once and use the certificate Union-wide, 
+reducing fragmentation and duplicative audits.
+• As a baseline, cybersecurity certification under the framework is voluntary, unless EU or 
+national law explicitly makes a given European scheme mandatory for specific products or 
+sectors.
+• Future and sectoral legislations (e.g., Cyber Resilience Act) reference Cybersecurity Act 
+schemes to provide presumption of conformity or mandatory certification obligations.
+48
+--- pag 27 ---
+Assurance levels and schemes
+• Each European cybersecurity certification scheme defines: categories of 
+products/services, applicable cybersecurity requirements (standards/technical specs), 
+evaluation type (self-assessment vs third-party), and assurance levels.
+• Assurance levels (typically “basic”, “substantial”, “high”) indicate the depth/rigour of 
+evaluation.
+• higher levels require more stringent testing and give stronger confidence in the 
+product’s security.
+• First adopted scheme: EUCC (European Common Criteria-based scheme), using 
+ISO/IEC 15408 and 18045, applicable to a wide range of ICT products (OSs, firewalls, 
+routers, IDS/IDP, encrypted storage, smart cards, etc.).
+49
+--- pag 28 ---
+Governance and security architecture implications
+• For security governance, the Cybersecurity Act introduces a harmonised assurance 
+vocabulary and certification toolbox that boards, CISOs and regulators can use to assess 
+ICT products and services used in critical systems. 
+• Organizations designing or procuring ICT solutions must monitor which EU schemes exist 
+for their technology stack (e.g., EUCC, upcoming cloud, 5G, managed security services) 
+and align procurement and risk management policies accordingly.
+• Certification becomes an additional instrument to demonstrate that technical controls and 
+secure development are not only implemented but independently evaluated to an agreed 
+EU standard.
+50
+--- pag 29 ---
+Application to Decrees
+61
+--- pag 30 ---
+The notion of Decree
+• A decree is a formal, authoritative act issued by a competent authority (government, minister, president, court, agency) that 
+has binding legal effect and implements or specifies how higher-level laws are applied. 
+• Decrees are part of the “secondary norm” layer: they translate abstract principles from constitutions, laws, regulations or 
+directives into detailed, operational rules that organizations must follow in practice.
+Types of decrees:
+• Legislative decrees – Government acts with force of law, issued under a delegation from Parliament (art. 76 Cost.); 
+used to transpose EU directives (e.g. NIS → D.Lgs. 65/2018, NIS2 → D.Lgs. 138/2024, GDPR alignment → D.Lgs. 
+101/2018). 
+• Law decrees – Emergency acts with force of law, issued by the Government in cases of extraordinary necessity and 
+urgency (art. 77 Cost.); must be converted into law by Parliament within 60 days or lose effect. 
+• Presidential decrees – Norms immediately below the law, adopted by Government or ministers to set detailed 
+implementing rules, technical requirements, procedures and forms. 
+• EU “decree-like” acts – Implementing regulations and delegated acts (e.g. Implementing Regulation (EU) 2024/482 for 
+EUCC; RTS/ITS under DORA; delegated acts under CRA) that specify how EU regulations must be applied in 
+technical detail.
+62
+--- pag 31 ---
+From regulations to decrees: why it matters
+Regulations and directives set high-level obligations
+→ decrees, implementing regulations and technical standards, translate them into 
+concrete, enforceable requirements for specific countries or sectors. 
+Governance cannot simply pick ISO/NIST/CIS and be done; 
+→ boards and CISOs must ensure that their chosen frameworks align with binding 
+national decrees, implementing regulations and supervisory guidance.
+63
+--- pag 32 ---
+NIS2: Italian Legislative Decree 138/2024
+• NIS2 is a directive: what actually binds Italian entities is Legislative Decree 4 September 2024, n. 
+138, which transposes Directive (EU) 2022/2555 into national law.
+• The decree:
+• Defines essential vs important entities, registration procedures, deadlines for adopting 
+risk-management and reporting measures, supervision and sanctions.
+• Confirms ACN (Cybersecurity National Agency) as competent authority and single point of 
+contact; CSIRT Italia within ACN as national CSIRT. 
+ACN then issues binding “determinazioni” and guidelines under D.Lgs. 138/2024 that detail security 
+measures and implementation, and can be updated without changing the decree. 
+Thus, in Italy, you cannot just say “we follow ISO 27001”; you must implement the specific 
+risk-management and reporting regime ACN prescribes, and map your framework to those legal 
+requirements.
+→ https://www.acn.gov.it/portale/en/nis/la-normativa
+64
+--- pag 33 ---
+Hisotrical Example: Old NIS Legislative Decree 65/2018
+• The first NIS Directive (EU) 2016/1148 was transposed in Italy by Legislative Decree 18 
+May 2018, No. 65, establishing national measures for a high level of security of networks 
+and information systems. 
+• It created the initial governance architecture: national competent authorities, incident 
+notification duties, and sectoral supervision. 
+• NIS2 and D.Lgs. 138/2024 replaced and expanded this framework, showing how 
+decrees evolve and tighten requirements over time.
+Governance is path-dependent and decrees evolve but remain the lens through which 
+frameworks are applied.
+65
+--- pag 34 ---
+Cybersecurity Act: Implementing Regulation (EU) 2024/482 (EUCC)
+• The Cybersecurity Act (Reg. (EU) 2019/881) becomes operational via Commission 
+Implementing Regulation (EU) 2024/482, which lays down rules for the EUCC 
+(Common Criteria-based) certification scheme.
+• This implementing regulation:
+• Defines scope (ICT products, documentation, protection profiles), assurance levels, 
+roles and obligations of national authorities, certification bodies and labs.
+• States that national schemes in scope must cease to produce effects 12 months 
+after its entry into force.
+If you rely on product certification, you can’t indefinitely stay on old national schemes: 
+architecture and procurement must shift to EUCC-aligned products and processes.
+68
+--- pag 35 ---
+Governance implications: your freedom is structured
+• Boards and CISOs cannot freely pick frameworks and control baselines. 
+• They must start from the binding decrees and use frameworks only as tools to fulfil those 
+legal obligations.
+• Legal instruments constrain:
+• Which entities are in scope and how they register (NIS2 decrees).
+• Which incidents/vulnerabilities must be reported, how fast and in what format (DORA 
+RTS/ITS, CRA Article 14, FISMA guidance).
+• How certificationand “state of the art” are defined (Cybersecurity Act/EUCC 
+implementing and amending regulations).
+70
+--- pag 36 ---
+Takeaways
+• Regulations set the “must” level, define who is in scope, which risks must be managed, 
+and which behaviours (reporting, testing, product security) are legally required.
+• Decrees and implementing acts remove “free choice”: national decrees and EU 
+implementing regulations specify timelines, thresholds, and “state of the art”
+• Frameworks must be adapted to these, not vice versa.
+• Frameworks and norms are tools, not sources of authority, they help design 
+governance and controls, but they only have value in a given organization insofar as they 
+help fulfil regulatory and decree-level obligations.
+• Security governance is layered:
+• Regulation: “What must be achieved?”
+• Decree: “How is the legal act made operational?”
+• Framework: “How do we organiseand manage the work?”
+• Controls: “What specific safeguards do we implement?”
+72
+--- pag 37 ---
+References
+• NIS2 Directive (EU) 2022/2555 – Official text (EUR-Lex)
+https://eur-lex.europa.eu/eli/dir/2022/2555/oj
+• DORA – Regulation (EU) 2022/2554 – Digital operational resilience for the financial sector (EUR-Lex)
+https://eur-lex.europa.eu/eli/reg/2022/2554/GDPR – Regulation (EU) 2016/679 – General Data Protection 
+Regulation (EUR-Lex)
+https://eur-lex.europa.eu/eli/reg/2016/679/
+• Cybersecurity Act – Regulation (EU) 2019/881 – ENISA and EU cybersecurity certification (EUR-Lex)
+https://eur-lex.europa.eu/eli/reg/2019/881/oj/eng
+• Cyber Resilience Act – Regulation (EU) 2024/2847 – Products with digital elements (EUR-Lex)
+https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng
+• EUCC Implementing Regulation – Commission Implementing Regulation (EU) 2024/482 (EUR-Lex)
+https://eur-lex.europa.eu/eli/reg_impl/2024/482/oj/eng
+• Italy – NIS/NIS2 and GDPR alignment (examples of decrees)
+• D.Lgs. 65/2018 (NIS): overview EN – https://encavibs.uni.lu/wp-
+content/uploads/sites/158/2022/01/ITALY_decreto_NIS_EN.pdfencavibs.uni
+• D.Lgs. 101/2018 (GDPR alignment): summary – https://www.bgt-grantthornton.it/en/tophic/2018/nf-
+ottobre-2018/Alignment-of-the-italian-regulation-with-the-gdpr/bgt-grantthornton
+• D.Lgs. 138/2024 (NIS2 transposition): summary – https://directive-nis2.eu/nis2/italy
+• FISMA – US Federal Information Security Modernization Act (CISA overview)
+https://www.cisa.gov/topics/cyber-threats-and-advisories/federal-information-security-modernization-act
+73

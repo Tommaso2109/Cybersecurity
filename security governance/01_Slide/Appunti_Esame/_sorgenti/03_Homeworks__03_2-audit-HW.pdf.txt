@@ -1,0 +1,150 @@
+
+--- pag 1 ---
+Auditing
+Security Governance - Homework
+MSc Cybersecurity
+AY 2026-27
+--- pag 2 ---
+PHP2Shell Audit Simulation
+• Scenario: PHP2Shell (CVE-2026-109618 / 109619) is a critical PHP vulnerability 
+allowing unauthenticated remote code execution. Fixes were released on 21 October 
+2026.
+• Your role: Each group represents one organization in a connected digital ecosystem.
+• Your task: Assess exposure, remediate or request remediation, and provide or challenge 
+assurance.
+• Communication: Groups exchange one message in Step 1 and one reply in Step 2, 
+always through the instructor.
+• Deadlines:
+• First step → 21 November 2026
+• Final delivery → 28 November 2026
+Can your organization prove that it is protected, and can it rely on the assurance provided 
+by its partners?
+2
+--- pag 3 ---
+The ecosystem
+The 18 groups represent interconnected organizations:
+• Customers use PHP-based services or host their applications with providers.
+• Providers operate platforms, portals or hosting services for customers.
+• The regulator oversees the ecosystem and assesses the notification received from one 
+group.
+Each person MUST have a specific role in the group:
+• First line: owns systems, inventory and remediation.
+• Second line: checks compliance with policy.
+• Third line: independently audits controls and evidence.
+• External stakeholder: requests, provides or assesses assurance.
+Groups communicate only through the classroom
+• I will pass reports and notifications
+• You know only what the other group tells you
+• A set of fact sheets introduce the relevant inventories and information
+3
+--- pag 4 ---
+Ecosystem diagram
+• A customer sends an assurance request; the provider replies with an exposure statement.
+• Every group has exactly one outbound and one inbound formal exchange.
+4
+--- pag 5 ---
+Ecosystem design
+Group Organization Role in ecosystem
+1 WebShop S.p.A. E-commerce customer; uses CloudHost
+2 CloudHost Ltd. Hosting provider for WebShop and TravelNow
+3 UniPay Payment processor; serves FinTrust Bank
+4 MediCare Clinic Healthcare provider; serves HealthInsure
+5 EduCloud University; uses LogiTrans
+6 LogiTrans Logistics provider; serves EduCloud
+7 Regulator / CERT Oversight body; assesses WebShop’s notification
+8 FinTrust Bank Bank; uses UniPay’s payment flow
+9 TravelNow Booking platform; uses CloudHost
+10 GameZone Gaming platform; shares systems with MediaPress
+11 AgriFood Coop Supply-chain organization; context for LogiTrans
+12 MediaPress News site; shares systems with GameZone
+13 HealthInsure Insurance company; uses MediCare’s portal
+14 SmartCity Services Public-sector portal; shares systems with RetailHub
+15 RetailHub Omnichannel retailer; shares portal with SmartCity
+16 Fintech App Fintech customer; uses Chronis’s SaaS/API platform
+17 Chronis SaaS/API provider; serves the Fintech App
+18 Public-Sector Portal Public-sector customer; context for Chronis 5
+--- pag 6 ---
+Two-step homeworks
+• Step 1 — by 21 November
+• Build an illustrative inventory.
+• Prepare a remediation plan.
+• Perform a compliance assessment.
+• Draft an audit report with at least one independently re-performed check.
+• Send one message to the assigned counterpart.
+• Step 2 — by 28 November
+• Receive one message from the assigned counterpart.
+• Discuss it as a group.
+• Update the remediation plan and audit report.
+• Send one reply.
+• Deliver the final PDF.
+6
+--- pag 7 ---
+Roles and outputs
+Role Step 1 output Step 2 contribution
+First line Inventory and remediation plan Updates plan after receiving the message
+Second line Compliance assessment Assesses whether the received evidence closes the gap
+Third line Audit report based on independent re-performance Updates the audit report and tests the received claim
+External stakeholder Assurance request or exposure statement Drafts the reply
+7
+For groups with 3 members, the external-stakeholder message is prepared jointly by the second and third lines.
+For groups with 2 members, the first line performs a self-check instead of a separate second-line assessment.
+--- pag 8 ---
+Example delivery
+8
+--- pag 9 ---
+Middle delivery
+• ONE PDF (!!!) per person, one containing the output requested by the delivery
+• Custom structure
+• Upload in your homework assignment (e.g., HW2-5-SecGov-RSV)
+9
+--- pag 10 ---
+Final delivery
+• ONE PDF (!!!) named “PHP2Shell_Audit_GroupXX.pdf” (XX is your group ID, e.g. 
+“PHP2Shell_Audit_Group5.pdf”) representing a reports with:
+1. Group members and roles
+2. Asset and exposure inventory
+3. Remediation plan
+4. Compliance assessment
+5. Audit report with evidence
+6. The message sent in Step 1
+7. The message received in Step 2
+8. The reply sent in Step 2
+9. The list of changes and updates between step 1 and step 2 (if any)
+10. Coinciseanswer to the question “How can your organization prove that it is 
+protected? How can it rely on the assuranceprovided by its partners?”
+10
+--- pag 11 ---
+Delivery
+ONE PDF (!!!) named “PHP2Shell_Audit_GroupXX.pdf” (XX is your group ID) 
+representing a reports with:
+1. Group members and roles
+2. Asset and exposure inventory
+3. Remediation plan
+4. Compliance assessment
+5. Audit report with evidence
+6. The message sent in Step 1
+7. The message received in Step 2
+8. The reply sent in Step 2
+9. The list of changes and updates between step 1 and step 2 (if any)
+10. Coinciseanswer to the question “How can your organization prove that it is 
+protected? How can it rely on the assuranceprovided by its partners?”
+11
+IN THE GENERAL HOMEWORK DELIVERY (HW2: 
+Risk Assessment and Auditing)
+--- pag 12 ---
+General rules
+• BE OPEN-MINDED: many aspects are up to you, dont’ worry to be wrong (difficult with so few 
+instructions)
+• dare without feedback
+• In cases you are blocked → write a comment on your HW assignment
+• Communication Format: To / From / Subject / Request or finding / Evidence requested / Deadline
+• Max half a page each
+• Specific instructions will be sent to each group individually
+• You may leave the homework at any point
+• Even a single component can leave the group
+• Balance the work:
+• A person can also support other lines if you feel the work is unbalanced (discouraged)
+• The second step is a group activity, the best moment to re-balance the work of the first step
+• REMEMBER: 
+• ROLES AND RESPONSIBILITIES MUST ALWAYS BE WELL DEFINED
+12

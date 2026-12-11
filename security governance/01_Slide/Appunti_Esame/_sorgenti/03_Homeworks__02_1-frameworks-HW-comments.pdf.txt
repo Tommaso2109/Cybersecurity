@@ -1,0 +1,87 @@
+
+--- pag 1 ---
+Cybersecurity Frameworks, 
+Standards and Best Practices
+Security Governance - Homework
+MSc Cybersecurity
+AY 2026-27
+--- pag 2 ---
+Common errors
+1. Assumptions are too broad or unclear
+• “The organization implemented IG1 once.”
+• “Security governance is incomplete.”
+• “The incident response plan is ineffective.”
+• These statements leave important questions unanswered:
+• Which practices are assumed to exist?
+• What exactly is missing?
+• Which controls depend on the assumption?
+Assume that departmental systems are not included in the central inventory and are 
+patched independently, without central compliance reporting
+3
+--- pag 3 ---
+Common errors
+1. Listing controls without explaining the selection
+• “We selected asset inventory, patch management, backups and incident response.”
+• This names relevant topics but does not explain the assessment strategy.
+The selected safeguards follow the incident chain: identify exposed assets, remediate 
+vulnerabilities, limit propagation, and support response and recovery
+4
+--- pag 4 ---
+Common errors
+1. A rating follows a general observation rather than the selected requirement
+• “Backups exist → isolated recovery data is partially implemented.”
+• “An incident response plan exists → response exercises are partially implemented.”
+• “A vulnerability process exists → scanning is largely covered.”
+• Explain:
+• What the requirement asks.
+• What exists under the scenario and assumptions.
+• Which requirement elements are satisfied.
+• Which elements remain unmet.
+5
+--- pag 5 ---
+Common errors
+1. The report uses:
+• High / Medium / Low.
+• Partial / Largely / Full.
+• Coverage percentages.
+... But does not explain how to choose between them.
+• Partially implemented means that some required activities operate, but coverage or 
+execution is incomplete
+• High priority means that the action addresses an immediate exposure or enables other 
+urgent improvements
+6
+--- pag 6 ---
+Common errors
+1. Priorities do not explain what comes first
+• Every item is High priority, with no sequencing.
+• This is not necessarily an incorrect risk judgment, but it gives little guidance.
+• Explain:
+• What starts immediately.
+• What depends on inventory or ownership.
+• What requires clinical validation.
+• What can proceed in parallel.
+• What needs additional resources.
+• “All gaps are important” is different from “all actions should start at the same time.”
+7
+--- pag 7 ---
+Common errors
+1. Implementation Tiers treated as maturity scores or level
+Wrong understanding of the course contents
+8
+--- pag 8 ---
+Common errors (!!! ALL !!!)
+1. Recommendations too generic
+• “Improve governance.”
+• “Automate patching.”
+• “Segment the network.”
+• “Test incident response.”
+Specify:
+• Action.
+• Scope.
+• Responsible role.
+• Timeframe\Deadline.
+• Completion evidence.
+Within 90 days, IT Operations and departmental owners should establish a shared patch-
+exception register, including approval authority, compensating measures, expiry dates and 
+monthly review.
+9

@@ -1,0 +1,1025 @@
+
+--- pag 1 ---
+Security Governance
+Master of Science in Cyber Security
+AA 2026/2027
+A MODE L FOR IN FORMATION SECURITY GOV ERNANCE
+--- pag 2 ---
+Recap on Information Security 
+Governance
+In NIST SP 800-100, Information Security Governance is defined as
+◦ “The process of establishing and maintaining a framework and supporting 
+management structure and processes to provide assurance that information security 
+strategies are aligned with and support business objectives, are consistent with 
+applicable laws and regulations through adherence to policies and internal controls, 
+and provide assignment of responsibility, all in an effort to manage risk. ”
+Said differently, ISG is the global effort needed to ensure the well-being of the 
+company’s electronic resources.
+--- pag 3 ---
+Recap on Information Security 
+Governance
+ISG must ensure cost-effectiveness
+◦ There must be a balance between the cost of protecting electronic resources and the 
+risk to which these resources are exposed
+◦ NO OVERPROTECTION causing unnecessary expenses
+◦ NO UNDERPROTECTION causing risk to materialize and impact the company
+A good (IT) Risk management strategy is therefore mandatory to implement a 
+good ISG strategy
+--- pag 4 ---
+A Model for ISG
+Introduced by Von Solms R. in 2006
+Strategic 
+Level
+Tactical 
+Level
+Operational 
+Level
+EXECUTE
+The Front 
+Dimension
+(Core Part)
+The Depth 
+Dimension
+(
+Expanded
+Part)
+--- pag 5 ---
+The Front Dimension (Core Part)
+It represents the execution of processes and actions and the influence of the 
+Direct and Control loop on these processes.
+It is based on two core principles:
+1. It covers the 3 well known level of management
+2. Across these 3 levels, there are very distinct actions
+Strategic 
+Level
+Tactical 
+Level
+Operational 
+Level
+EXECUTE
+--- pag 6 ---
+Core Principle 1
+The Model covers the three well-known levels of management: Strategic, Tactical 
+and Operational. 
+Strategic 
+Level
+Tactical 
+Level
+Operational 
+Level
+EXECUTE
+WHAT
+HOW
+Where things 
+are actually done
+--- pag 7 ---
+Core Principle 2
+Across these three levels, there are three very distinct “actions”
+Strategic 
+Level
+Tactical 
+Level
+Operational 
+Level
+EXECUTE
+Rational
+◦ the Board is not interested in knowing that 321 virus 
+attacks occurred last week and that 27 software 
+patched and 7 anti-virus software updates took 
+place  (Too much details to plan)
+◦ The Board wants to know whether the company’s 
+access to the internet causes any unmitigated risks 
+to the company. 
+◦ If not, it is happy ☺
+◦  if so, it wants to know about such unmitigated 
+risks
+--- pag 8 ---
+The Direct Part
+STRATEGIC TACTICAL OPERATIONAL
+What 
+does it 
+mean 
+Direct at 
+this level
+Identify assets, their relevance and 
+their required level of protection
+Directives are ‘expanded’ 
+into sets of relevant 
+information security policies, 
+company 
+standards and procedures 
+Inputs are expanded into sets of 
+administrative guidelines and 
+administrative procedures and 
+technical measures are physically 
+implemented and managed 
+INPUT
+• External factors (legal and 
+regulatory prescriptions and 
+other external risks)
+• Internal factors (company’s 
+strategic vision, IT role, 
+competitiveness, etc )
+OUTPUT
+• a set of Directives indicating (at 
+high level) what the Board 
+expects must be done as far as 
+the protection of the 
+company’s information assets 
+is concerned 
+• policies, procedures and 
+standards 
+operating procedures specifying how 
+things must be done. 
+It forms the basis of execution on the 
+lowest level 
+--- pag 9 ---
+The Control Part
+“you can only manage what you can measure”
+◦ To properly Control (manage) we need to measure…
+◦ to measure, we need to know which information and data to collect
+This ‘measurability’ characteristic must be at the centre of all directives, policies, 
+standards and procedures produced during the ‘Direct’ part of the model 
+--- pag 10 ---
+The Control Part
+OPERATIONAL TACTICAL STRATEGICAL
+What does 
+it mean 
+Control at 
+this level
+measurement data is 
+extracted from a wide 
+range of entities 
+(either automatically 
+or manually)
+measurement and 
+monitoring against the 
+requirements of the 
+relevant policies, 
+procedures and 
+standards 
+Situational Awareness
+INPUT Measurements
+OUTPUT Specialized reports 
+can be created on this 
+level using this 
+extracted operational 
+data.
+Tactical Management 
+reports, indicating levels 
+of compliance and 
+conformance
+Reports reflecting compliance 
+and conformance to relevant 
+directives including risk 
+considerations
+--- pag 11 ---
+Best Practices
+RECALL: ISG model should help in “doing the right things right”
+Thus, every Information Security Manager (ISM) must be able to answer to the 
+following questions:
+1. How do I know what the right things are?
+2. Suppose that I know, how do I know I am doing right?
+EXECUTE
+Look to Best Practices
+--- pag 12 ---
+What is a Best Practice?
+Best Practices (or Standards or Guidelines) are a set of documents reporting 
+experiences and solutions experienced by experts in ISM
+◦ Can be seen as the consensus of experts in the field of Information Security 
+◦ Provide an internationally accepted framework that can be used as building block for 
+ISG. 
+Many of them exists, focused on related but different aspects
+◦ ISO 27000 family
+◦ COBIT
+◦ NIST SP 800-*
+◦ CSC
+◦ NIST CSF
+◦ …
+--- pag 13 ---
+ISO 27002
+It is an International Standard designed to be used by organizations that intend 
+to:
+a) select controls within the process of implementing an Information Security 
+Management System based on ISO/IEC 27001;
+b) implement commonly accepted information security controls;
+c) develop their own information security management guidelines. 
+ 
+ISO/IEC 27002:2013(E)
+ 
+© ISO/IEC 2013 – All rights reserved iii
+Contents Page
+Foreword ..........................................................................................................................................................................................................................................v
+0 Introduction .............................................................................................................................................................................................................vi
+1 Scope ................................................................................................................................................................................................................................. 1
+2 Normative references ...................................................................................................................................................................................... 1
+3	 Terms	and	definitions ..................................................................................................................................................................................... 1
+4 Structure of this standard ........................................................................................................................................................................... 1
+4.1 Clauses ........................................................................................................................................................................................................... 1
+4.2 Control categories ................................................................................................................................................................................ 1
+5 Information security policies .................................................................................................................................................................. 2
+5.1 Management direction for information security ....................................................................................................... 2
+6 Organization of information security ............................................................................................................................................. 4
+6.1 Internal organization ......................................................................................................................................................................... 4
+6.2 Mobile devices and teleworking .............................................................................................................................................. 6
+7 Human resource security ............................................................................................................................................................................ 9
+7.1 Prior to employment .......................................................................................................................................................................... 9
+7.2 During employment ......................................................................................................................................................................... 10
+7.3 Termination and change of employment ......................................................................................................................13
+8 Asset management ..........................................................................................................................................................................................13
+8.1 Responsibility for assets .............................................................................................................................................................. 13
+8.2 Information classification ........................................................................................................................................................... 15
+8.3 Media handling .................................................................................................................................................................................... 17
+9 Access control .......................................................................................................................................................................................................19
+9.1 Business requirements of access control ......................................................................................................................19
+9.2 User access management ............................................................................................................................................................ 21
+9.3 User responsibilities ....................................................................................................................................................................... 24
+9.4 System and application access control ............................................................................................................................ 25
+10 Cryptography .........................................................................................................................................................................................................28
+10.1 Cryptographic controls ................................................................................................................................................................. 28
+11 Physical and environmental security ...........................................................................................................................................30
+11.1 Secure areas ............................................................................................................................................................................................ 30
+11.2 Equipment ................................................................................................................................................................................................ 33
+12 Operations security ........................................................................................................................................................................................38
+12.1 Operational procedures and responsibilities ............................................................................................................38
+12.2 Protection from malware ............................................................................................................................................................ 41
+12.3 Backup ......................................................................................................................................................................................................... 42
+12.4 Logging and monitoring ............................................................................................................................................................... 43
+12.5 Control of operational software ............................................................................................................................................ 45
+12.6 Technical vulnerability management ............................................................................................................................... 46
+12.7 Information systems audit considerations ..................................................................................................................48
+13 Communications security ........................................................................................................................................................................49
+13.1 Network security management ............................................................................................................................................. 49
+13.2 Information transfer ....................................................................................................................................................................... 50
+14 System acquisition, development and maintenance ....................................................................................................54
+14.1 Security requirements of information systems .......................................................................................................54
+14.2 Security in development and support processes ...................................................................................................57
+14.3 Test data ..................................................................................................................................................................................................... 62
+15 Supplier relationships .................................................................................................................................................................................62
+15.1 Information security in supplier relationships ........................................................................................................62
+BS ISO/IEC 27002:2013
+It contains 14 security control clauses 
+collectively containing a total of 35 
+main security categories and 114 
+controls. 
+--- pag 14 ---
+ISO 27002
+Each clause defining security controls contains one or more main security categories
+Each main category contains:
+1. a) a control objective stating what needs to be achieved
+2. b) one or more controls that can be applied to achieve the control objective
+Control descriptions are structured as follows
+Control Defines the specific control statement, to satisfy the control objective. 
+Implementation 
+Guidance
+Provides more detailed information to support the implementation of 
+the control and meeting the control objective. The guidance may not 
+be entirely suitable or sufficient in all situations and may not fulfil the 
+organization’s specific control requirements.
+Other 
+Information
+Provides further information that may need to be considered, for 
+example legal considerations and references to other standards. If 
+there is no other information to be provided this part is not shown. 
+--- pag 15 ---
+ISO 27001
+It is an International Standard and specifies the requirements for establishing, 
+implementing, maintaining and continually improving an ISMS within the context 
+of the organization
+It also includes requirements for the assessment and treatment of information 
+security risks tailored to the needs of the organization
+It is generic and intended to be applicable to all organizations, regardless of type, 
+size or nature. 
+--- pag 16 ---
+ISO 27001 and ISO 27002
+ISO 27001
+• very specific and strict, and spells out, 
+in detail, what a company must comply 
+with and have in place to be formally 
+certified. 
+ISO 27002
+• is a ‘guideline’ document, and advises 
+companies on what they should have 
+in place as far as their Information 
+Security Management is concerned, in 
+order to follow ‘Best Practice’ 
+• guides a company to structure its 
+Information Security Management 
+according to the experience of other 
+companies 
+• rather high level, and does not drill
+down to very detailed specifics.
+--- pag 17 ---
+Directive
+Security Policy documents are required from Standards and Best Practices
+E.g., From ISO 27002 we have
+ 
+ISO/IEC 27002:2013(E)
+Control descriptions are structured as follows:
+Control
+Defines the specific control statement, to satisfy the control objective.
+Implementation guidance
+Provides more detailed information to support the implementation of the control and meeting the 
+control objective. The guidance may not be entirely suitable or sufficient in all situations and may not 
+fulfil the organization’s specific control requirements. .
+Other information
+Provides further information that may need to be considered, for example legal considerations and 
+references to other standards. If there is no other information to be provided this part is not shown.
+5 Information security policies
+5.1 Management direction for information security
+Objective: To provide management direction and support for information security in accordance with 
+business requirements and relevant laws and regulations.
+5.1.1 Policies for information security
+Control
+A set of policies for information security should be defined, approved by management, published and 
+communicated to employees and relevant external parties.
+Implementation guidance
+At the highest level, organizations should define an “information security policy” which is approved by 
+management and which sets out the organization’s approach to managing its information security objectives.
+Information security policies should address requirements created by:
+a) business strategy;
+b) regulations, legislation and contracts;
+c) the current and projected information security threat environment.
+The information security policy should contain statements concerning:
+a) definition of information security, objectives and principles to guide all activities relating to 
+information security;
+b) assignment of general and specific responsibilities for information security management to 
+defined roles;
+c) processes for handling deviations and exceptions.
+At a lower level, the information security policy should be supported by topic-specific policies, which 
+further mandate the implementation of information security controls and are typically structured to 
+address the needs of certain target groups within an organization or to cover certain topics.
+Examples of such policy topics include:
+a) access control (see Clause 9);
+ 
+2 © ISO/IEC 2013 – All rights reserved
+BS ISO/IEC 27002:2013
+EXECUTE
+--- pag 18 ---
+An Information Security Policy Architecture 
+(ISPA) and related Documents
+In order to comply with the requirements of having a documented Direct 
+process, it is important to define a methodology to create, manage and distribute 
+policy related documents.
+We will consider the following set of documents as component of an ISPA
+o  A Board-initiated Directive concerning Information Security Governance
+o A Corporate Information Security Policy (CISP) flowing from the Directive
+o A set of detailed sub-policies flowing from the CISP
+o A set of company standards based on the Corporate and Detailed Policies
+o A set of administrative and operational procedures, again flowing from the detailed 
+set of sub-policies
+--- pag 19 ---
+ISPA
+Image taken from: von Solms, S.H., von Solms, Rossouw “Information Security Governance”, Springer 2009
+It must contain
+• the set of IT assets identified 
+by the Board and 
+• the mandate from the Board 
+to protect these assets 
+is a high-level document
+providing a basis for all
+lower-level documents
+related to Information 
+Security 
+This set of Sub-Policies 
+may differ from 
+company to company 
+and defines specific 
+important aspects in 
+more detail 
+specify how a sub-policy 
+must be implemented 
+--- pag 20 ---
+The Corporate Information 
+Security Policy (CISP) 
+Guidelines to create a proper CISP: 
+1. The CISP must indicate Board and executive management support and commitment 
+and it must be clear that the CISP flows from a higher-level directive
+2. The CISP must be accepted and signed by the CEO or equivalent officer
+3. The CISP must not be along document, nor must it be written in a technical form. 
+The maximum length should be about four to five pages, and it must contain high-
+level statements concerning Information Security
+4. The CISP should not change very often, and must be ‘stable’ as far as technical 
+developments and changes are concerned
+5. For the reason mentioned above, the CISP must not contain any references to 
+specific technologies, and must be ’technology neutral’
+--- pag 21 ---
+The Corporate Information 
+Security Policy (CISP) 
+Guidelines to create a proper CISP: 
+6. The CISP must indicate who is the owner of the Policy and what the 
+responsibilities of other relevant people are
+7. The CISP must clearly indicate the Scope of the Policy, that is, all people who 
+will be subject to the Policy
+8. The CISP must refer to possible (disciplinary) actions for non-conformance to 
+the it and its lower-level constituent policies
+9. The CISP must be distributed as widely as possible in the company and must be 
+covered in all relevant awareness courses
+10. The CISP must have a Compliance Clause
+--- pag 22 ---
+CISP Example
+
+--- pag 23 ---
+CISP Example
+
+--- pag 24 ---
+Sub-policies
+The set of Sub-Policies may differ from company to company, but usually the 
+following ones will be defined for everybody: 
+◦ A Malicious Software Control Policy (Anti-Virus Policy) 
+◦ An Acceptable Internet Usage Policy 
+◦ An Acceptable Email Usage Policy 
+◦ A Logical Access Control Policy 
+◦ A Disaster Recovery (Backup) Policy 
+◦ A Remote Access Control Policy 
+◦ A Third Party Access Control Policy
+It is very important that the ISPA clearly indicate where these different 
+policies originate
+◦ this means that any sub-policy must be ‘linked’ or ‘traced back’ to the CISP in 
+some way 
+
+--- pag 25 ---
+Sub-policy Example
+
+--- pag 26 ---
+Procedure Example
+
+--- pag 27 ---
+Control
+Compliance check is the main scope of the Control part 
+of the model.
+In ISO 27002 it clearly required with the following 
+controls:
+EXECUTE
+ 
+ISO/IEC 27002:2013(E)
+Other information
+The implementation of redundancies can introduce risks to the integrity or confidentiality of information 
+and information systems, which need to be considered when designing information systems.
+18 Compliance
+18.1 Compliance with legal and contractual requirements
+Objective: To avoid breaches of legal, statutory, regulatory or contractual obligations related to infor-
+mation security and of any security requirements.
+18.1.1	 Identification	of	applicable	legislation	and	contractual	requirements
+Control
+All relevant legislative statutory, regulatory, contractual requirements and the organization’s approach 
+to meet these requirements should be explicitly identified, documented and kept up to date for each 
+information system and the organization.
+Implementation guidance
+The specific controls and individual responsibilities to meet these requirements should also be defined 
+and documented.
+Managers should identify all legislation applicable to their organization in order to meet the requirements 
+for their type of business. If the organization conducts business in other countries, managers should 
+consider compliance in all relevant countries.
+18.1.2 Intellectual property rights
+Control
+Appropriate procedures should be implemented to ensure compliance with legislative, regulatory and 
+contractual requirements related to intellectual property rights and use of proprietary software products.
+Implementation guidance
+The following guidelines should be considered to protect any material that may be considered 
+intellectual property:
+a) publishing an intellectual property rights compliance policy which defines the legal use of software 
+and information products;
+b) acquiring software only through known and reputable sources, to ensure that copyright is not violated;
+c) maintaining awareness of policies to protect intellectual property rights and giving notice of the 
+intent to take disciplinary action against personnel breaching them;
+d) maintaining appropriate asset registers and identifying all assets with requirements to protect 
+intellectual property rights;
+e) maintaining proof and evidence of ownership of licences, master disks, manuals, etc.;
+f) implementing controls to ensure that any maximum number of users permitted within the licence 
+is not exceeded;
+g) carrying out reviews that only authorized software and licensed products are installed;
+h) providing a policy for maintaining appropriate licence conditions;
+ 
+74 © ISO/IEC 2013 – All rights reserved
+BS ISO/IEC 27002:2013
+ 
+ISO/IEC 27002:2013(E)
+b) restrictions on import or export of computer hardware and software which is designed to have 
+cryptographic functions added to it;
+c) restrictions on the usage of encryption;
+d) mandatory or discretionary methods of access by the countries’ authorities to information encrypted 
+by hardware or software to provide confidentiality of content.
+Legal advice should be sought to ensure compliance with relevant legislation and regulations. Before 
+encrypted information or cryptographic controls are moved across jurisdictional borders, legal advice 
+should also be taken.
+18.2 Information security reviews
+Objective: To ensure that information security is implemented and operated in accordance with the 
+organizational policies and procedures.
+18.2.1 Independent review of information security
+Control
+The organization’s approach to managing information security and its implementation (i.e. control 
+objectives, controls, policies, processes and procedures for information security) should be reviewed 
+independently at planned intervals or when significant changes occur.
+Implementation guidance
+Management should initiate the independent review. Such an independent review is necessary to ensure 
+the continuing suitability, adequacy and effectiveness of the organization’s approach to managing 
+information security. The review should include assessing opportunities for improvement and the need 
+for changes to the approach to security, including the policy and control objectives.
+Such a review should be carried out by individuals independent of the area under review, e.g. the internal 
+audit function, an independent manager or an external party organization specializing in such reviews. 
+Individuals carrying out these reviews should have the appropriate skills and experience.
+The results of the independent review should be recorded and reported to the management who initiated 
+the review. These records should be maintained.
+If the independent review identifies that the organization’s approach and implementation to managing 
+information security is inadequate, e.g. documented objectives and requirements are not met or not 
+compliant with the direction for information security stated in the information security policies (see 
+5.1.1), management should consider corrective actions.
+Other information
+ISO/IEC 27007[12], “Guidelines for information security management systems auditing” and 
+ISO/IEC TR 27008[13], “Guidelines for auditors on information security controls” also provide guidance 
+for carrying out the independent review.
+18.2.2 Compliance with security policies and standards
+Control
+Managers should regularly review the compliance of information processing and procedures within 
+their area of responsibility with the appropriate security policies, standards and any other security 
+requirements.
+Implementation guidance
+ 
+© ISO/IEC 2013 – All rights reserved 77
+BS ISO/IEC 27002:2013
+Problem:
+how compliance clauses 
+for ISPA documents can be 
+defined?
+--- pag 28 ---
+Compliance Clauses
+Recall: You can assess only what you can measure
+Thus… Compliance clauses need to provide a clear metric that can be evaluated 
+and assessed
+Traditionally, Compliance monitoring is done by performing periodic ICT Audit 
+sessions
+◦ ICT risks are evaluated
+◦ An audit report is produced and its results compared with compliances clauses
+ISSUES
+◦ Timing is a crucial factor
+◦ The world is dynamic and monitoring should be done in near real time
+--- pag 29 ---
+Compliance Clauses
+Unfortunately, specifying compliance clauses in not an exact science and very 
+few guidelines are available
+Some of them are:
+◦ Compliance Clauses must be clear and precise 
+◦ e.g., a clause like “Employees must take Information Security seriously” is vague… What does it mean 
+“seriously”?
+◦ Compliance Clauses should express a way to measure its satisfaction
+--- pag 30 ---
+Example of Clause for the 
+Board Directive
+Let us consider the following extract from a Board Directive
+The Board of XXX accepts the importance of the company’s IT infrastructure in 
+furthering the strategic goals of the company. The Board also realizes the 
+potential impact it can have on the company, and the consequences to the 
+company if this IT infrastructure is compromised in any way. For this reason, the 
+Board demands a proper environment to protect the IT infrastructure against any 
+disruptions or compromises. 
+The Board fully supports a proper ISG environment for XXX. 
+Option 1
+Compliance Clause: 
+The Board requires a proper 
+feedback, every three months, of the 
+level of compliance with this 
+Directive. 
+Option 2
+Compliance Clause: 
+The Board requires a detailed feedback, every 
+three months, of any serious risks which may 
+compromise the protection of XXX’s ICT 
+infrastructure. 
+--- pag 31 ---
+Example of Clauses for CISP
+Recall: CISP is generally articulated in several Statement 
+It would be preferable to have a compliance clause for each statement
+
+--- pag 32 ---
+Example of Clauses for CISP
+Option 1
+The effectiveness of XXX’s Information 
+Security organizational structure in managing 
+and enforcing the requirements of the 
+company’s ISPA shall be evaluated every six 
+months and the results incorporated in 
+higher-level reporting. 
+Option 2
+The way the Information Security function in XXX is organized, 
+and the reporting structures within this function shall be 
+evaluated every 12 months to ensure that the structure stays 
+adequate to ensure the proper protection of all the electronic 
+assets of XXX. The results of this evaluation will be part of the 
+annual evaluation and reporting of organizational structures in 
+the company. 
+--- pag 33 ---
+Risk Management
+Risk Management is the process to identify and assess all potential risks as well as 
+introducing controls that should mitigate all these risks to acceptable low levels. 
+Today, in most circumstances, risk has two factors associated with it: 
+◦ a probability or frequency
+◦ a magnitude of gains or losses (impact)
+Thus, the aim of risk management is to determine 
+1. what the impact will be if the risk does materialize and
+2. how often (probability or frequency) this risk might materialize 
+EXAMPLES
+1. If fire destroys the entire computer centre, the impact will be serious although the 
+probability that it might happen is fairly small
+2. On the other hand, the probability that a malicious software virus might infect some 
+business data is fairly high, but normally the impact is not serious
+EXECUTE
+--- pag 34 ---
+Risk and its mitigation
+Risk = Likelihood* Impact 
+         = (Threat * Probability )* Impact 
+IMPACT
+LIKELIHOOD
+1. Reduce the potential impact or the risk
+2. Reduce the probability or frequency of the risk
+3. A combination of both of the above
+How to 
+reduce risks?
+--- pag 35 ---
+Risk Management and ISO 27002
+ISO 27002 sees IT risk analysis as an essential part of Best Practices in IT 
+ 
+ISO/IEC 27002:2013(E)
+0 Introduction
+0.1 Background and context
+This International Standard is designed for organizations to use as a reference for selecting controls 
+within the process of implementing an Information Security Management System (ISMS) based on 
+ISO/IEC 27001[10] or as a guidance document for organizations implementing commonly accepted 
+information security controls. This standard is also intended for use in developing industry- and 
+organization-specific information security management guidelines, taking into consideration their 
+specific information security risk environment(s).
+Organizations of all types and sizes (including public and private sector, commercial and non-profit) 
+collect, process, store and transmit information in many forms including electronic, physical and verbal 
+(e.g. conversations and presentations).
+The value of information goes beyond the written words, numbers and images: knowledge, concepts, ideas 
+and brands are examples of intangible forms of information. In an interconnected world, information and 
+related processes, systems, networks and personnel involved in their operation, handling and protection 
+are assets that, like other important business assets, are valuable to an organization’s business and 
+consequently deserve or require protection against various hazards.
+Assets are subject to both deliberate and accidental threats while the related processes, systems, 
+networks and people have inherent vulnerabilities. Changes to business processes and systems or 
+other external changes (such as new laws and regulations) may create new information security risks. 
+Therefore, given the multitude of ways in which threats could take advantage of vulnerabilities to harm 
+the organization, information security risks are always present. Effective information security reduces 
+these risks by protecting the organization against threats and vulnerabilities, and then reduces impacts 
+to its assets.
+Information security is achieved by implementing a suitable set of controls, including policies, processes, 
+procedures, organizational structures and software and hardware functions. These controls need to 
+be established, implemented, monitored, reviewed and improved, where necessary, to ensure that the 
+specific security and business objectives of the organization are met. An ISMS such as that specified in 
+ISO/IEC 27001[10] takes a holistic, coordinated view of the organization’s information security risks in 
+order to implement a comprehensive suite of information security controls under the overall framework 
+of a coherent management system.
+Many information systems have not been designed to be secure in the sense of ISO/IEC 27001[10] and this 
+standard. The security that can be achieved through technical means is limited and should be supported 
+by appropriate management and procedures. Identifying which controls should be in place requires 
+careful planning and attention to detail. A successful ISMS requires support by all employees in the 
+organization. It can also require participation from shareholders, suppliers or other external parties. 
+Specialist advice from external parties can also be needed.
+In a more general sense, effective information security also assures management and other stakeholders 
+that the organization’s assets are reasonably safe and protected against harm, thereby acting as a 
+business enabler.
+0.2 Information security requirements
+It is essential that an organization identifies its security requirements. There are three main sources of 
+security requirements:
+a) the assessment of risks to the organization, taking into account the organization’s overall business 
+strategy and objectives. Through a risk assessment, threats to assets are identified, vulnerability to 
+and likelihood of occurrence is evaluated and potential impact is estimated;
+b) the legal, statutory, regulatory and contractual requirements that an organization, its trading 
+partners, contractors and service providers have to satisfy, and their socio-cultural environment;
+ 
+vi © ISO/IEC 2013 – All rights reserved
+BS ISO/IEC 27002:2013
+ 
+ISO/IEC 27002:2013(E)
+c) the set of principles, objectives and business requirements for information handling, processing, 
+storing, communicating and archiving that an organization has developed to support its operations.
+Resources employed in implementing controls need to be balanced against the business harm likely 
+to result from security issues in the absence of those controls. The results of a risk assessment will 
+help guide and determine the appropriate management action and priorities for managing information 
+security risks and for implementing controls selected to protect against these risks.
+ISO/IEC 27005[11] provides information security risk management guidance, including advice on risk 
+assessment, risk treatment, risk acceptance, risk communication, risk monitoring and risk review.
+0.3 Selecting controls
+Controls can be selected from this standard or from other control sets, or new controls can be designed 
+to meet specific needs as appropriate.
+The selection of controls is dependent upon organizational decisions based on the criteria for risk 
+acceptance, risk treatment options and the general risk management approach applied to the organization, 
+and should also be subject to all relevant national and international legislation and regulations. Control 
+selection also depends on the manner in which controls interact to provide defence in depth.
+Some of the controls in this standard can be considered as guiding principles for information security 
+management and applicable for most organizations. The controls are explained in more detail below 
+along with implementation guidance. More information about selecting controls and other risk treatment 
+options can be found in ISO/IEC 27005.[11]
+0.4 Developing your own guidelines
+This International Standard may be regarded as a starting point for developing organization-specific 
+guidelines. Not all of the controls and guidance in this code of practice may be applicable. Furthermore, 
+additional controls and guidelines not included in this standard may be required. When documents are 
+developed containing additional guidelines or controls, it may be useful to include cross-references to clauses 
+in this standard where applicable to facilitate compliance checking by auditors and business partners.
+0.5 Lifecycle considerations
+Information has a natural lifecycle, from creation and origination through storage, processing, use and 
+transmission to its eventual destruction or decay. The value of, and risks to, assets may vary during their 
+lifetime (e.g. unauthorized disclosure or theft of a company’s financial accounts is far less significant after 
+they have been formally published) but information security remains important to some extent at all stages.
+Information systems have lifecycles within which they are conceived, specified, designed, developed, 
+tested, implemented, used, maintained and eventually retired from service and disposed of. Information 
+security should be taken into account at every stage. New system developments and changes to existing 
+systems present opportunities for organizations to update and improve security controls, taking actual 
+incidents and current and projected information security risks into account.
+0.6 Related standards
+While this standard offers guidance on a broad range of information security controls that are 
+commonly applied in many different organizations, the remaining standards in the ISO/IEC 27000 
+family provide complementary advice or requirements on other aspects of the overall process of 
+managing information security.
+Refer to ISO/IEC 27000 for a general introduction to both ISMSs and the family of standards. ISO/IEC 27000 
+provides a glossary, formally defining most of the terms used throughout the ISO/IEC 27000 family of 
+standards, and describes the scope and objectives for each member of the family.
+ 
+© ISO/IEC 2013 – All rights reserved vii
+BS ISO/IEC 27002:2013
+
+--- pag 36 ---
+Risk Management and 
+Governance
+All risks that could possibly have a negative effect on the well-being of the 
+organization (if and once they materialize) are definitely the responsibility of 
+management
+Thus, all levels of organizational management should be involved in the process 
+of Risk Management
+It is imperative that information and IT- related risks are managed in an 
+integrated manner with business risks 
+--- pag 37 ---
+Organization
+In any company, the way Information Security is organized is very important
+All Best Practice documents underline this aspect
+◦ E.g., in ISO 27002 there is a clause titled ‘Organization of Information Security’  
+A good approach is to have at least two distinct components in the organization
+1. One looking at day-to-day operational aspects
+2. One responsible for the compliance monitoring function 
+EXECUTE
+--- pag 38 ---
+Organizing Information Security 
+Governance 
+Operational 
+Management
+Compliance 
+Management
+--- pag 39 ---
+Information Security Operational 
+Management
+Activities included in this dimension are, for example: 
+1. Logical access control management
+◦ i.e., the real actions of adding to, changing and deleting user access rights from access control lists, etc
+2. Identification and authentication management
+1. i.e., the real actions of adding to, changing and deleting from the user ID database and password files 
+3. Firewall management 
+1. configuring firewalls with the authorized access rights, connecting workstations to LANS and the Internet, 
+etc
+4. Virus and malicious software management
+1. i.e., installing and updating antivirus software
+5. Handling antivirus and related types of security incidents
+6. Setting and updating the security settings and configurations of workstations and 
+servers
+7. Ensuring availability through UPS systems
+8. Ensuring backups and secure storage of backups
+9. …
+--- pag 40 ---
+Information Security Compliance 
+Management 
+Activities which must be managed as far as compliance is concerned include: 
+◦ The level to which previously identified IT risks are managed and mediated
+◦ The level of Information Security awareness of users
+◦ The availability, completeness and comprehensiveness of Information Security policies, 
+procedures and standards
+◦ The level of compliance to such policies, procedures and standards
+◦ The impact on the IT risk level of the company when policies are not complied with
+◦ The compliance with regulatory, legal and statutory requirements
+◦ Software licensing issues
+◦ …
+--- pag 41 ---
+Awareness
+RECALL: All the levels are involved in the ISG Process
+Information Security procedures, guidelines and practices must be drafted and 
+conveyed to ALL users of information and IT in the organization
+Thus, ALL information workers must be made aware (and trained) of the 
+Information Security policy as well as the associated procedures, guidelines and 
+practices 
+EXECUTE
+--- pag 42 ---
+Information Security Education, 
+Training and Awareness (SETA) 
+Information Security Education, Training and Awareness should be extensions of 
+the general knowledge that employees already have to do their jobs
+◦ The objective is to teach each of them to do their jobs securely
+The objectives of a SETA Programme are to: 
+1. Improve awareness of the importance and need to protect organizational 
+information resources
+2. Acquire the necessary skills and know-how to do their jobs more securely 
+3. Create an understanding and insight into why it is important to protect 
+organizational information assets
+--- pag 43 ---
+Information Security Education, 
+Training and Awareness (SETA) 
+
+--- pag 44 ---
+The Conscious Competence 
+Learning Model 
+Unconscious 
+Incompetent
+• a person does not realize that he/she does not know how to do certain thing 
+• it is important to make the individual aware that he/she is incompetent as far as that 
+specific task is concerned. 
+• some Information Security awareness exercise should be undertaken 
+Conscious 
+Incompetent
+• it is important that the employee is trained to do his/her job in a secure manner 
+Conscious 
+Competence
+• the employee knows what to do and how to do it to ensure his/her job is done in a 
+secure manner, 
+• still needs to concentrate in order to perform the necessary procedures correctly 
+Unconscious 
+Competence
+• The objective is now, through enough practice and experience, for the employee to 
+make all Information Security-related practices and skills inherent to his/her normal 
+daily actions and behaviour 
+--- pag 45 ---
+Pillars of training
+Employees must be trained about 
+aspects such as: 
+◦ Why information is such an 
+important asset? 
+◦ The information security policy and 
+procedures
+◦ The role and responsibility of every 
+employee
+◦ The consequences of not complying 
+with the policy
+Such training should typically address issues such as: 
+◦ User identification and authentication (passwords)
+◦ How to choose a password
+◦ No sharing of user IDs and passwords, etc.
+◦ Virus control 
+◦ Backing-up information
+◦ Sharing and storing confidential information
+◦ Secure email usage
+◦ Secure Internet usage
+◦ Social engineering
+◦ Handling of mobile devices, e.g., notebooks and PDAs
+◦ Legal usage of software
+◦ Office manners and discipline, e.g., clean desk
+◦ Required actions if a security incident or breach is 
+suspected. 
+--- pag 46 ---
+A Methodology for Establishing an Information 
+Security Governance Environment 
+--- pag 47 ---
+Recap: A Model for ISG
+Strategic 
+Level
+Tactical 
+Level
+Operational 
+Level
+EXECUTE
+How do we put 
+it all together?
+--- pag 48 ---
+A high-level methodology for 
+establishing an ISG environment 
+The methodology will consist of  14 steps
+◦ 9 setup steps 
+◦ 5 steps in continuous cycle
+It is a complete methodology as it assumes that no ISG environment exists at all, 
+and that everything must be started from scratch
+In many companies the reality is much better 
+◦ re-use as much as possible to prevent wasting unnecessary time and money 
+The actual situation must be compared with the steps provided in the 
+methodology, and must be synchronized and integrated where possible 
+--- pag 49 ---
+Methodology Flow
+Step 1
+Step 2
+Step 3
+Step 4
+Step 5
+Step 6 Step 7 Step 8
+Step 10
+Step 11
+Step 12Step 13
+Step 9
+Setup Phase
+Continuous Phase
+--- pag 50 ---
+Step 1 
+Get the Board’s buy-in about IT Risk Management and 
+Information Protection 
+◦ This is a very important staring point and without it, the project will surely 
+have problems in progressing properly
+◦ Initially it may not be possible to get a “clean” Board Directive but that is not 
+essential 
+◦ As long as there is a commitment from the Board to support the project, that 
+is enough to start
+◦ The formal Board Directive can come later – but be sure to get it! 
+--- pag 51 ---
+Step 2
+Select some guiding Best Practices 
+◦ It is fundamental to choose some existing international Best Practice to use as 
+a foundation for the project, and to provide motivation and direction
+◦ Many Best Practice exists and the essential aspect is to have one
+--- pag 52 ---
+Step 3
+Perform a basic Risk Analysis and determine all controls needed 
+◦ It is important to perform some type of Risk Analysis 
+◦ This is mandatory to identify actual critical assets and avoid wasting of money 
+and investment
+◦ Risk Analysis requires to get a wide spectrum of people involved 
+◦ Board members, line management, users, system owners etc. 
+◦ Ensure that the relevant controls are installed and operational
+--- pag 53 ---
+Step 4
+Create a Corporate Information Security Policy (CISP) and get it 
+signed by the Chairman/CEO 
+◦ A CISP must be drafted, be circulated amongst the stakeholders and then 
+submitted to top management. 
+◦ Recall: It is essential to have a more formal Board Directive on Information 
+Security in order to write down a consistent CISP
+◦ The Draft CISP must now be signed and made official company policy
+◦ This is the basis and motivation for all future steps
+--- pag 54 ---
+Step 5
+Create the rest of the Information Security Policy Architecture 
+(ISPA) 
+◦ Documents composing the ISPA must be defined
+◦ This can be done taking as input 
+◦ the risk analysis conducted in Step 3 
+◦ The CISP produced in Step 4
+◦ ISPA documents can be defined by following the guidelines discussed in the 
+previous lectures
+--- pag 55 ---
+Step 6
+Create the organizational structure for ISG 
+◦ Specific attention must be given to the Operational Management and 
+Compliance Management sides
+◦ This step is closely related to Step 7 and this is why it is preferable to do them 
+in parallel
+--- pag 56 ---
+Step 7
+Create an initial set of Compliance/Control measures and start 
+using these measures to create reports on all three management 
+levels 
+◦ In this step, it is important to get buy-in from the company’s Internal and 
+External IT Auditor departments as well as the Legal department
+◦ If these were involved in Step 3 above, this process will be much easier
+◦ Recall: creating such measures is not straightforward, and the effectiveness 
+and value of such measures will have to be refined over time
+◦ It is, however, important to start off with an initial set of measures which will 
+form the basis of the ‘Control’ part of the model
+--- pag 57 ---
+Step 8
+Create an Awareness Programme including aspects like 
+information security job responsibilities 
+◦ This step is core to the success of the whole effort and must be performed on 
+a continuous basis
+◦ All the documents in the ISPA should form part of the Awareness Programme 
+--- pag 58 ---
+Step 9
+Get the cycle going – kick start the process 
+◦ At this point, the whole programme must be initiated
+◦ If one already exists, the revised one must be integrated with the existing one 
+to get the new one operational. 
+--- pag 59 ---
+Step 10
+Redo the Risk Analysis from time to time to identify the possible 
+changes in risks and controls 
+Risks are dynamic 
+◦ old ones go away (e.g., patches installed, port closed, access control mechanisms 
+deployed)
+◦ new ones materialize (e.g., new software installed, changes in the configuration 
+parameters)
+◦ existing ones change their impact (e.g., a single mitigation action may decrease 
+the impact of all the other threats)
+It is, therefore, important to redo any Risk Analysis from time to time to 
+ensure that the risk situation is up to date and that relevant controls are 
+installed and operational. 
+--- pag 60 ---
+Step 11
+Keep the ISPA up to date and in line with newly identified risks 
+◦ Ensure that all changed risks are reflected in the ISPA by changing the 
+content of the ISPA and Compliance Clauses, if necessary. 
+--- pag 61 ---
+Step 12
+Refine and expand the Compliance Control measures to cater for 
+newly identified risks, enforce compliance and keep reporting to 
+top management 
+◦ Recall: The choice and creation of Compliance Clauses and Compliance 
+Monitoring measures are not easy, and remain a challenging process
+◦ The process never stops
+◦ experience is continuously gathered
+◦ It can be used to refine measures and create new ones. 
+--- pag 62 ---
+Step 13
+Continue to make all users more Information Security Aware 
+◦ This process can never stop and must be enforced on a continuous 
+basis. 

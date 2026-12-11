@@ -1,0 +1,74 @@
+
+--- pag 1 ---
+Cybersecurity Frameworks, 
+Standards and Best Practices
+Security Governance - Homework
+MSc Cybersecurity
+AY 2026-27
+--- pag 2 ---
+From WannaCry to a Cybersecurity Governance Plan
+Scenario
+It is May 2017. Your organization is a large healthcare provider with:
+• 2,000 Windows endpoints; 
+• 80 servers; 
+• several systems supporting clinical and administrative activities; 
+• centralized IT, but different departments manage some of their own systems; 
+• no complete and continuously updated asset inventory; 
+• a vulnerability-management process exists, but patching is largely manual; 
+• some systems cannot be patched immediately because of compatibility or availability concerns; 
+• the organization has an incident-response procedure, but it has never been tested through a large-scale 
+exercise. 
+Microsoft has already released the security update addressing the vulnerability exploited by WannaCry.
+On Friday morning, the IT department notices that several computers are displaying a ransom message. Within a 
+few hours, more machines become unavailable. Some clinical and administrative activities are disrupted.
+The CIO asks the security team: “How could this happen if we already have cybersecurity policies and 
+security controls?”
+2
+--- pag 3 ---
+Homework
+Fill the following documents (the excel files) and produce a report summarizing they key 
+findings:
+• One between:
+• CIS controls → https://www.cisecurity.org/controls/v8-1
+• NIST SP 800-53 → https://csrc.nist.gov/news/2021/control-catalog-and-baselines-as-
+spreadsheets
+• One between
+• CSF 2.0 Organizational Profiles → https://www.nist.gov/cyberframework/profiles
+• Italian CSF (framework core) → https://www.cybersecurityframework.it/
+• (NB: here you have to add fields from CSF 2.0 Organizational Profiles) ! 
+3
+Controls are many. We don’t ask to fill the entire documents.
+Choose a subset (let’s say 5-10) of controls with a rationale, e.g.:
+• Controls in the same function/category
+• Most relevant controls for the application scenario
+• ...
+--- pag 4 ---
+Homework: delivery
+You should submit:
+1. The excel files filled (only with the subset you choose)
+2. A report to explain your compliance assessment, with the following structure:
+• Introduction of the scenario with a listi of the assumptions not covered in the contex description
+• Assessment methodology: explain which controls were assessed, how the checklist has been 
+completed, the chosen scales for the assessment (e.g., risk, coverage, etc...), what evidence was 
+considered
+• Control assessment: do not reproduce the entire Excel, but provide a compact summary 
+explaining the rationale of your choices
+• Profile assessment: describe how the controls you assessed informed the profile assessment
+• Key Findings and Recommendations: Focus on gap rather thatn describing every control
+• The document must conclude with an answer to the questions “How could this happen if we 
+already have cybersecurity policies and security controls?” (see Slide 1)
+4
+--- pag 5 ---
+Homework: delivery
+• Deadline: October 23, 2026
+• Questions about homework only through Google Classroom
+• We are not asking the most detailed reports or control assessment, it is important to put in 
+place lessons learnt
+• Few controls are fine
+• Coincise reports are fine (no need to write a thesis ☺)
+• ... Not yet ☺
+• Most important things are:
+• Assumptions
+• Rationale
+• Final answer
+5
